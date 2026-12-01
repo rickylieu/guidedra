@@ -149,7 +149,14 @@ def _rules(soup: BeautifulSoup) -> dict[str, Any]:
     }
 
 
+def _strip_html_comments(html):
+    # Hidden <!-- ... --> blocks on guide pages are not shown to readers.
+    import re
+    return re.sub(r"<!--.*?-->", "", html, flags=re.S)
+
+
 def parse(html: str) -> dict[str, Any]:
+    html = _strip_html_comments(html)
     soup = parse_html(html)
     table = _floor_table(soup)
     floors: list[dict[str, Any]] = []

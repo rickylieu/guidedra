@@ -10,6 +10,7 @@ from typing import Any
 
 
 CRITICAL_TAGS = {
+    "Gravity",
     "Enemy shield",
     "Awoken bind",
     "Unmatchable",
@@ -181,6 +182,7 @@ _TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("Enemy turn timer change", re.compile(r"行動ターンが.{1,12}変化")),
     ("Charging", re.compile(r"溜め")),
     ("Destroy orbs", re.compile(r"を破壊")),
+    ("Gravity", re.compile(r"HP\d+[%％]の?割合ダメージ")),
 )
 
 
@@ -748,3 +750,21 @@ def annotate_action(action, *args, **kwargs):
     if target.get("hit") and re.search(r"\(\s*\d+(?:\.\d+)?倍時\s*\)", text):
         target["already_enraged"] = True
     return result
+
+
+# gravity: 現HP350%割合ダメージ -> "350% of current HP"
+_GRAVITY_RE = re.compile(r"(現)?HP(\d+)[%％]の?割合ダメージ")
+_extract_details_base = extract_details
+
+
+def extract_details(text, *args, **kwargs):
+    details = _extract_details_base(text, *args, **kwargs)
+    found = [f"{m.group(2)}% of {'current ' if m.group(1) else ''}HP" for m in _GRAVITY_RE.finditer(text or "")]
+    if not found:
+        return details
+    as_tuple = isinstance(details, tuple)
+    details = list(details or [])
+    for d in found:
+        if d not in details:
+            details.append(d)
+    return tuple(details) if as_tuple else details

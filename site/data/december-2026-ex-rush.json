@@ -2,7 +2,7 @@
   "slug": "december-2026-ex-rush",
   "name_en": "December 2026 Quest EX Rush",
   "name_jp": "10月クエストEXラッシュ",
-  "built": "2026-11-27",
+  "built": "2026-12-01",
   "sources": [
     {
       "name": "AppMedia",
@@ -26,9 +26,9 @@
       {
         "start_floor": 1,
         "end_floor": 5,
-        "median_hit": 6489000,
+        "median_hit": 6426000,
         "min_hit": 5900000,
-        "max_hit": 18700000,
+        "max_hit": 7850700,
         "label": "Floors 1–5"
       },
       {
@@ -76,7 +76,6 @@
     ],
     "Full-board change": [
       "Floor 1",
-      "Floor 4",
       "Floor 5"
     ],
     "Attribute absorb": [
@@ -96,6 +95,9 @@
       "Floor 3"
     ],
     "Damage absorb": [
+      "Floor 4"
+    ],
+    "Gravity": [
       "Floor 4"
     ],
     "Skill bind": [
@@ -1884,20 +1886,19 @@
           ]
         },
         {
-          "name": "Full-board change",
+          "name": "Gravity",
           "critical": true,
           "sources": [
             "AppMedia"
           ],
           "details": [
-            "Water, Dark, 3 orbs"
+            "350% of current HP"
           ],
           "variants": [
             {
-              "when": "Action 3",
+              "when": "Preemptive",
               "details": [
-                "Water, Dark",
-                "3 orbs"
+                "350% of current HP"
               ],
               "sources": [
                 "AppMedia"
@@ -1953,12 +1954,15 @@
             "AppMedia"
           ],
           "details": [
-            "for 10 turns, 5B or more"
+            "for 10 turns, 5B or more",
+            "350% of current HP"
           ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "350% of current HP"
+              ],
               "sources": [
                 "AppMedia"
               ]
@@ -2023,13 +2027,12 @@
             "AppMedia"
           ],
           "details": [
-            "Water, Dark, 3 orbs"
+            "3 orbs"
           ],
           "variants": [
             {
               "when": "Action 3",
               "details": [
-                "Water, Dark",
                 "3 orbs"
               ],
               "sources": [
@@ -2123,11 +2126,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Preemptive",
+              "text": "Gravity, Preemptive (350% of current HP)",
               "tags": [
+                "Gravity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "350% of current HP"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -2235,23 +2241,21 @@
               "when": "Normal action 3",
               "already_enraged": false,
               "timing_kind": "normal",
-              "order": 4,
+              "order": null,
               "source": "AppMedia",
-              "text": "Create 3 thorn orbs, Full-board change (Water, Dark)",
+              "text": "Create 3 thorn orbs",
               "tags": [
-                "Thorn orbs",
-                "Full-board change"
+                "Thorn orbs"
               ],
               "details": [
-                "Water, Dark",
                 "3 orbs"
               ],
-              "hit": 18700000,
+              "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
               "enraged": false,
-              "severity": "large",
-              "severity_multiple": 3.0
+              "severity": null,
+              "severity_multiple": null
             }
           ]
         }
