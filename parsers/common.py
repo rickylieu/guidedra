@@ -25,7 +25,7 @@ ORB_DETAILS = {
     "爆弾": "爆弾",
 }
 _CIRCLED_ORDERS = dict(zip("①②③④⑤⑥⑦⑧⑨", range(1, 10)))
-_ONE_SHOT_NOTE = re.compile(r"ワンパン必須|1ターンで倒す")
+_ONE_SHOT_NOTE = re.compile(r"ミリ残し発狂|ワンパン必須|1ターンで倒す")
 
 
 def parse_html(html: str) -> BeautifulSoup:

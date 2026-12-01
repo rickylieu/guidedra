@@ -469,7 +469,7 @@ def test_published_warning_details_and_hit_severity():
         "When 2 or fewer remain",
     }
 
-    assert data["normal_hit_baseline"] == 10_657_500
+    assert data["normal_hit_baseline"] == 10_605_000
     floor9_enraged_hit = next(
         action
         for enemy in floors["Floor 9"]["enemies"]
@@ -526,7 +526,7 @@ def test_published_warning_details_and_hit_severity():
     assert any(item["label"] == "Floor 1" for item in progression["excluded_floors"])
     assert any(
         item["label"] == "Floors 2–6"
-        and item["median_hit"] == 7_200_000
+        and item["median_hit"] == 7_170_000
         and item["min_hit"] == 6_120_000
         and item["max_hit"] == 8_400_000
         for item in progression["ranges"]

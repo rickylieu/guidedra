@@ -698,9 +698,9 @@ def merge_dungeon(
                             "text_jp": action.get("text_jp", ""),
                             "timing_jp": action.get("timing_jp", ""),
                             "order": action.get("order"),
-                            "source": primary,
+                            "source": action_source,
                         }
-                        for action in enemy.get("actions", [])
+                        for action, action_source in _with_extra_actions(enemy, primary, ordered_candidates)
                     ],
                 }
             )
@@ -788,6 +788,45 @@ def merge_dungeon(
         )
     )
     return merged, diagnostics
+
+
+CONDITIONAL_KINDS = {
+    "hp_below", "on_death", "on_super_resolve", "part_break",
+    "all_parts_break", "remaining_eq", "remaining_le",
+}
+
+
+def _conditional_key(action):
+    kind = action.get("timing_kind")
+    if kind not in CONDITIONAL_KINDS:
+        return None
+    if kind in {"remaining_eq", "remaining_le"}:
+        return ("remaining", None)
+    if kind == "hp_below":
+        return (kind, action.get("when"))
+    return (kind, None)
+
+
+def _with_extra_actions(enemy, primary, ordered_candidates):
+    # moves at a condition the primary never lists come from the other sources
+    own = list(enemy.get("actions", []))
+    pairs = [(action, primary) for action in own]
+    taken = {key for action in own if (key := _conditional_key(action))}
+    seen = {(action.get("text"), action.get("hit")) for action in own}
+    for source, candidate in ordered_candidates:
+        found = set()
+        for action in candidate.get("actions", []):
+            key = _conditional_key(action)
+            if key is None or key in taken or not action.get("text"):
+                continue
+            mark = (action.get("text"), action.get("hit"))
+            if mark in seen:
+                continue
+            seen.add(mark)
+            found.add(key)
+            pairs.append((action, source))
+        taken |= found
+    return pairs
 
 
 def _action_interval(enemy: dict[str, Any]) -> int:
