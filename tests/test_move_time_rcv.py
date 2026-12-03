@@ -8,17 +8,17 @@ def text(jp):
 
 
 @pytest.mark.parametrize("jp, expected", [
-    ("操作時間3倍(1ターン)", "Move time ×3 (for 1 turn)"),
-    ("操作時間半減(2ターン)", "Move time halved (for 2 turns)"),
-    ("操作時間2秒減少(3ターン)", "Move time −2s (for 3 turns)"),
-    ("操作時間1秒(5ターン)", "Move time set to 1s (for 5 turns)"),
+    ("操作時間3倍(1ターン)", "Move time ×3 (1 turn)"),
+    ("操作時間半減(2ターン)", "Move time halved (2 turns)"),
+    ("操作時間2秒減少(3ターン)", "Move time −2s (3 turns)"),
+    ("操作時間1秒(5ターン)", "Move time set to 1s (5 turns)"),
     ("操作時間減少", "Move time reduced"),
-    ("回復力半減(3ターン)", "RCV halved (for 3 turns)"),
-    ("回復力0.5倍(2ターン)", "RCV ×0.5 (for 2 turns)"),
+    ("回復力半減(3ターン)", "Reduce RCV by 50% (3 turns)"),
+    ("回復力0.5倍(2ターン)", "Reduce RCV by 50% (2 turns)"),
     ("回復力減少", "Your RCV down"),
-    ("回復力0倍(1ターン)", "RCV void (for 1 turn)"),
-    ("回復力が0になる(2ターン)", "RCV void (for 2 turns)"),
-    ("回復力無効(3ターン)", "RCV void (for 3 turns)"),
+    ("回復力0倍(1ターン)", "RCV void (1 turn)"),
+    ("回復力が0になる(2ターン)", "RCV void (2 turns)"),
+    ("回復力無効(3ターン)", "RCV void (3 turns)"),
 ])
 def test_action_text(jp, expected):
     assert text(jp) == expected

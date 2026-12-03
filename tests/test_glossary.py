@@ -191,13 +191,13 @@ def test_effect_text_uses_damage_cap_and_skill_haste_values():
     haste = annotate_action(
         {"timing_jp": "通常行動", "text_jp": "サブスキルヘイスト(2ターン)"}
     )
-    assert cap["text"] == "Damage cap set to 2B (for 2 turns)"
+    assert cap["text"] == "Damage cap set to 2B (2 turns)"
     assert haste["text"] == "Skill haste +2 turns"
 
     move_time = annotate_action(
         {"timing_jp": "通常行動", "text_jp": "操作時間半減(2ターン)"}
     )
-    assert move_time["text"] == "Move time halved (for 2 turns)"
+    assert move_time["text"] == "Move time halved (2 turns)"
 
 
 def test_pure_damage_gets_english_label_and_resolve_defaults_to_half():

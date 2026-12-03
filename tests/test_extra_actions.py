@@ -14,9 +14,9 @@ def act(kind, when, text, hit=None):
 
 def test_adds_condition_primary_lacks():
     enemy = {"actions": [act("preemptive", "Preemptive", "Normal attack", 1)]}
-    other = {"actions": [act("all_parts_break", "When all parts break", "Enrage (×1.3)")]}
+    other = {"actions": [act("all_parts_break", "When all parts break", "Enrage: ATK ×1.3")]}
     pairs = _with_extra_actions(enemy, "gamewith", [("altema", other)])
-    assert [(a["text"], s) for a, s in pairs][-1] == ("Enrage (×1.3)", "altema")
+    assert [(a["text"], s) for a, s in pairs][-1] == ("Enrage: ATK ×1.3", "altema")
 
 
 def test_skips_condition_primary_has():

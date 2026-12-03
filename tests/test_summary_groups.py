@@ -20,7 +20,7 @@ def test_summary_groups():
         "Damage Absorbs and Voids": ["Damage void", "Damage absorb", "Attribute absorb"],
         "Cleric needs": ["Bind", "Awoken bind", "Unmatchable"],
         "Enemy buffs": ["Enrage", "Sliver-HP enrage", "Enemy shield", "Combo void"],
-        "Team debuffs": ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change"],
+        "Team debuffs": ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change", "Your RCV down", "Void assists"],
         "Board effects": ["Roulette", "Super blind"],
     }
 

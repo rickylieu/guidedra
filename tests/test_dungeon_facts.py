@@ -254,6 +254,20 @@ def test_published_warning_details_and_hit_severity():
     def tag(label, name):
         return next(item for item in floors[label]["tags"] if item["name"] == name)
 
+    def variants_of(label, name):
+        return [
+            {key: value for key, value in variant.items() if key != "text"}
+            for variant in tag(label, name)["variants"]
+        ]
+
+    def tag_texts(label, name):
+        return [variant.get("text") for variant in tag(label, name)["variants"]]
+
+    assert tag_texts("Floor 9", "Full-board change") == ["Full-board change: Fire, Light"]
+    assert tag_texts("Floor 6", "Skill bind") == ["Skill bind (5 turns)"]
+    assert tag_texts("Floor 5", "Damage absorb") == ["Absorbs damage of 5B or more (4 turns)"]
+    assert tag_texts("Floor 3", "Void buffs") == ["Void buffs"]
+
     assert "for 4 turns" in tag("Floor 1", "Skill delay")["details"]
     assert "for 5 turns" in tag("Floor 4", "Skill delay")["details"]
     assert "for 10 turns, 5B or more" in tag("Floor 2", "Damage void")["details"]
@@ -270,14 +284,14 @@ def test_published_warning_details_and_hit_severity():
     assert "Floor 3" not in data["summary"].get("Bind", [])
     assert "Light" in tag("Floor 15", "Full-board change")["details"][0]
     assert "Heart" in tag("Floor 5", "Full-board change")["details"][0]
-    floor10_board_variants = tag("Floor 10", "Full-board change")["variants"]
+    floor10_board_variants = variants_of("Floor 10", "Full-board change")
     assert {
         source for variant in floor10_board_variants for source in variant["sources"]
     } == {"AppMedia", "Game8", "GameWith"}
     assert all(
         variant["details"] == ["Water, Heart"] for variant in floor10_board_variants
     )
-    floor9_board_variants = tag("Floor 9", "Full-board change")["variants"]
+    floor9_board_variants = variants_of("Floor 9", "Full-board change")
     assert floor9_board_variants == [
         {
             "when": "Below 50% HP",
@@ -306,7 +320,7 @@ def test_published_warning_details_and_hit_severity():
     assert floor2_absorb["not_reported_for"] == ["Reincarnated Ariel"]
     assert floor2_absorb["variants"][0]["enemies"] == ["Reincarnated Lumiel"]
 
-    skill_bind_variants = tag("Floor 6", "Skill bind")["variants"]
+    skill_bind_variants = variants_of("Floor 6", "Skill bind")
     assert skill_bind_variants == [
         {
             "when": "Preemptive",
@@ -314,7 +328,7 @@ def test_published_warning_details_and_hit_severity():
             "sources": ["AppMedia", "Game8", "GameWith"],
         }
     ]
-    floor5_absorb = tag("Floor 5", "Damage absorb")["variants"]
+    floor5_absorb = variants_of("Floor 5", "Damage absorb")
     assert floor5_absorb == [
         {
             "when": "Preemptive",
@@ -323,7 +337,7 @@ def test_published_warning_details_and_hit_severity():
         }
     ]
 
-    buff_void_variants = tag("Floor 3", "Void buffs")["variants"]
+    buff_void_variants = variants_of("Floor 3", "Void buffs")
     assert buff_void_variants == [
         {
             "when": "Puzzle test failed",
@@ -332,17 +346,17 @@ def test_published_warning_details_and_hit_severity():
         }
     ]
 
-    enrage_variants = tag("Floor 15", "Enrage")["variants"]
+    enrage_variants = variants_of("Floor 15", "Enrage")
     assert any(
         variant["when"] == "When all parts break"
         for variant in enrage_variants
     )
-    floor9_enrage = tag("Floor 9", "Enrage")["variants"]
+    floor9_enrage = variants_of("Floor 9", "Enrage")
     assert len(floor9_enrage) == 1
     assert floor9_enrage[0]["when"] == "Action 3"
     assert set(floor9_enrage[0]["sources"]) == {"AppMedia", "GameWith"}
 
-    puzzle_success = tag("Floor 3", "Super blind")["variants"]
+    puzzle_success = variants_of("Floor 3", "Super blind")
     assert len(puzzle_success) == 1
     passed = next(
         variant
@@ -351,7 +365,7 @@ def test_published_warning_details_and_hit_severity():
     )
     assert set(passed["sources"]) == {"Altema", "AppMedia", "Game8", "GameWith"}
 
-    floor13_bind = tag("Floor 13", "Bind")["variants"]
+    floor13_bind = variants_of("Floor 13", "Bind")
     assert floor13_bind == [
         {
             "when": "Action 1",
@@ -359,7 +373,7 @@ def test_published_warning_details_and_hit_severity():
             "sources": ["AppMedia", "GameWith"],
         }
     ]
-    floor14_damage_void = tag("Floor 14", "Damage void")["variants"]
+    floor14_damage_void = variants_of("Floor 14", "Damage void")
     assert floor14_damage_void == [
         {
             "when": "Preemptive",
@@ -368,7 +382,7 @@ def test_published_warning_details_and_hit_severity():
         }
     ]
 
-    floor14_assist = tag("Floor 14", "Void assists")["variants"]
+    floor14_assist = variants_of("Floor 14", "Void assists")
     assert any(
         variant["when"] == "Action 3"
         and {"AppMedia", "GameWith"} <= set(variant["sources"])
@@ -383,7 +397,7 @@ def test_published_warning_details_and_hit_severity():
         and "AppMedia" in variant["sources"]
         for variant in floor14_assist
     )
-    floor14_damage_absorb = tag("Floor 14", "Damage absorb")["variants"]
+    floor14_damage_absorb = variants_of("Floor 14", "Damage absorb")
     assert {
         (variant["when"], tuple(variant["sources"]))
         for variant in floor14_damage_absorb
@@ -399,7 +413,7 @@ def test_published_warning_details_and_hit_severity():
     assert "40%" in tag("Floor 5", "Super resolve")["details"]
     assert "All colors" in tag("Floor 2", "Roulette")["details"][0]
     assert any("Water, Dark, Heart" in detail for detail in tag("Floor 12", "Roulette")["details"])
-    floor2_roulette = tag("Floor 2", "Roulette")["variants"]
+    floor2_roulette = variants_of("Floor 2", "Roulette")
     assert len(floor2_roulette) == 1
     assert floor2_roulette[0]["details"] == [
         "for 1 turn",
@@ -412,7 +426,7 @@ def test_published_warning_details_and_hit_severity():
         "Game8",
         "GameWith",
     }
-    floor9_roulette = tag("Floor 9", "Roulette")["variants"]
+    floor9_roulette = variants_of("Floor 9", "Roulette")
     assert len(floor9_roulette) == 1
     assert floor9_roulette[0]["details"] == [
         "for 4 turns",
@@ -426,7 +440,7 @@ def test_published_warning_details_and_hit_severity():
         "Game8",
         "GameWith",
     }
-    floor12_roulette = tag("Floor 12", "Roulette")["variants"]
+    floor12_roulette = variants_of("Floor 12", "Roulette")
     assert len(floor12_roulette) == 1
     assert {
         tuple(variant["details"]): set(variant["sources"])
@@ -439,7 +453,7 @@ def test_published_warning_details_and_hit_severity():
             "GameWith",
         },
     }
-    floor14_roulette = tag("Floor 14", "Roulette")["variants"]
+    floor14_roulette = variants_of("Floor 14", "Roulette")
     assert {
         (variant["when"], tuple(variant["sources"]))
         for variant in floor14_roulette
@@ -447,7 +461,7 @@ def test_published_warning_details_and_hit_severity():
         ("Action 1", ("AppMedia", "GameWith")),
     }
     assert all(variant["details"][-1] == "2 orbs" for variant in floor14_roulette)
-    floor15_roulette = tag("Floor 15", "Roulette")["variants"]
+    floor15_roulette = variants_of("Floor 15", "Roulette")
     assert len(floor15_roulette) == 1
     assert floor15_roulette[0]["details"] == [
         "for 4 turns",
@@ -460,12 +474,12 @@ def test_published_warning_details_and_hit_severity():
         "GameWith",
     }
     assert "Damage cap set" in data["summary"]
-    floor9_damage_void = tag("Floor 9", "Damage void")["variants"]
+    floor9_damage_void = variants_of("Floor 9", "Damage void")
     assert {variant["when"] for variant in floor9_damage_void} == {
         "Action 2",
         "Below 50% HP",
     }
-    floor1_enrage = tag("Floor 1", "Enrage")["variants"]
+    floor1_enrage = variants_of("Floor 1", "Enrage")
     assert {variant["when"] for variant in floor1_enrage} == {
         "When 1 remains",
         "When 2 or fewer remain",
@@ -552,7 +566,7 @@ def test_published_warning_details_and_hit_severity():
     assert any("ATK reduced by 75%" in action["text"] for action in all_actions)
     assert any(
         "by 80%" in " ".join(variant["details"])
-        for variant in tag("Floor 12", "Reduce ATK")["variants"]
+        for variant in variants_of("Floor 12", "Reduce ATK")
     )
     assert any(
         "Move time ×2" in action["text"]

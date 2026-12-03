@@ -1089,3 +1089,142 @@ def _is_full_board_change(text: str) -> bool:
         or re.search(r"[火水木光闇回復お邪魔爆弾]+(?:陣|花火)", text)
     )
     return has_full_board_phrase and len(_orb_names_in(text)) >= 1
+
+
+# --- plain-English action lines ---
+_compose_text_plain_base = _compose_text
+_PLAIN_COLORS = r"(?:\d+ random colors?|[A-Za-z][A-Za-z ,]*)"
+
+
+def _plain_take(remaining, pattern):
+    for d in list(remaining):
+        m = re.fullmatch(pattern, d or "")
+        if m:
+            remaining.remove(d)
+            return m
+    return None
+
+
+def _compose_text(tags, details):
+    # turn count last as "(N turns)", details folded into the phrase, Preemptive left to the timing label
+    labels = [t for t in tags if t != "Preemptive"]
+    if not labels:
+        if "Preemptive" not in tags:
+            return _compose_text_plain_base(tags, details)
+        labels = ["Preemptive"]
+    remaining = list(details)
+    turns = _plain_take(remaining, r"for (\d+) turns?")
+
+    def swap(tag, new):
+        if tag in labels:
+            labels[labels.index(tag)] = new
+
+    if "Clouds" in labels:
+        size = _plain_take(remaining, r"\d+×\d+")
+        if size:
+            swap("Clouds", size.group(0) + " clouds")
+            if "Board change" in labels:
+                labels.remove("Board change")
+    if "Board change" in labels:
+        size = _plain_take(remaining, r"\d+×\d+")
+        if size:
+            swap("Board change", size.group(0) + " board size change")
+    swap("Status immunity", "Status shield")
+    if "Weakened orbs" in labels:
+        count = _plain_take(remaining, r"(\d+) orbs?")
+        if count:
+            swap("Weakened orbs", f"Weaken {count.group(1)} orbs")
+        elif turns:
+            swap("Weakened orbs", "Weakened orbs skyfall")
+    for tag, verb in (("Combo absorb", "Absorbs"), ("Combo void", "Voids")):
+        if tag in labels:
+            m = _plain_take(remaining, r"(\d+) or fewer combos")
+            if m:
+                swap(tag, f"{verb} damage from {m.group(1)} or fewer combos")
+    for tag, verb in (("Damage absorb", "Absorbs"), ("Damage void", "Voids")):
+        if tag in labels:
+            m = _plain_take(remaining, r"(\S+) or more")
+            if m:
+                swap(tag, f"{verb} damage of {m.group(1)} or more")
+    if "Attribute absorb" in labels:
+        m = _plain_take(remaining, _PLAIN_COLORS)
+        if m:
+            swap("Attribute absorb", "Absorbs damage from " + m.group(0))
+    if "Enemy ATK up" in labels:
+        m = _plain_take(remaining, r"×[\d.]+")
+        if m:
+            swap("Enemy ATK up", "Enemy ATK " + m.group(0))
+    if "Enemy DEF up" in labels:
+        m = _plain_take(remaining, r"DEF (\+\S+)")
+        if m:
+            swap("Enemy DEF up", "Enemy DEF " + m.group(1))
+    if "Enemy damage reduction" in labels:
+        m = _plain_take(remaining, r"\d+(?:\.\d+)?%")
+        if m:
+            swap("Enemy damage reduction", "Enemy damage taken −" + m.group(0))
+    if "Reduce ATK" in labels:
+        m = _plain_take(remaining, r"ATK reduced by .+")
+        if m:
+            swap("Reduce ATK", m.group(0))
+    if "Enrage" in labels:
+        m = _plain_take(remaining, r"×[\d.]+")
+        if m:
+            swap("Enrage", "Enrage: ATK " + m.group(0))
+    if "Blind" in labels and _plain_take(remaining, r"Whole board"):
+        swap("Blind", "Blinds whole board")
+    if "Orbs spawned" in labels:
+        count = _plain_take(remaining, r"(\d+) orbs?( each)?")
+        if count:
+            colors = _plain_take(remaining, _PLAIN_COLORS)
+            n = count.group(1)
+            if colors and count.group(2):
+                swap("Orbs spawned", f"Spawns {n} each of {colors.group(0)}")
+            elif colors:
+                swap("Orbs spawned", f"Spawns {n} {colors.group(0)} orbs")
+            else:
+                swap("Orbs spawned", f"Spawns {n} orbs")
+            if colors and "Bomb" in colors.group(0) and "Bombs" in labels:
+                labels.remove("Bombs")
+    if "Roulette" in labels:
+        count = _plain_take(remaining, r"(\d+) orbs?")
+        place = _plain_take(remaining, r"(?:Top|Bottom) row")
+        label = f"{count.group(1)} roulette orbs" if count else "Roulette"
+        if place:
+            label += " on " + place.group(0).lower()
+        swap("Roulette", label)
+
+    line = _compose_text_plain_base(labels, remaining)
+    m = re.fullmatch(r"(.*?) \((.*)\)", line, re.S)
+    if m:
+        line = f"{m.group(1)}: {m.group(2)}"
+    if turns:
+        n = turns.group(1)
+        line += f" ({n} {'turn' if n == '1' else 'turns'})"
+    return line
+
+
+# --- plain-English action lines: tidy ---
+_compose_text_tidy_base = _compose_text
+
+
+def _compose_text(tags, details):
+    line = _compose_text_tidy_base(tags, details)
+    line = re.sub(r"^Reduce ATK: (ATK )", r"\1", line)
+    line = re.sub(r"^Jammers: Jammer(?= \(|$)", "Jammers", line)
+    return line
+
+
+# --- plain-English action lines: Reduce RCV ---
+_compose_text_rcv_plain_base = _compose_text
+
+
+def _rcv_percent(multiplier):
+    pct = (Decimal(1) - Decimal(multiplier)) * 100
+    return format(pct.normalize(), "f")
+
+
+def _compose_text(tags, details):
+    line = _compose_text_rcv_plain_base(tags, details)
+    line = re.sub(r"^RCV halved\b", "Reduce RCV by 50%", line)
+    line = re.sub(r"^RCV ×(0?\.\d+)\b", lambda m: f"Reduce RCV by {_rcv_percent(m.group(1))}%", line)
+    return line

@@ -62,7 +62,7 @@ def test_god_type_half_damage_trait():
 
 def test_details_separator_is_dash():
     from glossary import _compose_text
-    assert _compose_text(["Bind"], ["for 2 turns", "Fire"]) == "Bind (for 2 turns - Fire)"
+    assert _compose_text(["Bind"], ["for 2 turns", "Fire"]) == "Bind: Fire (2 turns)"
 
 
 def test_reduce_atk_with_number():

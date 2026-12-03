@@ -70,7 +70,7 @@ const SUMMARY_GROUPS = [
   },
   {
     title: "Team debuffs",
-    mechanics: ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change"],
+    mechanics: ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change", "Your RCV down", "Void assists"],
   },
   {
     title: "Board effects",
@@ -639,7 +639,8 @@ function damageCapValues(name, details) {
 
 const MECHANIC_DISPLAY_NAMES = {
   "Move-time change": "Move time",
-  "Your RCV down": "RCV down",
+  "Your RCV down": "Reduce RCV",
+  "Status immunity": "Status shield",
 };
 
 function displayMechanicName(name) {
@@ -662,6 +663,7 @@ function allTagDetails(tag) {
 }
 
 function actionDetailText(action) {
+  if (Array.isArray(action.details) && action.details.length) return action.details.join(", ");
   return /\(([^)]*)\)/.exec(action.text || "")?.[1] || "";
 }
 
@@ -1532,6 +1534,21 @@ function renderHitSummary(data) {
   }
 }
 
+function plainTagPhrases(tag) {
+  const phrases = [];
+  for (const variant of tag?.variants || []) {
+    if (!variant.text) return [];
+    const when = variant.when && variant.when !== "Unknown timing" ? `${variant.when} · ` : "";
+    const on = variant.enemies?.length ? ` on ${variant.enemies.join(", ")}` : "";
+    phrases.push(`${when}${variant.text}${on}`);
+  }
+  const unique = [...new Set(phrases)];
+  if (unique.length && tag?.not_reported_for?.length) {
+    unique.push(`Not reported for ${tag.not_reported_for.join(", ")}`);
+  }
+  return unique;
+}
+
 function renderFloorTags(tags, primary) {
   const list = element("div", "tag-list");
   const colors = teamColors();
@@ -1560,10 +1577,11 @@ function renderFloorTags(tags, primary) {
         ? variants.join("; ")
         : formatEffectDetails(fallbackDetails);
     }
+    const phrases = details ? plainTagPhrases(tag) : [];
     const badge = element(
       "span",
       classes.join(" "),
-      details ? `${displayName} · ${details}` : displayName,
+      phrases.length ? phrases.join("; ") : details ? `${displayName} · ${details}` : displayName,
     );
     if (DEBUG_MODE && foundBy.length && unresolvedSources) {
       const sourceNote = foundBy.includes(primary)

@@ -1139,3 +1139,39 @@ def _floor_tag_details(action, tag, details):
         if kept and kept not in out:
             out.append(kept)
     return out
+
+
+# --- refine: generated lines share a move name ---
+_same_move_name_plain_base = _same_move_name
+
+
+def _generated_text(action):
+    from glossary import _compose_text
+    text = action.get("text") or ""
+    return bool(text) and text == _compose_text(list(action.get("tags") or []), list(action.get("details") or []))
+
+
+def _same_move_name(mine, other):
+    if _generated_text(mine) and _generated_text(other):
+        return True
+    return _same_move_name_plain_base(mine, other)
+
+
+# --- floor tag variants carry plain-English text ---
+_merge_dungeon_tag_text_base = merge_dungeon
+
+
+def _add_tag_texts(merged):
+    from glossary import _compose_text
+    for fl in (merged or {}).get("floors", []):
+        for tag in fl.get("tags", []):
+            if tag.get("name") in _FLOOR_ORB_TYPE_TAGS or tag.get("name") == "Preemptive":
+                continue
+            for variant in tag.get("variants", []):
+                variant["text"] = _compose_text([tag["name"]], list(variant.get("details") or []))
+
+
+def merge_dungeon(*args, **kwargs):
+    result = _merge_dungeon_tag_text_base(*args, **kwargs)
+    _add_tag_texts(result[0] if isinstance(result, tuple) else result)
+    return result

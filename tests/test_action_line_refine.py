@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from glossary import _compose_text
 from merge import _refine_action
 
 DATA = Path(__file__).resolve().parents[1] / "site" / "data"
@@ -9,7 +10,7 @@ VAGUE = "ATK greatly reduced (percentage unspecified)"
 
 def line(details, hit=None, when="On super resolve", kind="on_super_resolve", tags=("Reduce ATK",)):
     return {"when": when, "timing_kind": kind, "tags": list(tags), "hit": hit,
-            "details": list(details), "text": "Reduce ATK (" + " - ".join(details) + ")"}
+            "details": list(details), "text": _compose_text(list(tags), list(details))}
 
 
 def site(*actions):
@@ -20,7 +21,7 @@ def test_unspecified_takes_stated_number():
     out = _refine_action(line(["for 2 turns", VAGUE]), 1,
                          [("AppMedia", site(line(["for 2 turns", "ATK reduced by 80%"])))])
     assert out["details"] == ["for 2 turns", "ATK reduced by 80%"]
-    assert out["text"] == "Reduce ATK (for 2 turns - ATK reduced by 80%)"
+    assert out["text"] == "ATK reduced by 80% (2 turns)"
 
 
 def test_two_different_numbers_leave_line_alone():
@@ -68,16 +69,16 @@ def test_normal_attack_not_replaced_by_other_move():
 
 def test_shield_never_takes_orb_count():
     mine = {"when": "Preemptive", "timing_kind": "preemptive", "tags": ["Generate shield", "Preemptive"],
-            "hit": None, "details": [], "text": "Generate 1 shield, Preemptive"}
+            "hit": None, "details": [], "text": "Generate 1 shield"}
     other = dict(mine, details=["1 orbs"], text="Generate 1 shield, Preemptive (1 orbs)")
     assert _refine_action(mine, 1, [("AppMedia", site(other))]) is mine
 
 
 def test_same_move_gains_missing_duration():
     mine = {"when": "Preemptive", "timing_kind": "preemptive", "tags": ["Status immunity", "Preemptive"],
-            "hit": None, "details": [], "text": "Status immunity, Preemptive"}
-    other = dict(mine, details=["for 10 turns"], text="Status immunity, Preemptive (for 10 turns)")
-    assert _refine_action(mine, 1, [("AppMedia", site(other))])["text"] == "Status immunity, Preemptive (for 10 turns)"
+            "hit": None, "details": [], "text": "Status shield"}
+    other = dict(mine, details=["for 10 turns"], text="Status shield (10 turns)")
+    assert _refine_action(mine, 1, [("AppMedia", site(other))])["text"] == "Status shield (10 turns)"
 
 
 def test_no_published_shield_line_has_orb_count():

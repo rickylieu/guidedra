@@ -41,7 +41,7 @@ def test_row_change_pairs_rows_with_colours():
                          "text_jp": "②16,000,000ダメージ 最上段を[火]/最下段を[光]に変化", "order": 2})
     assert "Top row → Fire, Bottom row → Light" in a["details"]
     assert "Fire, Light" not in a["details"]
-    assert a["text"].startswith("Orb change (Top row → Fire, Bottom row → Light")
+    assert a["text"].startswith("Orb change: Top row → Fire, Bottom row → Light")
 
 
 def test_tenkyu_floor12_row_line():

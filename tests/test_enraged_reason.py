@@ -38,7 +38,7 @@ TWO_ENRAGES = """{actions: [
 FLOOR_15 = """{
   tags: [{name: "Enrage", variants: [{when: "When all parts break", details: ["×1.3", "for 999 turns"]}]}],
   enemies: [{actions: [
-    {when: "Preemptive", text: "Enemy ATK up, Preemptive (for 1 turn - ×3)", tags: ["Enemy ATK up", "Preemptive"]},
+    {when: "Preemptive", text: "Enemy ATK ×3 (1 turn)", tags: ["Enemy ATK up", "Preemptive"]},
     {when: "One at random", text: "Damage void", tags: ["Damage void"], hit: 20400000, enraged_hit: 26520000}
   ]}]
 }"""

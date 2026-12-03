@@ -212,7 +212,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage from Light, Dark (4 turns)"
             }
           ]
         },
@@ -240,7 +241,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "5×4 board size change (3 turns)"
             }
           ]
         },
@@ -268,7 +270,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Damage cap set to 2B (2 turns)"
             }
           ]
         },
@@ -292,7 +295,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy DEF +7B (2 turns)"
             }
           ]
         },
@@ -320,7 +324,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy damage taken −50% (1 turn)"
             }
           ]
         },
@@ -343,7 +348,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enrage: ATK ×1.3"
             }
           ]
         },
@@ -444,7 +450,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "2 roulette orbs: Light, Heart (1 turn)"
             }
           ]
         },
@@ -471,7 +478,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         }
@@ -498,7 +506,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -519,7 +527,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Preemptive (for 3 turns - 5×4)",
+              "text": "5×4 board size change (3 turns)",
               "tags": [
                 "Board change",
                 "Preemptive"
@@ -559,7 +567,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 2B, Preemptive (for 2 turns)",
+              "text": "Damage cap set to 2B (2 turns)",
               "tags": [
                 "Damage cap set",
                 "Preemptive"
@@ -581,7 +589,7 @@
               "timing_kind": "part_break",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy DEF up (for 2 turns - DEF +7B)",
+              "text": "Enemy DEF +7B (2 turns)",
               "tags": [
                 "Enemy DEF up"
               ],
@@ -618,7 +626,7 @@
               "timing_kind": "part_break",
               "order": null,
               "source": "GameWith",
-              "text": "Enrage (×1.3)",
+              "text": "Enrage: ATK ×1.3",
               "tags": [
                 "Enrage"
               ],
@@ -638,7 +646,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy damage reduction (for 1 turn - 50%)",
+              "text": "Enemy damage taken −50% (1 turn)",
               "tags": [
                 "Enemy damage reduction"
               ],
@@ -675,7 +683,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Attribute absorb (for 4 turns - Light, Dark)",
+              "text": "Absorbs damage from Light, Dark (4 turns)",
               "tags": [
                 "Attribute absorb"
               ],
@@ -712,7 +720,7 @@
               "timing_kind": "normal",
               "order": null,
               "source": "GameWith",
-              "text": "Roulette (for 1 turn - Light, Heart - 2 orbs)",
+              "text": "2 roulette orbs: Light, Heart (1 turn)",
               "tags": [
                 "Roulette"
               ],
@@ -763,7 +771,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy DEF +5B (2 turns)"
             }
           ]
         },
@@ -785,7 +794,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Enrage: ATK ×10"
             },
             {
               "when": "When 2 or fewer remain",
@@ -794,7 +804,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Enrage: ATK ×10"
             }
           ]
         },
@@ -862,7 +873,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Skill delay (4 turns)"
             }
           ]
         },
@@ -888,7 +900,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -915,7 +928,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Weakened orbs skyfall (4 turns)"
             }
           ]
         }
@@ -953,7 +967,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Weakened orbs, Preemptive (for 4 turns)",
+              "text": "Weakened orbs skyfall (4 turns)",
               "tags": [
                 "Weakened orbs",
                 "Preemptive"
@@ -974,7 +988,7 @@
               "timing_kind": "remaining_le",
               "order": null,
               "source": "AppMedia",
-              "text": "Enrage (×10)",
+              "text": "Enrage: ATK ×10",
               "tags": [
                 "Enrage"
               ],
@@ -1022,7 +1036,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy DEF up, Preemptive (for 2 turns - DEF +5B)",
+              "text": "Enemy DEF +5B (2 turns)",
               "tags": [
                 "Enemy DEF up",
                 "Preemptive"
@@ -1044,7 +1058,7 @@
               "timing_kind": "remaining_eq",
               "order": null,
               "source": "GameWith",
-              "text": "Enrage (×10)",
+              "text": "Enrage: ATK ×10",
               "tags": [
                 "Enrage"
               ],
@@ -1074,7 +1088,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -1113,7 +1127,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Skill delay, Preemptive (for 4 turns)",
+              "text": "Skill delay (4 turns)",
               "tags": [
                 "Skill delay",
                 "Preemptive"
@@ -1134,7 +1148,7 @@
               "timing_kind": "remaining_le",
               "order": null,
               "source": "AppMedia",
-              "text": "Enrage (×10)",
+              "text": "Enrage: ATK ×10",
               "tags": [
                 "Enrage"
               ],
@@ -1184,7 +1198,8 @@
               ],
               "enemies": [
                 "Reincarnated Lumiel"
-              ]
+              ],
+              "text": "Absorbs damage from Light, Dark (10 turns)"
             }
           ],
           "not_reported_for": [
@@ -1215,7 +1230,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (10 turns)"
             }
           ]
         },
@@ -1236,7 +1252,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Full-board change: Wood, Dark, Heart"
             }
           ]
         },
@@ -1375,7 +1392,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "4 roulette orbs: All colors (1 turn)"
             }
           ]
         },
@@ -1402,7 +1420,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -1424,7 +1443,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Tape on top row (3 turns)"
             }
           ]
         },
@@ -1451,7 +1471,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Thorn orbs (3 turns)"
             }
           ]
         },
@@ -1476,7 +1497,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Unmatchable: Light, Dark (1 turn)"
             }
           ]
         }
@@ -1496,7 +1518,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Thorn orbs, Preemptive (for 3 turns)",
+              "text": "Thorn orbs (3 turns)",
               "tags": [
                 "Thorn orbs",
                 "Preemptive"
@@ -1517,7 +1539,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage void, Preemptive (for 10 turns - 5B or more)",
+              "text": "Voids damage of 5B or more (10 turns)",
               "tags": [
                 "Damage void",
                 "Preemptive"
@@ -1557,7 +1579,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Unmatchable, Preemptive (for 1 turn - Light, Dark)",
+              "text": "Unmatchable: Light, Dark (1 turn)",
               "tags": [
                 "Unmatchable",
                 "Preemptive"
@@ -1589,7 +1611,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -1610,7 +1632,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Attribute absorb, Preemptive (for 10 turns - Light, Dark)",
+              "text": "Absorbs damage from Light, Dark (10 turns)",
               "tags": [
                 "Attribute absorb",
                 "Preemptive"
@@ -1650,7 +1672,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Roulette, Preemptive (for 1 turn - All colors - 4 orbs)",
+              "text": "4 roulette orbs: All colors (1 turn)",
               "tags": [
                 "Roulette",
                 "Preemptive"
@@ -1673,7 +1695,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Tape on top row (for 3 turns)",
+              "text": "Tape on top row (3 turns)",
               "tags": [
                 "Tape"
               ],
@@ -1694,7 +1716,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Full-board change (Wood, Dark, Heart)",
+              "text": "Full-board change: Wood, Dark, Heart",
               "tags": [
                 "Full-board change"
               ],
@@ -1742,7 +1764,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Awoken bind (1 turn)"
             }
           ]
         },
@@ -1769,7 +1792,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Bind (1 turn)"
             }
           ]
         },
@@ -1794,7 +1818,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "7×6 board size change (1 turn)"
             }
           ]
         },
@@ -1822,7 +1847,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage from 11 or fewer combos (1 turn)"
             }
           ]
         },
@@ -1849,7 +1875,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Generate 1 shield"
             }
           ]
         },
@@ -1870,7 +1897,8 @@
               ],
               "sources": [
                 "Altema"
-              ]
+              ],
+              "text": "Full-board change: Light, Dark, Heart"
             }
           ]
         },
@@ -1897,7 +1925,8 @@
                 "Altema",
                 "AppMedia",
                 "Game8"
-              ]
+              ],
+              "text": "Move time ×3 (1 turn)"
             }
           ]
         },
@@ -1922,7 +1951,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Spawns 9 Dark orbs"
             },
             {
               "when": "Preemptive",
@@ -1933,7 +1963,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Spawns 12 Light, Dark, Heart orbs"
             }
           ]
         },
@@ -2082,7 +2113,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Skill charge (2 turns)"
             }
           ]
         },
@@ -2105,7 +2137,8 @@
               "sources": [
                 "Altema",
                 "GameWith"
-              ]
+              ],
+              "text": "Skill haste +2 turns"
             }
           ]
         },
@@ -2132,7 +2165,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Skyfall increase (4 turns)"
             }
           ]
         },
@@ -2159,7 +2193,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Super blind (4 turns)"
             }
           ]
         },
@@ -2178,7 +2213,8 @@
               "details": [],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Void buffs"
             }
           ]
         }
@@ -2198,7 +2234,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Invulnerable, Preemptive",
+              "text": "Invulnerable",
               "tags": [
                 "Invulnerable",
                 "Preemptive"
@@ -2217,7 +2253,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Awoken bind, Preemptive (for 1 turn)",
+              "text": "Awoken bind (1 turn)",
               "tags": [
                 "Awoken bind",
                 "Preemptive"
@@ -2238,7 +2274,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Bind, Preemptive (for 1 turn)",
+              "text": "Bind (1 turn)",
               "tags": [
                 "Bind",
                 "Preemptive"
@@ -2259,7 +2295,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Move time ×2, Preemptive (for 1 turn)",
+              "text": "Move time ×2 (1 turn)",
               "tags": [
                 "Move-time change",
                 "Preemptive"
@@ -2281,7 +2317,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Combo void, Preemptive (for 1 turn - 11 or fewer combos)",
+              "text": "Voids damage from 11 or fewer combos (1 turn)",
               "tags": [
                 "Combo void",
                 "Preemptive"
@@ -2303,7 +2339,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Preemptive (for 1 turn - 7×6)",
+              "text": "7×6 board size change (1 turn)",
               "tags": [
                 "Board change",
                 "Preemptive"
@@ -2325,7 +2361,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Orbs spawned, Preemptive (Light, Dark, Heart - 12 orbs)",
+              "text": "Spawns 12 Light, Dark, Heart orbs",
               "tags": [
                 "Orbs spawned",
                 "Preemptive"
@@ -2403,7 +2439,7 @@
               "timing_kind": "lesson_pass",
               "order": null,
               "source": "GameWith",
-              "text": "Super blind, Skyfall increase (for 4 turns)",
+              "text": "Super blind, Skyfall increase (4 turns)",
               "tags": [
                 "Super blind",
                 "Skyfall increase"
@@ -2474,7 +2510,7 @@
               "timing_kind": "normal",
               "order": 1,
               "source": "GameWith",
-              "text": "Orbs spawned (Dark - 9 orbs)",
+              "text": "Spawns 9 Dark orbs",
               "tags": [
                 "Orbs spawned"
               ],
@@ -2560,7 +2596,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Move time halved (2 turns)"
             }
           ]
         },
@@ -2583,7 +2620,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Orb change: Water"
             }
           ]
         },
@@ -2605,7 +2643,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Spawns 8 Bomb orbs"
             }
           ]
         },
@@ -2685,7 +2724,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Skill delay (5 turns)"
             }
           ]
         },
@@ -2702,7 +2742,8 @@
               "details": [],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Sliver-HP enrage"
             }
           ]
         },
@@ -2729,7 +2770,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -2756,7 +2798,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Void assists (5 turns)"
             }
           ]
         }
@@ -2778,7 +2821,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -2799,7 +2842,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Skill delay, Preemptive (for 5 turns)",
+              "text": "Skill delay (5 turns)",
               "tags": [
                 "Skill delay",
                 "Preemptive"
@@ -2820,7 +2863,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Void assists, Preemptive (for 5 turns)",
+              "text": "Void assists (5 turns)",
               "tags": [
                 "Void assists",
                 "Preemptive"
@@ -2841,7 +2884,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Move time halved (for 2 turns)",
+              "text": "Move time halved (2 turns)",
               "tags": [
                 "Move-time change"
               ],
@@ -2878,7 +2921,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Orb change (Water)",
+              "text": "Orb change: Water",
               "tags": [
                 "Orb change"
               ],
@@ -2914,7 +2957,7 @@
               "timing_kind": "normal",
               "order": null,
               "source": "GameWith",
-              "text": "Bombs, Orbs spawned (Bomb - 8 orbs)",
+              "text": "Spawns 8 Bomb orbs",
               "tags": [
                 "Bombs",
                 "Orbs spawned"
@@ -2965,7 +3008,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage of 5B or more (4 turns)"
             }
           ]
         },
@@ -2992,7 +3036,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy ATK ×5 (1 turn)"
             }
           ]
         },
@@ -3013,7 +3058,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy attribute change"
             }
           ]
         },
@@ -3040,7 +3086,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Full-board change: Heart"
             }
           ]
         },
@@ -3151,7 +3198,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -3176,7 +3224,8 @@
               ],
               "sources": [
                 "Game8"
-              ]
+              ],
+              "text": "Super resolve: 50%"
             }
           ]
         }
@@ -3198,7 +3247,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -3219,7 +3268,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage absorb, Preemptive (for 4 turns - 5B or more)",
+              "text": "Absorbs damage of 5B or more (4 turns)",
               "tags": [
                 "Damage absorb",
                 "Preemptive"
@@ -3259,7 +3308,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy ATK up, Preemptive (for 1 turn - ×5)",
+              "text": "Enemy ATK ×5 (1 turn)",
               "tags": [
                 "Enemy ATK up",
                 "Preemptive"
@@ -3315,7 +3364,7 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change (Heart)",
+              "text": "Full-board change: Heart",
               "tags": [
                 "Full-board change"
               ],
@@ -3363,7 +3412,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy DEF +7B (2 turns)"
             }
           ]
         },
@@ -3386,7 +3436,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enrage: ATK ×10"
             }
           ]
         },
@@ -3408,7 +3459,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Spawns 6 each of Light, Jammer"
             }
           ]
         },
@@ -3492,7 +3544,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Skill bind (5 turns)"
             }
           ]
         },
@@ -3513,7 +3566,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Super blind (3 turns)"
             }
           ]
         },
@@ -3540,7 +3594,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Weakened orbs skyfall (4 turns)"
             }
           ]
         }
@@ -3578,7 +3633,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Skill bind, Preemptive (for 5 turns)",
+              "text": "Skill bind (5 turns)",
               "tags": [
                 "Skill bind",
                 "Preemptive"
@@ -3615,7 +3670,7 @@
               "timing_kind": "normal",
               "order": null,
               "source": "GameWith",
-              "text": "Orbs spawned (Light, Jammer - 6 orbs each)",
+              "text": "Spawns 6 each of Light, Jammer",
               "tags": [
                 "Orbs spawned"
               ],
@@ -3636,7 +3691,7 @@
               "timing_kind": "remaining_eq",
               "order": null,
               "source": "GameWith",
-              "text": "Enrage (×10)",
+              "text": "Enrage: ATK ×10",
               "tags": [
                 "Enrage"
               ],
@@ -3666,7 +3721,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy DEF up, Preemptive (for 2 turns - DEF +7B)",
+              "text": "Enemy DEF +7B (2 turns)",
               "tags": [
                 "Enemy DEF up",
                 "Preemptive"
@@ -3706,7 +3761,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Weakened orbs, Preemptive (for 4 turns)",
+              "text": "Weakened orbs skyfall (4 turns)",
               "tags": [
                 "Weakened orbs",
                 "Preemptive"
@@ -3743,7 +3798,7 @@
               "timing_kind": "normal",
               "order": null,
               "source": "GameWith",
-              "text": "Super blind (for 3 turns)",
+              "text": "Super blind (3 turns)",
               "tags": [
                 "Super blind"
               ],
@@ -3763,7 +3818,7 @@
               "timing_kind": "remaining_eq",
               "order": null,
               "source": "GameWith",
-              "text": "Enrage (×10)",
+              "text": "Enrage: ATK ×10",
               "tags": [
                 "Enrage"
               ],
@@ -3845,7 +3900,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (99 turns)"
             }
           ]
         }
@@ -3865,7 +3921,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 99 turns)",
+              "text": "Status shield (99 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -3896,7 +3952,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 99 turns)",
+              "text": "Status shield (99 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -3945,7 +4001,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Awoken bind (2 turns)"
             }
           ]
         },
@@ -3966,7 +4023,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Full-board change: Fire"
             }
           ]
         },
@@ -4037,7 +4095,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Skyfall increase: Fire (4 turns)"
             }
           ]
         },
@@ -4064,7 +4123,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -4091,7 +4151,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Thorn orbs (2 turns)"
             }
           ]
         }
@@ -4111,7 +4172,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -4132,7 +4193,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Thorn orbs, Preemptive (for 2 turns)",
+              "text": "Thorn orbs (2 turns)",
               "tags": [
                 "Thorn orbs",
                 "Preemptive"
@@ -4171,7 +4232,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Awoken bind, Preemptive (for 2 turns)",
+              "text": "Awoken bind (2 turns)",
               "tags": [
                 "Awoken bind",
                 "Preemptive"
@@ -4192,7 +4253,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Skyfall increase (for 4 turns - Fire)",
+              "text": "Skyfall increase: Fire (4 turns)",
               "tags": [
                 "Skyfall increase"
               ],
@@ -4213,7 +4274,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Full-board change (Fire)",
+              "text": "Full-board change: Fire",
               "tags": [
                 "Full-board change"
               ],
@@ -4257,7 +4318,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Combo reduction (3 turns)"
             },
             {
               "when": "Action 2",
@@ -4266,7 +4328,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Combo reduction (1 turn)"
             }
           ]
         },
@@ -4289,7 +4352,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (4 turns)"
             },
             {
               "when": "Below 50% HP",
@@ -4299,7 +4363,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (4 turns)"
             }
           ]
         },
@@ -4318,7 +4383,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy attribute change"
             },
             {
               "when": "Action 2",
@@ -4326,7 +4392,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy attribute change"
             }
           ]
         },
@@ -4352,7 +4419,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Generate 1 shield"
             }
           ]
         },
@@ -4375,7 +4443,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enrage: ATK ×5"
             }
           ]
         },
@@ -4397,7 +4466,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Full-board change: Fire, Light"
             }
           ]
         },
@@ -4424,7 +4494,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "No skyfall combos (4 turns)"
             }
           ]
         },
@@ -4494,7 +4565,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "6 roulette orbs on bottom row: All colors (4 turns)"
             }
           ]
         },
@@ -4522,7 +4594,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             },
             {
               "when": "Preemptive",
@@ -4534,7 +4607,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (4 turns)"
             }
           ]
         }
@@ -4554,7 +4628,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -4575,7 +4649,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 1 shield, Preemptive",
+              "text": "Generate 1 shield",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
@@ -4614,7 +4688,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Roulette, Preemptive (for 4 turns - All colors - Bottom row)",
+              "text": "Roulette on bottom row: All colors (4 turns)",
               "tags": [
                 "Roulette",
                 "Preemptive"
@@ -4637,7 +4711,7 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Combo reduction (for 3 turns)",
+              "text": "Combo reduction (3 turns)",
               "tags": [
                 "Combo reduction"
               ],
@@ -4673,7 +4747,7 @@
               "timing_kind": "nth_action",
               "order": null,
               "source": "GameWith",
-              "text": "Damage void (for 4 turns - 5B or more)",
+              "text": "Voids damage of 5B or more (4 turns)",
               "tags": [
                 "Damage void"
               ],
@@ -4710,7 +4784,7 @@
               "timing_kind": "nth_action",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change (Fire, Light)",
+              "text": "Full-board change: Fire, Light",
               "tags": [
                 "Full-board change"
               ],
@@ -4730,7 +4804,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Full-board change (Fire, Light)",
+              "text": "Full-board change: Fire, Light",
               "tags": [
                 "Full-board change"
               ],
@@ -4760,7 +4834,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 4 turns)",
+              "text": "Status shield (4 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -4781,7 +4855,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 1 shield, Preemptive",
+              "text": "Generate 1 shield",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
@@ -4820,7 +4894,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "No skyfall combos, Preemptive (for 4 turns)",
+              "text": "No skyfall combos (4 turns)",
               "tags": [
                 "No skyfall combos",
                 "Preemptive"
@@ -4925,7 +4999,7 @@
               "timing_kind": "nth_action",
               "order": null,
               "source": "GameWith",
-              "text": "Enrage (×5)",
+              "text": "Enrage: ATK ×5",
               "tags": [
                 "Enrage"
               ],
@@ -4973,7 +5047,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage from 1 random color (4 turns)"
             }
           ]
         },
@@ -4996,7 +5071,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Board refresh"
             }
           ]
         },
@@ -5022,7 +5098,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (4 turns)"
             }
           ]
         },
@@ -5047,7 +5124,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Full-board change: Water, Heart"
             }
           ]
         },
@@ -5129,7 +5207,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "ATK reduced by 75% (1 turn)"
             },
             {
               "when": "When 1 remains",
@@ -5139,7 +5218,8 @@
               ],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "ATK reduced by 75% (3 turns)"
             }
           ]
         },
@@ -5166,7 +5246,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -5190,7 +5271,8 @@
               ],
               "sources": [
                 "Game8"
-              ]
+              ],
+              "text": "Super resolve: 50%"
             }
           ]
         },
@@ -5216,7 +5298,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Unmatchable: Heart (2 turns)"
             }
           ]
         },
@@ -5244,7 +5327,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Reduce RCV by 50% (10 turns)"
             }
           ]
         }
@@ -5282,7 +5366,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Attribute absorb, Preemptive (for 4 turns - 1 random color)",
+              "text": "Absorbs damage from 1 random color (4 turns)",
               "tags": [
                 "Attribute absorb",
                 "Preemptive"
@@ -5320,7 +5404,7 @@
               "timing_kind": "normal",
               "order": null,
               "source": "GameWith",
-              "text": "Reduce ATK (for 1 turn - ATK reduced by 75%)",
+              "text": "ATK reduced by 75% (1 turn)",
               "tags": [
                 "Reduce ATK"
               ],
@@ -5341,7 +5425,7 @@
               "timing_kind": "remaining_eq",
               "order": null,
               "source": "AppMedia",
-              "text": "Reduce ATK (for 3 turns - ATK reduced by 75%)",
+              "text": "ATK reduced by 75% (3 turns)",
               "tags": [
                 "Reduce ATK"
               ],
@@ -5374,7 +5458,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -5413,7 +5497,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Unmatchable, Preemptive (for 2 turns - Heart)",
+              "text": "Unmatchable: Heart (2 turns)",
               "tags": [
                 "Unmatchable",
                 "Preemptive"
@@ -5435,7 +5519,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Damage void (for 4 turns - 5B or more)",
+              "text": "Voids damage of 5B or more (4 turns)",
               "tags": [
                 "Damage void"
               ],
@@ -5472,7 +5556,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change (Water, Heart)",
+              "text": "Full-board change: Water, Heart",
               "tags": [
                 "Full-board change"
               ],
@@ -5492,7 +5576,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "RCV halved (for 10 turns)",
+              "text": "Reduce RCV by 50% (10 turns)",
               "tags": [
                 "Your RCV down"
               ],
@@ -5576,7 +5660,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy ATK ×3.5 (1 turn)"
             }
           ]
         },
@@ -5604,7 +5689,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy damage taken −50% (1 turn)"
             }
           ]
         },
@@ -5713,7 +5799,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         }
@@ -5733,7 +5820,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -5754,7 +5841,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy damage reduction, Preemptive (for 1 turn - 50%)",
+              "text": "Enemy damage taken −50% (1 turn)",
               "tags": [
                 "Enemy damage reduction",
                 "Preemptive"
@@ -5776,7 +5863,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy ATK up, Preemptive (for 1 turn - ×3.5)",
+              "text": "Enemy ATK ×3.5 (1 turn)",
               "tags": [
                 "Enemy ATK up",
                 "Preemptive"
@@ -5798,7 +5885,7 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Jammers (for 4 turns - Jammer)",
+              "text": "Jammers (4 turns)",
               "tags": [
                 "Jammers"
               ],
@@ -5866,7 +5953,8 @@
               ],
               "enemies": [
                 "Past of the Divine Transcendence, Urd"
-              ]
+              ],
+              "text": "Absorbs damage from Fire, Light (4 turns)"
             },
             {
               "when": "Preemptive",
@@ -5880,7 +5968,8 @@
               ],
               "enemies": [
                 "Present of the Divine Transcendence, Verdandi"
-              ]
+              ],
+              "text": "Absorbs damage from Water, Wood (4 turns)"
             }
           ],
           "not_reported_for": [
@@ -5900,7 +5989,8 @@
               "details": [],
               "sources": [
                 "Altema"
-              ]
+              ],
+              "text": "Big hit / lethal"
             }
           ]
         },
@@ -5928,7 +6018,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage from 11 or fewer combos (2 turns)"
             }
           ]
         },
@@ -5956,7 +6047,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (4 turns)"
             }
           ]
         },
@@ -5984,7 +6076,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy DEF +8B (2 turns)"
             }
           ]
         },
@@ -6013,7 +6106,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy damage taken −50% (2 turns)"
             },
             {
               "when": "On super resolve",
@@ -6025,7 +6119,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy damage taken −75% (4 turns)"
             }
           ]
         },
@@ -6044,7 +6139,8 @@
               "sources": [
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy turn timer change"
             }
           ]
         },
@@ -6073,7 +6169,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Full-board change: Fire, Light, Heart"
             },
             {
               "when": "Preemptive",
@@ -6085,7 +6182,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Full-board change: Water, Dark, Heart"
             },
             {
               "when": "Preemptive",
@@ -6097,7 +6195,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Full-board change: Water, Wood, Heart"
             }
           ]
         },
@@ -6125,7 +6224,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Move time halved (2 turns)"
             }
           ]
         },
@@ -6146,7 +6246,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Orb change: Top row → Fire, Bottom row → Light"
             }
           ]
         },
@@ -6308,7 +6409,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "ATK reduced by 80% (2 turns)"
             }
           ]
         },
@@ -6337,7 +6439,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "2 roulette orbs: Water, Dark, Heart (4 turns)"
             }
           ]
         },
@@ -6361,7 +6464,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield"
             },
             {
               "when": "Preemptive",
@@ -6373,7 +6477,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -6397,7 +6502,8 @@
               ],
               "sources": [
                 "Game8"
-              ]
+              ],
+              "text": "Super resolve: 50%"
             }
           ]
         }
@@ -6419,7 +6525,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -6440,7 +6546,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Attribute absorb, Preemptive (for 4 turns - Fire, Light)",
+              "text": "Absorbs damage from Fire, Light (4 turns)",
               "tags": [
                 "Attribute absorb",
                 "Preemptive"
@@ -6480,7 +6586,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change, Preemptive (Fire, Light, Heart)",
+              "text": "Full-board change: Fire, Light, Heart",
               "tags": [
                 "Full-board change",
                 "Preemptive"
@@ -6501,7 +6607,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy damage reduction (for 2 turns - 50%)",
+              "text": "Enemy damage taken −50% (2 turns)",
               "tags": [
                 "Enemy damage reduction"
               ],
@@ -6538,7 +6644,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Reduce ATK (for 2 turns - ATK reduced by 80%)",
+              "text": "ATK reduced by 80% (2 turns)",
               "tags": [
                 "Reduce ATK"
               ],
@@ -6575,7 +6681,7 @@
               "timing_kind": "normal",
               "order": 2,
               "source": "GameWith",
-              "text": "Orb change (Top row → Fire, Bottom row → Light)",
+              "text": "Orb change: Top row → Fire, Bottom row → Light",
               "tags": [
                 "Orb change"
               ],
@@ -6608,7 +6714,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -6629,7 +6735,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Combo void, Preemptive (for 2 turns - 11 or fewer combos)",
+              "text": "Voids damage from 11 or fewer combos (2 turns)",
               "tags": [
                 "Combo void",
                 "Preemptive"
@@ -6669,7 +6775,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change, Preemptive (Water, Dark, Heart)",
+              "text": "Full-board change: Water, Dark, Heart",
               "tags": [
                 "Full-board change",
                 "Preemptive"
@@ -6708,7 +6814,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Damage void (for 4 turns - 5B or more)",
+              "text": "Voids damage of 5B or more (4 turns)",
               "tags": [
                 "Damage void"
               ],
@@ -6729,7 +6835,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy damage reduction (for 4 turns - 75%)",
+              "text": "Enemy damage taken −75% (4 turns)",
               "tags": [
                 "Enemy damage reduction"
               ],
@@ -6750,7 +6856,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Roulette (for 4 turns - Water, Dark, Heart - 2 orbs)",
+              "text": "2 roulette orbs: Water, Dark, Heart (4 turns)",
               "tags": [
                 "Roulette"
               ],
@@ -6784,7 +6890,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -6805,7 +6911,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Attribute absorb, Preemptive (for 4 turns - Water, Wood)",
+              "text": "Absorbs damage from Water, Wood (4 turns)",
               "tags": [
                 "Attribute absorb",
                 "Preemptive"
@@ -6845,7 +6951,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change, Preemptive (Water, Wood, Heart)",
+              "text": "Full-board change: Water, Wood, Heart",
               "tags": [
                 "Full-board change",
                 "Preemptive"
@@ -6866,7 +6972,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy DEF up (for 2 turns - DEF +8B)",
+              "text": "Enemy DEF +8B (2 turns)",
               "tags": [
                 "Enemy DEF up"
               ],
@@ -6903,7 +7009,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Move time halved (for 2 turns)",
+              "text": "Move time halved (2 turns)",
               "tags": [
                 "Move-time change"
               ],
@@ -6952,7 +7058,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Awoken bind (2 turns)"
             }
           ]
         },
@@ -6975,7 +7082,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Bind (2 turns)"
             }
           ]
         },
@@ -7001,7 +7109,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "7×6 board size change (2 turns)"
             }
           ]
         },
@@ -7027,7 +7136,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage from 14 or fewer combos (2 turns)"
             }
           ]
         },
@@ -7053,7 +7163,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Generate 2 shields"
             }
           ]
         },
@@ -7074,7 +7185,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Orb change: Light, Heart"
             }
           ]
         },
@@ -7164,7 +7276,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         }
@@ -7184,7 +7297,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -7205,7 +7318,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 2 shields, Preemptive",
+              "text": "Generate 2 shields",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
@@ -7226,7 +7339,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Awoken bind, Preemptive (for 2 turns)",
+              "text": "Awoken bind (2 turns)",
               "tags": [
                 "Awoken bind",
                 "Preemptive"
@@ -7247,7 +7360,7 @@
               "timing_kind": "normal",
               "order": 1,
               "source": "GameWith",
-              "text": "Bind (for 2 turns)",
+              "text": "Bind (2 turns)",
               "tags": [
                 "Bind"
               ],
@@ -7267,7 +7380,7 @@
               "timing_kind": "normal",
               "order": 2,
               "source": "GameWith",
-              "text": "Orb change (Light, Heart)",
+              "text": "Orb change: Light, Heart",
               "tags": [
                 "Orb change"
               ],
@@ -7303,7 +7416,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Combo void (for 2 turns - 14 or fewer combos)",
+              "text": "Voids damage from 14 or fewer combos (2 turns)",
               "tags": [
                 "Combo void"
               ],
@@ -7340,7 +7453,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Board change (for 2 turns - 7×6)",
+              "text": "7×6 board size change (2 turns)",
               "tags": [
                 "Board change"
               ],
@@ -7386,7 +7499,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage from Dark (1 turn)"
             }
           ]
         },
@@ -7410,7 +7524,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage from 12 or fewer combos (1 turn)"
             }
           ]
         },
@@ -7434,7 +7549,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage of 5B or more (1 turn)"
             }
           ]
         },
@@ -7461,7 +7577,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (10 turns)"
             }
           ]
         },
@@ -7485,7 +7602,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Move time −75% (1 turn)"
             }
           ]
         },
@@ -7582,7 +7700,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "2 roulette orbs: Light, Heart (1 turn)"
             }
           ]
         },
@@ -7609,7 +7728,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (10 turns)"
             }
           ]
         },
@@ -7634,7 +7754,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Void assists (1 turn)"
             },
             {
               "when": "Action 6",
@@ -7644,7 +7765,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Void assists (1 turn)"
             },
             {
               "when": "Preemptive",
@@ -7656,7 +7778,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Void assists (1 turn)"
             }
           ]
         }
@@ -7676,7 +7799,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 10 turns)",
+              "text": "Status shield (10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -7697,7 +7820,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage void, Preemptive (for 10 turns - 5B or more)",
+              "text": "Voids damage of 5B or more (10 turns)",
               "tags": [
                 "Damage void",
                 "Preemptive"
@@ -7737,7 +7860,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Void assists, Preemptive (for 1 turn)",
+              "text": "Void assists (1 turn)",
               "tags": [
                 "Void assists",
                 "Preemptive"
@@ -7758,7 +7881,7 @@
               "timing_kind": "sequence",
               "order": 1,
               "source": "GameWith",
-              "text": "Roulette (for 1 turn - Light, Heart - 2 orbs)",
+              "text": "2 roulette orbs: Light, Heart (1 turn)",
               "tags": [
                 "Roulette"
               ],
@@ -7796,7 +7919,7 @@
               "timing_kind": "sequence",
               "order": 2,
               "source": "GameWith",
-              "text": "Damage absorb (for 1 turn - 5B or more)",
+              "text": "Absorbs damage of 5B or more (1 turn)",
               "tags": [
                 "Damage absorb"
               ],
@@ -7833,7 +7956,7 @@
               "timing_kind": "sequence",
               "order": 3,
               "source": "GameWith",
-              "text": "Void assists (for 1 turn)",
+              "text": "Void assists (1 turn)",
               "tags": [
                 "Void assists"
               ],
@@ -7853,7 +7976,7 @@
               "timing_kind": "sequence",
               "order": 4,
               "source": "GameWith",
-              "text": "Move time −75% (for 1 turn)",
+              "text": "Move time −75% (1 turn)",
               "tags": [
                 "Move-time change"
               ],
@@ -7890,7 +8013,7 @@
               "timing_kind": "sequence",
               "order": 5,
               "source": "GameWith",
-              "text": "Combo void (for 1 turn - 12 or fewer combos)",
+              "text": "Voids damage from 12 or fewer combos (1 turn)",
               "tags": [
                 "Combo void"
               ],
@@ -7927,7 +8050,7 @@
               "timing_kind": "sequence",
               "order": 6,
               "source": "GameWith",
-              "text": "Void assists (for 1 turn)",
+              "text": "Void assists (1 turn)",
               "tags": [
                 "Void assists"
               ],
@@ -7947,7 +8070,7 @@
               "timing_kind": "sequence",
               "order": 7,
               "source": "GameWith",
-              "text": "Attribute absorb (for 1 turn - Dark)",
+              "text": "Absorbs damage from Dark (1 turn)",
               "tags": [
                 "Attribute absorb"
               ],
@@ -8009,7 +8132,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage from 1 random color (1 turn)"
             }
           ]
         },
@@ -8035,7 +8159,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Absorbs damage from 14 or fewer combos (2 turns)"
             }
           ]
         },
@@ -8057,7 +8182,8 @@
               ],
               "sources": [
                 "Altema"
-              ]
+              ],
+              "text": "Absorbs damage of 5B or more (1 turn)"
             }
           ]
         },
@@ -8083,7 +8209,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Damage cap set to 2B (4 turns)"
             }
           ]
         },
@@ -8107,7 +8234,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Voids damage of 5B or more (1 turn)"
             }
           ]
         },
@@ -8135,7 +8263,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy ATK ×3 (1 turn)"
             }
           ]
         },
@@ -8159,7 +8288,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Enemy DEF +5B (1 turn)"
             }
           ]
         },
@@ -8180,7 +8310,8 @@
               ],
               "sources": [
                 "Altema"
-              ]
+              ],
+              "text": "Enrage: ATK ×1.3"
             }
           ]
         },
@@ -8207,7 +8338,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Full-board change: Light"
             }
           ]
         },
@@ -8235,7 +8367,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Move time halved (3 turns)"
             }
           ]
         },
@@ -8322,7 +8455,8 @@
               "sources": [
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "ATK reduced by 75% (1 turn)"
             }
           ]
         },
@@ -8349,7 +8483,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "2 roulette orbs: All colors (4 turns)"
             }
           ]
         },
@@ -8376,7 +8511,8 @@
                 "Altema",
                 "AppMedia",
                 "GameWith"
-              ]
+              ],
+              "text": "Skyfall increase: Light, Heart (10 turns)"
             }
           ]
         },
@@ -8403,7 +8539,8 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
+              ],
+              "text": "Status shield (25 turns)"
             }
           ]
         },
@@ -8436,7 +8573,8 @@
               "details": [],
               "sources": [
                 "AppMedia"
-              ]
+              ],
+              "text": "Weakened orbs"
             },
             {
               "when": "One at random",
@@ -8445,7 +8583,8 @@
               ],
               "sources": [
                 "GameWith"
-              ]
+              ],
+              "text": "Weaken 3 orbs"
             }
           ]
         }
@@ -8476,7 +8615,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive (for 25 turns)",
+              "text": "Status shield (25 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
@@ -8497,7 +8636,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Skyfall increase, Preemptive (for 10 turns - Light, Heart)",
+              "text": "Skyfall increase: Light, Heart (10 turns)",
               "tags": [
                 "Skyfall increase",
                 "Preemptive"
@@ -8519,7 +8658,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Enemy ATK up, Preemptive (for 1 turn - ×3)",
+              "text": "Enemy ATK ×3 (1 turn)",
               "tags": [
                 "Enemy ATK up",
                 "Preemptive"
@@ -8541,7 +8680,7 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Move time halved (for 3 turns)",
+              "text": "Move time halved (3 turns)",
               "tags": [
                 "Move-time change"
               ],
@@ -8578,7 +8717,7 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Full-board change (Light)",
+              "text": "Full-board change: Light",
               "tags": [
                 "Full-board change"
               ],
@@ -8598,7 +8737,7 @@
               "timing_kind": "random",
               "order": 1,
               "source": "GameWith",
-              "text": "Damage void (for 1 turn - 5B or more)",
+              "text": "Voids damage of 5B or more (1 turn)",
               "tags": [
                 "Damage void"
               ],
@@ -8635,7 +8774,7 @@
               "timing_kind": "random",
               "order": 2,
               "source": "GameWith",
-              "text": "Attribute absorb (for 1 turn - 1 random color)",
+              "text": "Absorbs damage from 1 random color (1 turn)",
               "tags": [
                 "Attribute absorb"
               ],
@@ -8672,7 +8811,7 @@
               "timing_kind": "random",
               "order": 3,
               "source": "GameWith",
-              "text": "Reduce ATK (for 1 turn - ATK reduced by 75%)",
+              "text": "ATK reduced by 75% (1 turn)",
               "tags": [
                 "Reduce ATK"
               ],
@@ -8709,7 +8848,7 @@
               "timing_kind": "random",
               "order": 4,
               "source": "GameWith",
-              "text": "Attribute absorb (for 1 turn - 1 random color)",
+              "text": "Absorbs damage from 1 random color (1 turn)",
               "tags": [
                 "Attribute absorb"
               ],
@@ -8746,7 +8885,7 @@
               "timing_kind": "random",
               "order": 5,
               "source": "GameWith",
-              "text": "Enemy DEF up (for 1 turn - DEF +5B)",
+              "text": "Enemy DEF +5B (1 turn)",
               "tags": [
                 "Enemy DEF up"
               ],
@@ -8783,7 +8922,7 @@
               "timing_kind": "random",
               "order": 6,
               "source": "GameWith",
-              "text": "Weakened orbs (3 orbs)",
+              "text": "Weaken 3 orbs",
               "tags": [
                 "Weakened orbs"
               ],
@@ -8819,7 +8958,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Combo absorb (for 2 turns - 14 or fewer combos)",
+              "text": "Absorbs damage from 14 or fewer combos (2 turns)",
               "tags": [
                 "Combo absorb"
               ],
@@ -8840,7 +8979,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Roulette (for 4 turns - All colors - 2 orbs)",
+              "text": "2 roulette orbs: All colors (4 turns)",
               "tags": [
                 "Roulette"
               ],
@@ -8878,7 +9017,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 2B (for 4 turns)",
+              "text": "Damage cap set to 2B (4 turns)",
               "tags": [
                 "Damage cap set"
               ],
@@ -8899,7 +9038,7 @@
               "timing_kind": "all_parts_break",
               "order": null,
               "source": "Altema",
-              "text": "Damage absorb (for 1 turn - 5B or more)",
+              "text": "Absorbs damage of 5B or more (1 turn)",
               "tags": [
                 "Damage absorb"
               ],
@@ -8920,7 +9059,7 @@
               "timing_kind": "all_parts_break",
               "order": null,
               "source": "Altema",
-              "text": "Enrage (×1.3)",
+              "text": "Enrage: ATK ×1.3",
               "tags": [
                 "Enrage"
               ],

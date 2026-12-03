@@ -30,7 +30,7 @@ def test_norza_gravity_line():
              for a in e["actions"]]
     if not texts:
         pytest.skip("Norza not on Floor 4")
-    assert "Gravity, Preemptive (350% of current HP)" in texts
+    assert "Gravity: 350% of current HP" in texts
     assert "Preemptive" not in texts
 
 
