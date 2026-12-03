@@ -163,8 +163,8 @@ _TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "Orb change",
         re.compile(
-            r"全ドロップ.{0,80}(?:変化|変換)|(?:両端|縦|最上段).{0,8}列.{0,80}(?:変化|変換)"
-            r"|盤面を.{0,80}変化|ドロップリフレッシュ|全ドロップを入れ替える|回復陣|花火"
+            r"全ドロップ.{0,80}(?:変化|変換)|(?:両端|縦|最上段).{0,8}列.{0,80}(?:変化|変換)|(?:最上段|最下段)を.{0,40}?に(?:変化|変換)"
+            r"|盤面を.{0,80}変化|回復陣|花火"
         ),
     ),
     ("Enemy attribute change", re.compile(r"自属性変更|敵の属性が.{1,16}に変化|属性変化")),
@@ -768,3 +768,324 @@ def extract_details(text, *args, **kwargs):
         if d not in details:
             details.append(d)
     return tuple(details) if as_tuple else details
+
+
+# --- move time and RCV labels ---
+CRITICAL_TAGS.add("RCV void")
+
+_RCV_VOID_RE = re.compile(r"回復力(?:が|を)?(?:0(?:\.0+)?倍|0%|0に|無効)")
+_RCV_MULTIPLIER_RE = re.compile(r"回復力(?:が|を)?(\d+(?:\.\d+)?)倍")
+_RCV_HALVED_RE = re.compile(r"回復力(?:が|を)?半減")
+
+_extract_tags_rcv_base = extract_tags
+
+
+def extract_tags(text_jp: str) -> list[str]:
+    tags = _extract_tags_rcv_base(text_jp)
+    text = normalize_text(text_jp)
+    if _RCV_VOID_RE.search(text):
+        tags = [tag for tag in tags if tag != "Your RCV down"]
+        tags.append("RCV void")
+    else:
+        rcv = _RCV_MULTIPLIER_RE.search(text)
+        if rcv and Decimal(rcv.group(1)) < 1 and "Your RCV down" not in tags:
+            tags.append("Your RCV down")
+    return list(dict.fromkeys(tags))
+
+
+_extract_details_rcv_base = extract_details
+
+
+def extract_details(text, *args, **kwargs):
+    details = _extract_details_rcv_base(text, *args, **kwargs)
+    normalized = normalize_text(text or "")
+    if "回復力" not in normalized or _RCV_VOID_RE.search(normalized):
+        return details
+    as_tuple = isinstance(details, tuple)
+    details = list(details or [])
+    rcv = _RCV_MULTIPLIER_RE.search(normalized)
+    if rcv and Decimal(rcv.group(1)) < 1:
+        details.append(f"RCV ×{rcv.group(1)}")
+    elif _RCV_HALVED_RE.search(normalized):
+        if "50%" in details and "半減" not in _RCV_HALVED_RE.sub("", normalized):
+            details.remove("50%")
+        details.append("RCV halved")
+    details = list(dict.fromkeys(details))
+    return tuple(details) if as_tuple else details
+
+
+_MOVE_TIME_LABELS = (
+    (r"×(\d+(?:\.\d+)?)", "Move time ×{0}"),
+    (r"reduced by 50%", "Move time halved"),
+    (r"reduced by (\d+(?:\.\d+)?)%", "Move time −{0}%"),
+    (r"reduced by (\d+(?:\.\d+)?) seconds", "Move time −{0}s"),
+    (r"set to (\d+(?:\.\d+)?) seconds", "Move time set to {0}s"),
+    (r"greatly reduced \(percentage unspecified\)", "Move time greatly reduced"),
+    (r"reduced \(amount unspecified\)", "Move time reduced"),
+)
+
+
+def _move_time_label(detail: str) -> str | None:
+    for pattern, label in _MOVE_TIME_LABELS:
+        match = re.fullmatch(pattern, detail)
+        if match:
+            return label.format(*match.groups())
+    return None
+
+
+def _relabel(labels, remaining, tag, label_for) -> None:
+    if tag not in labels:
+        return
+    for detail in remaining:
+        label = label_for(detail)
+        if label:
+            labels[labels.index(tag)] = label
+            remaining.remove(detail)
+            return
+
+
+_compose_text_rcv_base = _compose_text
+
+
+def _compose_text(tags: list[str], details: list[str]) -> str:
+    labels, remaining = list(tags), list(details)
+    _relabel(labels, remaining, "Move-time change", _move_time_label)
+    _relabel(labels, remaining, "Your RCV down", lambda d: d if d.startswith("RCV ") else None)
+    return _compose_text_rcv_base(labels, remaining)
+
+
+# --- GameWith wording: orb shuffle, enemy attribute change ---
+_TAG_PATTERN_EXTRAS = {
+    "Enemy attribute change": r"(?<!ドロップの)(?<!ドロップ)属性が変化",
+}
+
+
+def _with_extras(patterns):
+    out, missing = [], set(_TAG_PATTERN_EXTRAS)
+    for name, rx in patterns:
+        extra = _TAG_PATTERN_EXTRAS.get(name)
+        if extra:
+            missing.discard(name)
+            rx = re.compile(f"(?:{rx.pattern})|(?:{extra})", rx.flags)
+        out.append((name, rx))
+    if missing:
+        raise KeyError(f"no tag pattern for: {sorted(missing)}")
+    return type(patterns)(out) if isinstance(patterns, tuple) else out
+
+
+_TAG_PATTERNS = _with_extras(_TAG_PATTERNS)
+
+
+# --- Board refresh split out of Orb change ---
+_TAG_PATTERNS = type(_TAG_PATTERNS)(
+    list(_TAG_PATTERNS) + [("Board refresh", re.compile(r"ドロップリフレッシュ|ドロップを入れ替え"))]
+)
+
+
+# --- Full-board change replaces Board change / Orb change ---
+_extract_tags_fullboard_base = extract_tags
+
+_FULL_BOARD_COVERS = {"Board change", "Orb change"}
+
+
+def extract_tags(text_jp: str) -> list[str]:
+    tags = _extract_tags_fullboard_base(text_jp)
+    if "Full-board change" in tags:
+        tags = [tag for tag in tags if tag not in _FULL_BOARD_COVERS]
+    return tags
+
+
+# --- Full-board: orb-type tags folded in, 暗闇 is not Dark ---
+_orb_names_in_blind_base = _orb_names_in
+
+
+def _orb_names_in(text: str) -> list[str]:
+    """暗闇 (blind) contains 闇 but never names Dark orbs."""
+    return _orb_names_in_blind_base(text.replace("超暗闇", "◇").replace("暗闇", "◇"))
+
+
+_ORB_TAG_COVERS = {
+    "Poison": {"Poison", "Mortal poison"},
+    "Bombs": {"Bomb"},
+    "Jammers": {"Jammer"},
+}
+
+_extract_tags_orbtype_base = extract_tags
+
+
+def extract_tags(text_jp: str) -> list[str]:
+    tags = _extract_tags_orbtype_base(text_jp)
+    if "Full-board change" in tags:
+        colors = set(_orb_names_in(text_jp))
+        tags = [tag for tag in tags if not (_ORB_TAG_COVERS.get(tag, set()) & colors)]
+    return tags
+
+
+_WHOLE_BOARD_BLIND = re.compile(r"(?:全ドロップ|盤面)を?(?:超)?暗闇")
+
+_extract_details_blind_base = extract_details
+
+
+def extract_details(text, *args, **kwargs):
+    details = _extract_details_blind_base(text, *args, **kwargs)
+    if _WHOLE_BOARD_BLIND.search(text or "") and "Whole board" not in details:
+        details = list(details) + ["Whole board"]
+    return details
+
+
+# --- Destroy all-except, 破壊 without を, tape location ---
+_MAIN_SIX = ["Fire", "Water", "Wood", "Light", "Dark", "Heart"]
+_DESTROY_ANY = re.compile(r"(?:\]|[火水木光闇回復お邪魔爆弾猛毒])(?:ドロップ)?を?破壊")
+_EXCEPT_DESTROY = re.compile(r"((?:\[[^\]]+\])+|[火水木光闇回復]+)(?:ドロップ)?以外(?:のドロップ)?を?破壊")
+_TAPE_PLACES = [
+    ("最下段", "Bottom row"),
+    ("最上段", "Top row"),
+    ("左端", "Left column"),
+    ("右端", "Right column"),
+    ("両端", "Both edge columns"),
+]
+_PLACE_WORDS = {en for _, en in _TAPE_PLACES}
+
+_extract_tags_destroy_base = extract_tags
+
+
+def extract_tags(text_jp: str) -> list[str]:
+    tags = _extract_tags_destroy_base(text_jp)
+    if "Destroy orbs" not in tags and _DESTROY_ANY.search(text_jp or ""):
+        tags = list(tags) + ["Destroy orbs"]
+    return tags
+
+
+def _color_detail_index(details):
+    names = set(ORB_NAMES.values())
+    for i, d in enumerate(details):
+        parts = (d or "").split(", ")
+        if parts and all(part in names for part in parts):
+            return i
+    return None
+
+
+def _join_names(names):
+    return " and ".join(names) if len(names) <= 2 else f"{', '.join(names[:-1])}, and {names[-1]}"
+
+
+_extract_details_destroy_base = extract_details
+
+
+def extract_details(text, *args, **kwargs):
+    details = list(_extract_details_destroy_base(text, *args, **kwargs))
+    t = text or ""
+    m = _EXCEPT_DESTROY.search(t)
+    if m:
+        kept: list[str] = []
+        _add_orb_names(m.group(1).replace("[", "").replace("]", ""), kept)
+        if kept:
+            joined = ", ".join(kept)
+            if joined in details:
+                details.remove(joined)
+            details.append("all except " + _join_names(kept))
+    elif _DESTROY_ANY.search(t):
+        i = _color_detail_index(details)
+        if i is not None:
+            parts = details[i].split(", ")
+            if len(parts) == 5 and set(parts) <= set(_MAIN_SIX):
+                missing = [c for c in _MAIN_SIX if c not in parts]
+                details[i] = "all except " + missing[0]
+    if re.search(r"操作不可|テープ", t):
+        for jp, en in _TAPE_PLACES:
+            if jp in t:
+                if en not in details:
+                    details.append(en)
+                break
+    return details
+
+
+_compose_text_destroy_base = _compose_text
+
+
+def _compose_text(tags, details):
+    labels = list(tags)
+    remaining = list(details)
+    if "Destroy orbs" in labels:
+        ex = next((d for d in remaining if d.startswith("all except ")), None)
+        if ex:
+            remaining.remove(ex)
+            labels[labels.index("Destroy orbs")] = "Destroy all orbs except " + ex[len("all except "):]
+    if "Tape" in labels:
+        place = next((d for d in remaining if d in _PLACE_WORDS), None)
+        if place:
+            remaining.remove(place)
+            labels[labels.index("Tape")] = "Tape on " + place[0].lower() + place[1:]
+    return _compose_text_destroy_base(labels, remaining)
+
+
+# --- '+以下①~③いずれか使用' after a hit is still plain damage ---
+_ONE_OF_BELOW = re.compile(r"[+＋]?\s*以下\s*[①-⑨1-9]\s*[~～〜\-]\s*[①-⑨1-9]\s*の?いずれか(?:を)?使用")
+_is_pure_damage_one_of_base = _is_pure_damage
+
+
+def _is_pure_damage(text, *args, **kwargs):
+    return _is_pure_damage_one_of_base(_ONE_OF_BELOW.sub("", text or ""), *args, **kwargs)
+
+
+# --- row/column orb change: pair each row with its colour ---
+_ROW_PLACE = "最上段|最下段|左端|右端|両端"
+_ROW_COLS = r"(?:\[[^\]]+\])+|(?:回復|[火水木光闇])+"
+_ROW_GROUP = re.compile(
+    rf"(?:(?:{_ROW_PLACE})の?(?:横1列|縦1列|1列|列)?を(?:{_ROW_COLS})\s*[/／・、]?\s*)+に(?:変化|変換)"
+)
+_ROW_ONE = re.compile(rf"({_ROW_PLACE})の?(?:横1列|縦1列|1列|列)?を({_ROW_COLS})")
+_ROW_EN = dict(_TAPE_PLACES)
+_ROW_ORB_FALLBACK = {"火": "Fire", "水": "Water", "木": "Wood", "光": "Light", "闇": "Dark", "回復": "Heart"}
+
+
+def _row_orb_en(jp):
+    return ORB_NAMES.get(jp) or ORB_NAMES.get(f"[{jp}]") or _ROW_ORB_FALLBACK.get(jp) or jp
+
+
+def _row_color_pairs(text):
+    pairs, colors = [], []
+    for group in _ROW_GROUP.finditer(text or ""):
+        for m in _ROW_ONE.finditer(group.group(0)):
+            raw = m.group(2)
+            jp = re.findall(r"\[([^\]]+)\]", raw) if raw.startswith("[") else re.findall(r"回復|[火水木光闇]", raw)
+            names = [_row_orb_en(c) for c in jp]
+            colors += names
+            pairs.append(f"{_ROW_EN[m.group(1)]} → {' & '.join(names)}")
+    return pairs, colors
+
+
+_extract_details_rowcolor_base = extract_details
+
+
+def extract_details(text, *args, **kwargs):
+    details = _extract_details_rowcolor_base(text, *args, **kwargs)
+    pairs, colors = _row_color_pairs(text)
+    if not pairs:
+        return details
+    as_tuple = isinstance(details, tuple)
+    details = list(details or [])
+    wanted = set(colors)
+    keep, at = [], None
+    for d in details:
+        parts = [x.strip() for x in (d or "").split(",")]
+        if parts and all(x in wanted for x in parts):
+            if at is None:
+                at = len(keep)
+            continue
+        keep.append(d)
+    joined = ", ".join(pairs)
+    if joined not in keep:
+        keep.insert(len(keep) if at is None else at, joined)
+    return tuple(keep) if as_tuple else keep
+
+
+# --- full-board change counts at any number of colours ---
+def _is_full_board_change(text: str) -> bool:
+    # 盤面を[火][光][回復]に変化 is as much a full-board change as one or two colours
+    has_full_board_phrase = bool(
+        "全ドロップ" in text
+        or re.search(r"盤面を.{0,40}(?:変化|変換|にする|に変える)", text)
+        or re.search(r"[火水木光闇回復お邪魔爆弾]+(?:陣|花火)", text)
+    )
+    return has_full_board_phrase and len(_orb_names_in(text)) >= 1

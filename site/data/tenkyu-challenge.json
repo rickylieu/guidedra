@@ -2,7 +2,7 @@
   "slug": "tenkyu-challenge",
   "name_en": "Tenkyū Challenge",
   "name_jp": "天穹チャレンジ",
-  "built": "2026-12-01",
+  "built": "2026-12-02",
   "sources": [
     {
       "name": "GameWith",
@@ -117,6 +117,16 @@
       "Floor 14",
       "Floor 15"
     ],
+    "Full-board change": [
+      "Floor 2",
+      "Floor 3",
+      "Floor 5",
+      "Floor 8",
+      "Floor 9",
+      "Floor 10",
+      "Floor 12",
+      "Floor 15"
+    ],
     "Unmatchable": [
       "Floor 2",
       "Floor 10"
@@ -131,6 +141,13 @@
       "Floor 3",
       "Floor 9",
       "Floor 13"
+    ],
+    "Move-time change": [
+      "Floor 3",
+      "Floor 4",
+      "Floor 12",
+      "Floor 14",
+      "Floor 15"
     ],
     "Super blind": [
       "Floor 3",
@@ -151,19 +168,15 @@
       "Floor 14",
       "Floor 15"
     ],
-    "Full-board change": [
-      "Floor 5",
-      "Floor 8",
-      "Floor 9",
-      "Floor 10",
-      "Floor 15"
-    ],
     "Skill bind": [
       "Floor 6"
     ],
     "Awoken bind": [
       "Floor 8",
       "Floor 13"
+    ],
+    "Your RCV down": [
+      "Floor 10"
     ],
     "Bind": [
       "Floor 13"
@@ -1207,8 +1220,8 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
+          "name": "Full-board change",
+          "critical": true,
           "sources": [
             "AppMedia"
           ],
@@ -1400,13 +1413,14 @@
             "AppMedia"
           ],
           "details": [
-            "for 3 turns"
+            "for 3 turns, Top row"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
-                "for 3 turns"
+                "for 3 turns",
+                "Top row"
               ],
               "sources": [
                 "AppMedia"
@@ -1659,12 +1673,13 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Tape (for 3 turns)",
+              "text": "Tape on top row (for 3 turns)",
               "tags": [
                 "Tape"
               ],
               "details": [
-                "for 3 turns"
+                "for 3 turns",
+                "Top row"
               ],
               "hit": null,
               "normal_hit": null,
@@ -1679,9 +1694,9 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change (Wood, Dark, Heart)",
+              "text": "Full-board change (Wood, Dark, Heart)",
               "tags": [
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Wood, Dark, Heart"
@@ -1839,6 +1854,27 @@
           ]
         },
         {
+          "name": "Full-board change",
+          "critical": true,
+          "sources": [
+            "Altema"
+          ],
+          "details": [
+            "Light, Dark, Heart"
+          ],
+          "variants": [
+            {
+              "when": "Preemptive",
+              "details": [
+                "Light, Dark, Heart"
+              ],
+              "sources": [
+                "Altema"
+              ]
+            }
+          ]
+        },
+        {
           "name": "Move-time change",
           "critical": false,
           "sources": [
@@ -1861,27 +1897,6 @@
                 "Altema",
                 "AppMedia",
                 "Game8"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "Altema"
-          ],
-          "details": [
-            "Light, Dark, Heart"
-          ],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [
-                "Light, Dark, Heart"
-              ],
-              "sources": [
-                "Altema"
               ]
             }
           ]
@@ -2244,7 +2259,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Move-time change, Preemptive (for 1 turn - ×2)",
+              "text": "Move time ×2, Preemptive (for 1 turn)",
               "tags": [
                 "Move-time change",
                 "Preemptive"
@@ -2826,7 +2841,7 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Move-time change (for 2 turns - reduced by 50%)",
+              "text": "Move time halved (for 2 turns)",
               "tags": [
                 "Move-time change"
               ],
@@ -2927,27 +2942,6 @@
       "halves_max_hp": false,
       "tags": [
         {
-          "name": "Board change",
-          "critical": false,
-          "sources": [
-            "Altema"
-          ],
-          "details": [
-            "Heart"
-          ],
-          "variants": [
-            {
-              "when": "Action 1",
-              "details": [
-                "Heart"
-              ],
-              "sources": [
-                "Altema"
-              ]
-            }
-          ]
-        },
-        {
           "name": "Damage absorb",
           "critical": true,
           "sources": [
@@ -3026,33 +3020,6 @@
         {
           "name": "Full-board change",
           "critical": true,
-          "sources": [
-            "Altema",
-            "AppMedia",
-            "Game8",
-            "GameWith"
-          ],
-          "details": [
-            "Heart"
-          ],
-          "variants": [
-            {
-              "when": "Action 1",
-              "details": [
-                "Heart"
-              ],
-              "sources": [
-                "Altema",
-                "AppMedia",
-                "Game8",
-                "GameWith"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
           "sources": [
             "Altema",
             "AppMedia",
@@ -3348,9 +3315,8 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Orb change, Full-board change (Heart)",
+              "text": "Full-board change (Heart)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -4005,27 +3971,6 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Fire"
-          ],
-          "variants": [
-            {
-              "when": "Below 50% HP",
-              "details": [
-                "Fire"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
           "name": "Preemptive",
           "critical": false,
           "sources": [
@@ -4268,9 +4213,8 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change (Fire)",
+              "text": "Full-board change (Fire)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -4294,27 +4238,6 @@
       "one_of": true,
       "halves_max_hp": false,
       "tags": [
-        {
-          "name": "Board change",
-          "critical": false,
-          "sources": [
-            "GameWith"
-          ],
-          "details": [
-            "Fire, Light"
-          ],
-          "variants": [
-            {
-              "when": "Action 2",
-              "details": [
-                "Fire, Light"
-              ],
-              "sources": [
-                "GameWith"
-              ]
-            }
-          ]
-        },
         {
           "name": "Combo reduction",
           "critical": false,
@@ -4501,28 +4424,6 @@
                 "AppMedia",
                 "Game8",
                 "GameWith"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia",
-            "GameWith"
-          ],
-          "details": [
-            "Fire, Light"
-          ],
-          "variants": [
-            {
-              "when": "Below 50% HP",
-              "details": [
-                "Fire, Light"
-              ],
-              "sources": [
-                "AppMedia"
               ]
             }
           ]
@@ -4809,10 +4710,8 @@
               "timing_kind": "nth_action",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Orb change, Full-board change (Fire, Light)",
+              "text": "Full-board change (Fire, Light)",
               "tags": [
-                "Board change",
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -4831,9 +4730,8 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change (Fire, Light)",
+              "text": "Full-board change (Fire, Light)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -5080,21 +4978,23 @@
           ]
         },
         {
-          "name": "Board change",
+          "name": "Board refresh",
           "critical": false,
           "sources": [
+            "Altema",
+            "AppMedia",
+            "Game8",
             "GameWith"
           ],
-          "details": [
-            "Water, Heart"
-          ],
+          "details": [],
           "variants": [
             {
-              "when": "Below 50% HP",
-              "details": [
-                "Water, Heart"
-              ],
+              "when": "On super resolve",
+              "details": [],
               "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
                 "GameWith"
               ]
             }
@@ -5144,42 +5044,6 @@
                 "Water, Heart"
               ],
               "sources": [
-                "AppMedia",
-                "Game8",
-                "GameWith"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "Altema",
-            "AppMedia",
-            "Game8",
-            "GameWith"
-          ],
-          "details": [
-            "Water, Heart"
-          ],
-          "variants": [
-            {
-              "when": "Below 50% HP",
-              "details": [
-                "Water, Heart"
-              ],
-              "sources": [
-                "AppMedia",
-                "Game8",
-                "GameWith"
-              ]
-            },
-            {
-              "when": "On super resolve",
-              "details": [],
-              "sources": [
-                "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
@@ -5253,15 +5117,15 @@
             "GameWith"
           ],
           "details": [
-            "for 3 turns, ATK greatly reduced (percentage unspecified)",
-            "for 1 turn, ATK greatly reduced (percentage unspecified)"
+            "for 3 turns, ATK reduced by 75%",
+            "for 1 turn, ATK reduced by 75%"
           ],
           "variants": [
             {
               "when": "Normal action",
               "details": [
                 "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "sources": [
                 "GameWith"
@@ -5271,7 +5135,7 @@
               "when": "When 1 remains",
               "details": [
                 "for 3 turns",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "sources": [
                 "AppMedia"
@@ -5366,14 +5230,14 @@
             "GameWith"
           ],
           "details": [
-            "for 10 turns, 50%"
+            "for 10 turns, RCV halved"
           ],
           "variants": [
             {
               "when": "On super resolve",
               "details": [
                 "for 10 turns",
-                "50%"
+                "RCV halved"
               ],
               "sources": [
                 "Altema",
@@ -5456,13 +5320,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "GameWith",
-              "text": "Reduce ATK (for 1 turn - ATK greatly reduced (percentage unspecified))",
+              "text": "Reduce ATK (for 1 turn - ATK reduced by 75%)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5477,13 +5341,13 @@
               "timing_kind": "remaining_eq",
               "order": null,
               "source": "AppMedia",
-              "text": "Reduce ATK (for 3 turns - ATK greatly reduced (percentage unspecified))",
+              "text": "Reduce ATK (for 3 turns - ATK reduced by 75%)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 3 turns",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5608,10 +5472,8 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Orb change, Full-board change (Water, Heart)",
+              "text": "Full-board change (Water, Heart)",
               "tags": [
-                "Board change",
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -5630,13 +5492,13 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Your RCV down (for 10 turns - 50%)",
+              "text": "RCV halved (for 10 turns)",
               "tags": [
                 "Your RCV down"
               ],
               "details": [
                 "for 10 turns",
-                "50%"
+                "RCV halved"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5669,7 +5531,7 @@
               "source": "GameWith",
               "text": "Refreshes board",
               "tags": [
-                "Orb change"
+                "Board refresh"
               ],
               "details": [],
               "hit": null,
@@ -6043,51 +5905,6 @@
           ]
         },
         {
-          "name": "Board change",
-          "critical": false,
-          "sources": [
-            "Altema",
-            "GameWith"
-          ],
-          "details": [
-            "Fire, Light, Heart",
-            "Water, Dark, Heart",
-            "Water, Wood, Heart"
-          ],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [
-                "Fire, Light, Heart"
-              ],
-              "sources": [
-                "Altema",
-                "GameWith"
-              ]
-            },
-            {
-              "when": "Preemptive",
-              "details": [
-                "Water, Dark, Heart"
-              ],
-              "sources": [
-                "Altema",
-                "GameWith"
-              ]
-            },
-            {
-              "when": "Preemptive",
-              "details": [
-                "Water, Wood, Heart"
-              ],
-              "sources": [
-                "Altema",
-                "GameWith"
-              ]
-            }
-          ]
-        },
-        {
           "name": "Combo void",
           "critical": true,
           "sources": [
@@ -6232,36 +6049,8 @@
           ]
         },
         {
-          "name": "Move-time change",
-          "critical": false,
-          "sources": [
-            "Altema",
-            "AppMedia",
-            "Game8",
-            "GameWith"
-          ],
-          "details": [
-            "for 2 turns, reduced by 50%"
-          ],
-          "variants": [
-            {
-              "when": "On super resolve",
-              "details": [
-                "for 2 turns",
-                "reduced by 50%"
-              ],
-              "sources": [
-                "Altema",
-                "AppMedia",
-                "Game8",
-                "GameWith"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
+          "name": "Full-board change",
+          "critical": true,
           "sources": [
             "Altema",
             "AppMedia",
@@ -6307,6 +6096,55 @@
                 "Altema",
                 "AppMedia",
                 "Game8",
+                "GameWith"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Move-time change",
+          "critical": false,
+          "sources": [
+            "Altema",
+            "AppMedia",
+            "Game8",
+            "GameWith"
+          ],
+          "details": [
+            "for 2 turns, reduced by 50%"
+          ],
+          "variants": [
+            {
+              "when": "On super resolve",
+              "details": [
+                "for 2 turns",
+                "reduced by 50%"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Orb change",
+          "critical": false,
+          "sources": [
+            "GameWith"
+          ],
+          "details": [
+            "Top row → Fire, Bottom row → Light"
+          ],
+          "variants": [
+            {
+              "when": "Action 2",
+              "details": [
+                "Top row → Fire, Bottom row → Light"
+              ],
+              "sources": [
                 "GameWith"
               ]
             }
@@ -6642,10 +6480,9 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Orb change, Preemptive (Fire, Light, Heart)",
+              "text": "Full-board change, Preemptive (Fire, Light, Heart)",
               "tags": [
-                "Board change",
-                "Orb change",
+                "Full-board change",
                 "Preemptive"
               ],
               "details": [
@@ -6701,13 +6538,13 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Reduce ATK (for 2 turns - ATK greatly reduced (percentage unspecified))",
+              "text": "Reduce ATK (for 2 turns - ATK reduced by 80%)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 2 turns",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 80%"
               ],
               "hit": null,
               "normal_hit": null,
@@ -6738,10 +6575,12 @@
               "timing_kind": "normal",
               "order": 2,
               "source": "GameWith",
-              "text": " (Fire, Light)",
-              "tags": [],
+              "text": "Orb change (Top row → Fire, Bottom row → Light)",
+              "tags": [
+                "Orb change"
+              ],
               "details": [
-                "Fire, Light"
+                "Top row → Fire, Bottom row → Light"
               ],
               "hit": 16000000,
               "normal_hit": null,
@@ -6769,12 +6608,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status immunity, Preemptive",
+              "text": "Status immunity, Preemptive (for 10 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 10 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -6828,10 +6669,9 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Orb change, Preemptive (Water, Dark, Heart)",
+              "text": "Full-board change, Preemptive (Water, Dark, Heart)",
               "tags": [
-                "Board change",
-                "Orb change",
+                "Full-board change",
                 "Preemptive"
               ],
               "details": [
@@ -7005,10 +6845,9 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Orb change, Preemptive (Water, Wood, Heart)",
+              "text": "Full-board change, Preemptive (Water, Wood, Heart)",
               "tags": [
-                "Board change",
-                "Orb change",
+                "Full-board change",
                 "Preemptive"
               ],
               "details": [
@@ -7064,7 +6903,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Move-time change (for 2 turns - reduced by 50%)",
+              "text": "Move time halved (for 2 turns)",
               "tags": [
                 "Move-time change"
               ],
@@ -7634,14 +7473,14 @@
             "GameWith"
           ],
           "details": [
-            "for 1 turn, greatly reduced (percentage unspecified)"
+            "for 1 turn, reduced by 75%"
           ],
           "variants": [
             {
               "when": "Action 4",
               "details": [
                 "for 1 turn",
-                "greatly reduced (percentage unspecified)"
+                "reduced by 75%"
               ],
               "sources": [
                 "AppMedia",
@@ -7928,6 +7767,22 @@
                 "Light, Heart",
                 "2 orbs"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Used in order",
+              "already_enraged": false,
+              "timing_kind": "sequence",
+              "order": 1,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 17279980,
               "normal_hit": null,
               "enraged_hit": null,
@@ -7949,6 +7804,22 @@
                 "for 1 turn",
                 "5B or more"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Used in order",
+              "already_enraged": false,
+              "timing_kind": "sequence",
+              "order": 2,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 17820000,
               "normal_hit": null,
               "enraged_hit": null,
@@ -7982,14 +7853,30 @@
               "timing_kind": "sequence",
               "order": 4,
               "source": "GameWith",
-              "text": "Move-time change (for 1 turn - greatly reduced (percentage unspecified))",
+              "text": "Move time −75% (for 1 turn)",
               "tags": [
                 "Move-time change"
               ],
               "details": [
                 "for 1 turn",
-                "greatly reduced (percentage unspecified)"
+                "reduced by 75%"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Used in order",
+              "already_enraged": false,
+              "timing_kind": "sequence",
+              "order": 4,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 18359960,
               "normal_hit": null,
               "enraged_hit": null,
@@ -8011,6 +7898,22 @@
                 "for 1 turn",
                 "12 or fewer combos"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Used in order",
+              "already_enraged": false,
+              "timing_kind": "sequence",
+              "order": 5,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 18900000,
               "normal_hit": null,
               "enraged_hit": null,
@@ -8052,6 +7955,22 @@
                 "for 1 turn",
                 "Dark"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Used in order",
+              "already_enraged": false,
+              "timing_kind": "sequence",
+              "order": 7,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 19440000,
               "normal_hit": null,
               "enraged_hit": null,
@@ -8089,29 +8008,6 @@
               ],
               "sources": [
                 "AppMedia",
-                "GameWith"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Board change",
-          "critical": false,
-          "sources": [
-            "Altema",
-            "GameWith"
-          ],
-          "details": [
-            "Light"
-          ],
-          "variants": [
-            {
-              "when": "Action 1",
-              "details": [
-                "Light"
-              ],
-              "sources": [
-                "Altema",
                 "GameWith"
               ]
             }
@@ -8344,33 +8240,6 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "Altema",
-            "AppMedia",
-            "Game8",
-            "GameWith"
-          ],
-          "details": [
-            "Light"
-          ],
-          "variants": [
-            {
-              "when": "Action 1",
-              "details": [
-                "Light"
-              ],
-              "sources": [
-                "Altema",
-                "AppMedia",
-                "Game8",
-                "GameWith"
-              ]
-            }
-          ]
-        },
-        {
           "name": "Preemptive",
           "critical": false,
           "sources": [
@@ -8441,20 +8310,9 @@
             "GameWith"
           ],
           "details": [
-            "for 1 turn, ATK greatly reduced (percentage unspecified)",
             "for 1 turn, ATK reduced by 75%"
           ],
           "variants": [
-            {
-              "when": "Action 3",
-              "details": [
-                "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            },
             {
               "when": "One at random",
               "details": [
@@ -8462,6 +8320,7 @@
                 "ATK reduced by 75%"
               ],
               "sources": [
+                "AppMedia",
                 "GameWith"
               ]
             }
@@ -8682,7 +8541,7 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Move-time change (for 3 turns - reduced by 50%)",
+              "text": "Move time halved (for 3 turns)",
               "tags": [
                 "Move-time change"
               ],
@@ -8719,10 +8578,8 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "Board change, Orb change, Full-board change (Light)",
+              "text": "Full-board change (Light)",
               "tags": [
-                "Board change",
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -8749,6 +8606,22 @@
                 "for 1 turn",
                 "5B or more"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "One at random",
+              "already_enraged": false,
+              "timing_kind": "random",
+              "order": 1,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 20400000,
               "normal_hit": 20400000,
               "enraged_hit": 26520000,
@@ -8770,6 +8643,22 @@
                 "for 1 turn",
                 "1 random color"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "One at random",
+              "already_enraged": false,
+              "timing_kind": "random",
+              "order": 2,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 20400000,
               "normal_hit": 20400000,
               "enraged_hit": 26520000,
@@ -8791,6 +8680,22 @@
                 "for 1 turn",
                 "ATK reduced by 75%"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "One at random",
+              "already_enraged": false,
+              "timing_kind": "random",
+              "order": 3,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 20400000,
               "normal_hit": 20400000,
               "enraged_hit": 26520000,
@@ -8812,6 +8717,22 @@
                 "for 1 turn",
                 "1 random color"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "One at random",
+              "already_enraged": false,
+              "timing_kind": "random",
+              "order": 4,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 20400000,
               "normal_hit": 20400000,
               "enraged_hit": 26520000,
@@ -8833,6 +8754,22 @@
                 "for 1 turn",
                 "DEF +5B"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "One at random",
+              "already_enraged": false,
+              "timing_kind": "random",
+              "order": 5,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 20400000,
               "normal_hit": 20400000,
               "enraged_hit": 26520000,
@@ -8853,6 +8790,22 @@
               "details": [
                 "3 orbs"
               ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "One at random",
+              "already_enraged": false,
+              "timing_kind": "random",
+              "order": 6,
+              "source": "GameWith",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
               "hit": 20400000,
               "normal_hit": 20400000,
               "enraged_hit": 26520000,

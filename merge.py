@@ -247,6 +247,7 @@ def _fold_unspecified_amounts(variants):
         ]
         if len(matches) == 1:
             folded[matches[0]].update(folded.pop(key))
+    folded = _settle_unspecified_keys(folded)
     return _fold_random_into_numbered(folded)
 
 
@@ -444,7 +445,7 @@ def merge_dungeon(
                 )
                 action_interval = _action_interval(enemy)
                 for action in enemy.get("actions", []):
-                    action_tags = action.get("tags", [])
+                    action_tags = _floor_action_tags(action)
                     tags_by_source[source].update(action_tags)
                     details = [
                         detail
@@ -457,11 +458,13 @@ def merge_dungeon(
                     )
                     for tag in action_tags:
                         entities_by_tag[tag].add(entity)
-                        variant_key = (when_key, tuple(details))
+                        tag_details = _floor_tag_details(action, tag, details)
+                        variant_key = (when_key, tuple(tag_details))
                         variants_by_entity_tag[tag][entity][variant_key].add(source)
-                        if detail_text:
-                            if detail_text not in details_by_tag[tag]:
-                                details_by_tag[tag].append(detail_text)
+                        tag_text = ", ".join(tag_details)
+                        if tag_text:
+                            if tag_text not in details_by_tag[tag]:
+                                details_by_tag[tag].append(tag_text)
                     if not action.get("text") and action.get("text_jp"):
                         diagnostics["untagged_lines"].append(
                             {
@@ -925,3 +928,214 @@ def _match_enemies(
         enemy for index, enemy in enumerate(source) if index not in used
     ]
     return matches, unmatched_primary, unmatched_source
+
+
+# --- extra normal actions from other sources ---
+_with_extra_actions_conditional_base = _with_extra_actions
+
+_NORMAL_WHEN = re.compile(r"Normal action (\d+)")
+
+
+def _normal_number(action):
+    if action.get("timing_kind") != "normal":
+        return None
+    m = _NORMAL_WHEN.fullmatch(action.get("when") or "")
+    return int(m.group(1)) if m else None
+
+
+def _normal_groups(actions):
+    groups = {}
+    for a in actions:
+        n = _normal_number(a)
+        if n is not None:
+            groups.setdefault(n, []).append(a)
+    return groups
+
+
+def _group_tags(group):
+    return {t for a in group for t in a.get("tags", [])}
+
+
+def _with_extra_actions(enemy, primary, ordered_candidates):
+    pairs = _with_extra_actions_conditional_base(enemy, primary, ordered_candidates)
+    own = _normal_groups(enemy.get("actions", []))
+    if not own:
+        return pairs
+    known = [_group_tags(g) for g in own.values()]
+    common = set.intersection(*known)
+    numbered = any(a.get("order") is not None for g in own.values() for a in g)
+    next_n = max(own) + 1
+    added = []
+    for source, candidate in ordered_candidates:
+        theirs = _normal_groups(candidate.get("actions", []))
+        if len(theirs) <= len(known):
+            continue
+        for n in sorted(theirs):
+            group = theirs[n]
+            distinctive = _group_tags(group) - common
+            if not distinctive or any(distinctive & k for k in known):
+                continue
+            for a in group:
+                copy = dict(a)
+                copy["when"] = f"Normal action {next_n}"
+                if numbered:
+                    copy["order"] = next_n
+                added.append((copy, source))
+            known.append(_group_tags(group))
+            next_n += 1
+    if not added:
+        return pairs
+    own_ids = {id(a) for g in own.values() for a in g}
+    last = max((i for i, (a, _) in enumerate(pairs) if id(a) in own_ids), default=len(pairs) - 1)
+    return pairs[: last + 1] + added + pairs[last + 1:]
+
+
+# --- unspecified 激減 becomes 75% after merging ---
+import re as _re_greatly
+
+_GREATLY_PLACEHOLDER = _re_greatly.compile(r"greatly reduced \(percentage unspecified\)")
+
+
+def _finalize_unspecified(value):
+    # 激減 with no number means 75%; runs after folding so a stated number still wins
+    if isinstance(value, str):
+        value = _GREATLY_PLACEHOLDER.sub("reduced by 75%", value)
+        return value.replace("Move time greatly reduced", "Move time −75%")
+    if isinstance(value, dict):
+        return {_finalize_unspecified(k): _finalize_unspecified(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_finalize_unspecified(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(_finalize_unspecified(v) for v in value)
+    if isinstance(value, set):
+        return {_finalize_unspecified(v) for v in value}
+    return value
+
+
+_merge_dungeon_greatly_base = merge_dungeon
+
+
+def merge_dungeon(*args, **kwargs):
+    return _finalize_unspecified(_merge_dungeon_greatly_base(*args, **kwargs))
+
+
+# --- settle unspecified keys before random fold ---
+def _settle_unspecified_keys(variants):
+    # after stated numbers have won, a leftover 激減 placeholder is 75%;
+    # merge keys that become identical so the random/numbered fold sees them as one move
+    settled = {}
+    for key, sources in variants.items():
+        settled.setdefault(_finalize_unspecified(key), set()).update(sources)
+    return settled
+
+
+# --- action lines take more specific details from the same move on other sites ---
+_with_extra_actions_refine_base = _with_extra_actions
+
+
+def _refine_key(action, interval):
+    return (_semantic_timing(action, False, interval), tuple(sorted(action.get("tags", []))))
+
+
+def _refines(mine, theirs):
+    # theirs is the same move, stated more specifically
+    if len(theirs) == len(mine):
+        changed = False
+        for a, b in zip(mine, theirs):
+            if a == b:
+                continue
+            if "unspecified" in a and "unspecified" not in b:
+                changed = True
+                continue
+            return False
+        return changed
+    if len(theirs) < len(mine) or any("unspecified" in d for d in mine):
+        return False
+    rest = iter(theirs)
+    return all(any(a == b for b in rest) for a in mine)
+
+
+def _refine_action(action, interval, ordered_candidates):
+    key = _refine_key(action, interval)
+    mine = list(action.get("details") or [])
+    found = {}
+    for _source, candidate in ordered_candidates:
+        c_interval = _action_interval(candidate)
+        for other in candidate.get("actions", []):
+            if _refine_key(other, c_interval) != key:
+                continue
+            if action.get("hit") is not None and other.get("hit") is not None and action["hit"] != other["hit"]:
+                continue
+            theirs = list(other.get("details") or [])
+            if _refines(mine, theirs) and _same_move_name(action, other) and not _bad_extra_detail(action, mine, theirs):
+                found.setdefault(tuple(theirs), other)
+    if len(found) != 1:
+        return action
+    other = next(iter(found.values()))
+    refined = dict(action)
+    refined["details"] = list(other.get("details") or [])
+    if other.get("text"):
+        refined["text"] = other["text"]
+    return refined
+
+
+def _with_extra_actions(enemy, primary, ordered_candidates):
+    pairs = _with_extra_actions_refine_base(enemy, primary, ordered_candidates)
+    own_ids = {id(a) for a in enemy.get("actions", [])}
+    interval = _action_interval(enemy)
+    return [
+        (_refine_action(action, interval, ordered_candidates)
+         if source == primary and id(action) in own_ids else action, source)
+        for action, source in pairs
+    ]
+
+
+# --- refine only the same move name; shields never take orb counts ---
+def _move_name(action):
+    return (action.get("text") or "").split(" (")[0].strip()
+
+
+def _same_move_name(mine, other):
+    name = _move_name(mine)
+    return bool(name) and name == _move_name(other)
+
+
+def _bad_extra_detail(action, mine, theirs):
+    extras = [d for d in theirs if d not in mine]
+    shield = any("shield" in t.lower() for t in action.get("tags", []))
+    return shield and any(re.fullmatch(r"\d+ orbs", d or "") for d in extras)
+
+
+# --- full-board orb types count as floor tags ---
+_FLOOR_ORB_TYPE_TAGS = {
+    "Poison": {"Poison", "Mortal poison"},
+    "Bombs": {"Bomb"},
+    "Jammers": {"Jammer"},
+}
+
+
+def _floor_action_tags(action):
+    # the action line folds Poison/Bombs/Jammers into Full-board change; the floor still warns about them
+    tags = list(action.get("tags", []))
+    if "Full-board change" not in tags:
+        return tags
+    colors = {c.strip() for d in action.get("details", []) for c in str(d).split(",")}
+    for tag, names in _FLOOR_ORB_TYPE_TAGS.items():
+        if names & colors and tag not in tags:
+            tags.append(tag)
+    return tags
+
+
+# --- folded orb-type floor tags show only their own orb type ---
+def _floor_tag_details(action, tag, details):
+    # Poison/Bombs/Jammers added back from a full-board change show only their own orb type
+    names = _FLOOR_ORB_TYPE_TAGS.get(tag)
+    own = action.get("tags", [])
+    if not names or tag in own or "Full-board change" not in own:
+        return details
+    out = []
+    for d in details:
+        kept = ", ".join(c.strip() for c in str(d).split(",") if c.strip() in names)
+        if kept and kept not in out:
+            out.append(kept)
+    return out

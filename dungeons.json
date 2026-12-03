@@ -25,5 +25,16 @@
     "sources": {
       "appmedia": "https://appmedia.jp/pazudora/80454256"
     }
+  },
+  {
+    "slug": "firebird",
+    "name_en": "Firebird",
+    "name_jp": "鳳凰チャレンジ",
+    "sources": {
+      "appmedia": "https://appmedia.jp/pazudora/80439652",
+      "game8": "https://game8.jp/pazudora/820399",
+      "altema": "https://altema.jp/pazudora/dungeon/1168",
+      "gamewith": "https://xn--0ck4aw2h.gamewith.jp/article/show/578912"
+    }
   }
 ]

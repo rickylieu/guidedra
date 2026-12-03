@@ -2,7 +2,7 @@
   "slug": "december-2026-ex-rush",
   "name_en": "December 2026 Quest EX Rush",
   "name_jp": "10月クエストEXラッシュ",
-  "built": "2026-12-01",
+  "built": "2026-12-02",
   "sources": [
     {
       "name": "AppMedia",
@@ -56,6 +56,12 @@
       "Floor 5",
       "Floor 7"
     ],
+    "Full-board change": [
+      "Invade (Floor 2, 3, or 4)",
+      "Floor 1",
+      "Floor 4",
+      "Floor 5"
+    ],
     "Roulette": [
       "Invade (Floor 2, 3, or 4)",
       "Floor 6",
@@ -68,15 +74,17 @@
       "Invade (Floor 2, 3, or 4)",
       "Floor 6"
     ],
+    "Your RCV down": [
+      "Invade (Floor 2, 3, or 4)"
+    ],
     "Damage void": [
       "Floor 1",
       "Floor 2",
       "Floor 5",
       "Floor 7"
     ],
-    "Full-board change": [
-      "Floor 1",
-      "Floor 5"
+    "Move-time change": [
+      "Floor 1"
     ],
     "Attribute absorb": [
       "Floor 2",
@@ -200,8 +208,8 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
+          "name": "Full-board change",
+          "critical": true,
           "sources": [
             "AppMedia"
           ],
@@ -383,14 +391,14 @@
             "AppMedia"
           ],
           "details": [
-            "for 1 turn, 50%"
+            "for 1 turn, RCV halved"
           ],
           "variants": [
             {
               "when": "Action 2",
               "details": [
                 "for 1 turn",
-                "50%"
+                "RCV halved"
               ],
               "sources": [
                 "AppMedia"
@@ -500,9 +508,9 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change (Fire, Wood, Dark)",
+              "text": "Full-board change (Fire, Wood, Dark)",
               "tags": [
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Fire, Wood, Dark"
@@ -590,13 +598,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Your RCV down (for 1 turn - 50%)",
+              "text": "RCV halved (for 1 turn)",
               "tags": [
                 "Your RCV down"
               ],
               "details": [
                 "for 1 turn",
-                "50%"
+                "RCV halved"
               ],
               "hit": 6500000,
               "normal_hit": null,
@@ -745,35 +753,14 @@
             "AppMedia"
           ],
           "details": [
-            "for 2 turns, greatly reduced (percentage unspecified)"
+            "for 2 turns, reduced by 75%"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
                 "for 2 turns",
-                "greatly reduced (percentage unspecified)"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Light"
-          ],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [
-                "Light"
+                "reduced by 75%"
               ],
               "sources": [
                 "AppMedia"
@@ -941,9 +928,8 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change, Preemptive (Light)",
+              "text": "Full-board change, Preemptive (Light)",
               "tags": [
-                "Orb change",
                 "Full-board change",
                 "Preemptive"
               ],
@@ -984,13 +970,13 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Move-time change (for 2 turns - greatly reduced (percentage unspecified))",
+              "text": "Move time −75% (for 2 turns)",
               "tags": [
                 "Move-time change"
               ],
               "details": [
                 "for 2 turns",
-                "greatly reduced (percentage unspecified)"
+                "reduced by 75%"
               ],
               "hit": 6018000,
               "normal_hit": null,
@@ -1886,29 +1872,8 @@
           ]
         },
         {
-          "name": "Gravity",
+          "name": "Full-board change",
           "critical": true,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "350% of current HP"
-          ],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [
-                "350% of current HP"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
           "sources": [
             "AppMedia"
           ],
@@ -1940,6 +1905,27 @@
               "when": "Action 3",
               "details": [
                 "Fire, Water, Light, Heart"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Gravity",
+          "critical": true,
+          "sources": [
+            "AppMedia"
+          ],
+          "details": [
+            "350% of current HP"
+          ],
+          "variants": [
+            {
+              "when": "Preemptive",
+              "details": [
+                "350% of current HP"
               ],
               "sources": [
                 "AppMedia"
@@ -2147,9 +2133,9 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change (Fire, Water, Dark, Heart)",
+              "text": "Full-board change (Fire, Water, Dark, Heart)",
               "tags": [
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Fire, Water, Dark, Heart"
@@ -2185,9 +2171,9 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change (Water, Wood, Light, Heart)",
+              "text": "Full-board change (Water, Wood, Light, Heart)",
               "tags": [
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Water, Wood, Light, Heart"
@@ -2223,9 +2209,9 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change (Fire, Water, Light, Heart)",
+              "text": "Full-board change (Fire, Water, Light, Heart)",
               "tags": [
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Fire, Water, Light, Heart"
@@ -2382,34 +2368,23 @@
             "AppMedia"
           ],
           "details": [
-            "for 5 turns, Fire, Jammer"
-          ],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [
-                "for 5 turns",
-                "Fire, Jammer"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Fire, Jammer"
+            "for 5 turns, Fire, Jammer",
+            "Jammer"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
+                "Jammer"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 5 turns",
                 "Fire, Jammer"
               ],
               "sources": [
@@ -2713,9 +2688,8 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change (Fire, Jammer)",
+              "text": "Full-board change (Fire, Jammer)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [

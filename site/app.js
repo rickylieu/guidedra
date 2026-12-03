@@ -57,12 +57,24 @@ const ATTRIBUTE_COLORS = {
 
 const SUMMARY_GROUPS = [
   {
-    title: "Damage checks",
+    title: "Damage Absorbs and Voids",
     mechanics: ["Damage void", "Damage absorb", "Attribute absorb"],
   },
   {
     title: "Cleric needs",
     mechanics: ["Bind", "Awoken bind", "Unmatchable"],
+  },
+  {
+    title: "Enemy buffs",
+    mechanics: ["Enrage", "Sliver-HP enrage", "Enemy shield", "Combo void"],
+  },
+  {
+    title: "Team debuffs",
+    mechanics: ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change"],
+  },
+  {
+    title: "Board effects",
+    mechanics: ["Roulette", "Super blind"],
   },
 ];
 
@@ -605,7 +617,8 @@ function formatEffectDetail(detail) {
     .replace(/\bfor (\d+) turns\b/g, (_, count) => {
       return `${count} ${count === "1" ? "turn" : "turns"}`;
     })
-    .replace(/^for /, "");
+    .replace(/^for /, "")
+    .replace(/ \((?:percentage|amount) unspecified\)/, "");
 }
 
 function formatEffectDetails(details) {
@@ -624,8 +637,14 @@ function damageCapValues(name, details) {
   )];
 }
 
+const MECHANIC_DISPLAY_NAMES = {
+  "Move-time change": "Move time",
+  "Your RCV down": "RCV down",
+};
+
 function displayMechanicName(name) {
-  return name === DAMAGE_CAP_TAG ? "Damage cap changed" : name;
+  if (name === DAMAGE_CAP_TAG) return "Damage cap changed";
+  return MECHANIC_DISPLAY_NAMES[name] || name;
 }
 
 function visibleEffectDetails(name, details) {
@@ -1519,6 +1538,7 @@ function renderFloorTags(tags, primary) {
   for (const tag of tags || []) {
     const classes = ["tag"];
     if (tag.critical) classes.push("critical");
+    if (tag.name === "RCV void") classes.push("rcv-void");
     const foundBy = tag.sources || [];
     if (!foundBy.includes(primary)) classes.push("not-primary");
     const risky = affectsTeam(tag.name, allTagDetails(tag), colors);
@@ -1534,7 +1554,7 @@ function renderFloorTags(tags, primary) {
     if (
       tag.critical ||
       risky ||
-      ["Resolve", "Super resolve", "Reduce ATK", DAMAGE_CAP_TAG].includes(tag.name)
+      ["Resolve", "Super resolve", "Reduce ATK", DAMAGE_CAP_TAG, "Move-time change", "Your RCV down"].includes(tag.name)
     ) {
       details = variants.length
         ? variants.join("; ")
@@ -1682,7 +1702,8 @@ function renderAction(action, floor, teamHp, groupKey, sequenceTotal = null, col
     affectsTeam(name, [actionDetailText(action)], colors),
   );
   if (text) {
-    copy.append(element("span", `action-text${risky ? " team-risk" : ""}`, text));
+    const rcvVoid = actionTagNames(action).includes("RCV void");
+    copy.append(element("span", `action-text${risky ? " team-risk" : ""}${rcvVoid ? " rcv-void" : ""}`, text));
   }
   if (DEBUG_MODE && action.source) {
     const source = element("span", "action-source", action.source);

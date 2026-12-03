@@ -155,7 +155,7 @@ def parse(html: str) -> dict[str, Any]:
 
         enemy = _enemy(enemy_cell)
         actions, traits = actions_from_cell(action_cell, "gamewith")
-        enemy["actions"] = actions
+        enemy["actions"] = _split_combined_actions(actions)
         enemy["traits_jp"] = traits
         current_floor["enemies"].append(enemy)
         if current_floor["number"] is None:
@@ -173,3 +173,24 @@ def parse(html: str) -> dict[str, Any]:
         "recommended_jp": recommended,
         "floors": floors,
     }
+
+
+# --- split one-line actions at the damage amount ---
+_COMBINED_SPLIT = re.compile(r"\s+(?=[\d,]+(?:\.\d+)?(?:万|億)?ダメージ)")
+
+
+def _split_combined_actions(actions):
+    # GameWith writes "effect: N turns  19,500,000ダメージ  orbs destroyed" on one line;
+    # split it before the damage amount so each move gets its own line.
+    out = []
+    for action in actions:
+        text = action.get("text_jp") or ""
+        pieces = [piece.strip() for piece in _COMBINED_SPLIT.split(text) if piece.strip()]
+        if len(pieces) < 2:
+            out.append(action)
+            continue
+        for piece in pieces:
+            copy = dict(action)
+            copy["text_jp"] = piece
+            out.append(copy)
+    return out

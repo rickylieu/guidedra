@@ -66,7 +66,7 @@ def apply_rules(
                 and floor.get("number") == 3
                 and tag["name"] in {"Awoken bind", "Bind"}
             )
-            if tag["critical"] and not ignored_floor_three_bind:
+            if (tag["critical"] or tag["name"] in {"Move-time change", "Your RCV down"}) and not ignored_floor_three_bind:
                 summary.setdefault(tag["name"], []).append(label)
     merged["summary"] = summary
 

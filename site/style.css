@@ -489,6 +489,18 @@ main {
   overflow-wrap: anywhere;
 }
 
+.action-text.rcv-void {
+  color: #f85149;
+  font-weight: 700;
+}
+
+.tag.rcv-void,
+.summary-mechanic[data-mechanic="RCV void"] {
+  border-color: #f85149;
+  color: #f85149;
+  font-weight: 700;
+}
+
 .hit-chip.alert {
   flex: 0 0 auto;
   background: #6e2b2b;

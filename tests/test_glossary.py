@@ -33,7 +33,7 @@ def test_exact_action_annotations_cover_damage_enable_and_board_refresh():
 
     assert inflict_damage["text"] == "You can inflict damage"
     assert refresh_board["text"] == "Refreshes board"
-    assert refresh_board["tags"] == ["Orb change"]
+    assert refresh_board["tags"] == ["Board refresh"]
 
 
 def test_buff_void_phrasing_is_normalized():
@@ -81,7 +81,7 @@ def test_colored_full_board_change_phrasing():
         details = " ".join(extract_details(text))
         assert all(color in details for color in colors)
     assert "Full-board change" not in extract_tags("全ドロップ変化")
-    assert "Full-board change" not in extract_tags("盤面を[光][闇][回復]に変化")
+    assert "Full-board change" in extract_tags("盤面を[光][闇][回復]に変化")
 
 
 def test_duration_details_preserve_turn_counts():
@@ -197,7 +197,7 @@ def test_effect_text_uses_damage_cap_and_skill_haste_values():
     move_time = annotate_action(
         {"timing_jp": "通常行動", "text_jp": "操作時間半減(2ターン)"}
     )
-    assert move_time["text"] == "Move-time change (for 2 turns - reduced by 50%)"
+    assert move_time["text"] == "Move time halved (for 2 turns)"
 
 
 def test_pure_damage_gets_english_label_and_resolve_defaults_to_half():

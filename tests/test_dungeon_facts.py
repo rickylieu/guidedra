@@ -285,10 +285,12 @@ def test_published_warning_details_and_hit_severity():
             "sources": ["AppMedia"],
         }
     ]
-    assert tag("Floor 9", "Orb change")["variants"] == floor9_board_variants
-    assert "Full-board change" not in {
-        item["name"] for item in floors["Floor 3"]["tags"]
-    }
+    floor9_names = {item["name"] for item in floors["Floor 9"]["tags"]}
+    assert "Orb change" not in floor9_names
+    assert "Board change" not in floor9_names
+    floor3_board = tag("Floor 3", "Full-board change")
+    assert floor3_board["sources"] == ["Altema"]
+    assert floor3_board["details"] == ["Light, Dark, Heart"]
     floor12 = floors["Floor 12"]
     assert floor12["one_of"] is True
     floor12_absorb = tag("Floor 12", "Attribute absorb")
@@ -553,7 +555,7 @@ def test_published_warning_details_and_hit_severity():
         for variant in tag("Floor 12", "Reduce ATK")["variants"]
     )
     assert any(
-        "Move-time change" in action["text"] and "×2" in action["text"]
+        "Move time ×2" in action["text"]
         for action in all_actions
     )
     assert any(

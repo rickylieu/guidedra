@@ -2,7 +2,7 @@
   "slug": "quest-ex-rush-2026-11",
   "name_en": "November Quest EX Rush",
   "name_jp": "9月クエストEXラッシュ",
-  "built": "2026-12-01",
+  "built": "2026-12-02",
   "sources": [
     {
       "name": "AppMedia",
@@ -55,7 +55,10 @@
       "Invade (Floor 2, 3, or 4)",
       "Floor 1",
       "Floor 2",
-      "Floor 6"
+      "Floor 3",
+      "Floor 4",
+      "Floor 6",
+      "Floor 7"
     ],
     "Roulette": [
       "Invade (Floor 2, 3, or 4)",
@@ -104,6 +107,9 @@
       "Floor 7"
     ],
     "Combo void": [
+      "Floor 7"
+    ],
+    "Your RCV down": [
       "Floor 7"
     ]
   },
@@ -211,27 +217,6 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Light"
-          ],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [
-                "Light"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
           "name": "Preemptive",
           "critical": false,
           "sources": [
@@ -279,14 +264,14 @@
             "AppMedia"
           ],
           "details": [
-            "for 1 turn, ATK greatly reduced (percentage unspecified)"
+            "for 1 turn, ATK reduced by 75%"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
                 "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "sources": [
                 "AppMedia"
@@ -426,9 +411,8 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change, Preemptive (Light)",
+              "text": "Full-board change, Preemptive (Light)",
               "tags": [
-                "Orb change",
                 "Full-board change",
                 "Preemptive"
               ],
@@ -505,13 +489,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Reduce ATK (for 1 turn - ATK greatly reduced (percentage unspecified))",
+              "text": "Reduce ATK (for 1 turn - ATK reduced by 75%)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "hit": 6500000,
               "normal_hit": null,
@@ -684,27 +668,6 @@
               "when": "On super resolve",
               "details": [
                 "for 1 turn"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Fire"
-          ],
-          "variants": [
-            {
-              "when": "On super resolve",
-              "details": [
-                "Fire"
               ],
               "sources": [
                 "AppMedia"
@@ -889,9 +852,8 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change (Fire)",
+              "text": "Full-board change (Fire)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -1048,27 +1010,6 @@
         {
           "name": "Full-board change",
           "critical": true,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Light, Dark"
-          ],
-          "variants": [
-            {
-              "when": "Below 50% HP",
-              "details": [
-                "Light, Dark"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
           "sources": [
             "AppMedia"
           ],
@@ -1401,9 +1342,8 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change (Light, Dark)",
+              "text": "Full-board change (Light, Dark)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -1472,8 +1412,8 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
+          "name": "Full-board change",
+          "critical": true,
           "sources": [
             "AppMedia"
           ],
@@ -1499,13 +1439,13 @@
             "AppMedia"
           ],
           "details": [
-            "Dark, Heart, Poison"
+            "Poison"
           ],
           "variants": [
             {
               "when": "On super resolve",
               "details": [
-                "Dark, Heart, Poison"
+                "Poison"
               ],
               "sources": [
                 "AppMedia"
@@ -1711,10 +1651,9 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "AppMedia",
-              "text": "Poison, Orb change (Dark, Heart, Poison)",
+              "text": "Full-board change (Dark, Heart, Poison)",
               "tags": [
-                "Poison",
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Dark, Heart, Poison"
@@ -1738,25 +1677,8 @@
       "halves_max_hp": false,
       "tags": [
         {
-          "name": "One-shot required",
+          "name": "Full-board change",
           "critical": true,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [],
-          "variants": [
-            {
-              "when": "Preemptive",
-              "details": [],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Orb change",
-          "critical": false,
           "sources": [
             "AppMedia"
           ],
@@ -1769,6 +1691,23 @@
               "details": [
                 "Fire, Light, Dark"
               ],
+              "sources": [
+                "AppMedia"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "One-shot required",
+          "critical": true,
+          "sources": [
+            "AppMedia"
+          ],
+          "details": [],
+          "variants": [
+            {
+              "when": "Preemptive",
+              "details": [],
               "sources": [
                 "AppMedia"
               ]
@@ -1871,9 +1810,9 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Preemptive (Fire, Light, Dark)",
+              "text": "Full-board change, Preemptive (Fire, Light, Dark)",
               "tags": [
-                "Orb change",
+                "Full-board change",
                 "Preemptive"
               ],
               "details": [
@@ -1922,11 +1861,15 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "Whole board"
+          ],
           "variants": [
             {
               "when": "Action 1",
-              "details": [],
+              "details": [
+                "Whole board"
+              ],
               "sources": [
                 "AppMedia"
               ]
@@ -2212,11 +2155,13 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "AppMedia",
-              "text": "Blind",
+              "text": "Blind (Whole board)",
               "tags": [
                 "Blind"
               ],
-              "details": [],
+              "details": [
+                "Whole board"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -2400,9 +2345,19 @@
             "AppMedia"
           ],
           "details": [
+            "Fire, Dark, Mortal poison",
             "Dark"
           ],
           "variants": [
+            {
+              "when": "Action 1",
+              "details": [
+                "Fire, Dark, Mortal poison"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            },
             {
               "when": "On super resolve",
               "details": [
@@ -2437,50 +2392,19 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
-          "sources": [
-            "AppMedia"
-          ],
-          "details": [
-            "Fire, Dark, Mortal poison",
-            "Dark"
-          ],
-          "variants": [
-            {
-              "when": "Action 1",
-              "details": [
-                "Fire, Dark, Mortal poison"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            },
-            {
-              "when": "On super resolve",
-              "details": [
-                "Dark"
-              ],
-              "sources": [
-                "AppMedia"
-              ]
-            }
-          ]
-        },
-        {
           "name": "Poison",
           "critical": false,
           "sources": [
             "AppMedia"
           ],
           "details": [
-            "Fire, Dark, Mortal poison"
+            "Mortal poison"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
-                "Fire, Dark, Mortal poison"
+                "Mortal poison"
               ],
               "sources": [
                 "AppMedia"
@@ -2706,7 +2630,7 @@
               "timing_kind": "first_action",
               "order": 1,
               "source": "AppMedia",
-              "text": "",
+              "text": "Normal attack",
               "tags": [],
               "details": [],
               "hit": 29700000,
@@ -2722,10 +2646,9 @@
               "timing_kind": "first_action",
               "order": 1,
               "source": "AppMedia",
-              "text": "Poison, Orb change (Fire, Dark, Mortal poison)",
+              "text": "Full-board change (Fire, Dark, Mortal poison)",
               "tags": [
-                "Poison",
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Fire, Dark, Mortal poison"
@@ -2827,9 +2750,8 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "AppMedia",
-              "text": "Orb change, Full-board change (Dark)",
+              "text": "Full-board change (Dark)",
               "tags": [
-                "Orb change",
                 "Full-board change"
               ],
               "details": [
@@ -2918,8 +2840,8 @@
           ]
         },
         {
-          "name": "Orb change",
-          "critical": false,
+          "name": "Full-board change",
+          "critical": true,
           "sources": [
             "AppMedia"
           ],
@@ -2939,19 +2861,40 @@
           ]
         },
         {
+          "name": "Jammers",
+          "critical": false,
+          "sources": [
+            "AppMedia"
+          ],
+          "details": [
+            "Jammer"
+          ],
+          "variants": [
+            {
+              "when": "Action 3",
+              "details": [
+                "Jammer"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            }
+          ]
+        },
+        {
           "name": "Poison",
           "critical": false,
           "sources": [
             "AppMedia"
           ],
           "details": [
-            "Dark, Jammer, Mortal poison"
+            "Mortal poison"
           ],
           "variants": [
             {
               "when": "Action 3",
               "details": [
-                "Dark, Jammer, Mortal poison"
+                "Mortal poison"
               ],
               "sources": [
                 "AppMedia"
@@ -3006,14 +2949,14 @@
             "AppMedia"
           ],
           "details": [
-            "for 1 turn, ATK greatly reduced (percentage unspecified)"
+            "for 1 turn, ATK reduced by 75%"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
                 "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "sources": [
                 "AppMedia"
@@ -3121,14 +3064,14 @@
             "AppMedia"
           ],
           "details": [
-            "for 1 turn, 50%"
+            "for 1 turn, RCV halved"
           ],
           "variants": [
             {
               "when": "Action 2",
               "details": [
                 "for 1 turn",
-                "50%"
+                "RCV halved"
               ],
               "sources": [
                 "AppMedia"
@@ -3278,13 +3221,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Reduce ATK (for 1 turn - ATK greatly reduced (percentage unspecified))",
+              "text": "Reduce ATK (for 1 turn - ATK reduced by 75%)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 1 turn",
-                "ATK greatly reduced (percentage unspecified)"
+                "ATK reduced by 75%"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3315,13 +3258,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Your RCV down (for 1 turn - 50%)",
+              "text": "RCV halved (for 1 turn)",
               "tags": [
                 "Your RCV down"
               ],
               "details": [
                 "for 1 turn",
-                "50%"
+                "RCV halved"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3352,10 +3295,9 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Poison, Orb change (Dark, Jammer, Mortal poison)",
+              "text": "Full-board change (Dark, Jammer, Mortal poison)",
               "tags": [
-                "Poison",
-                "Orb change"
+                "Full-board change"
               ],
               "details": [
                 "Dark, Jammer, Mortal poison"

@@ -61,7 +61,8 @@ def test_god_type_half_damage_trait():
 
 
 def test_details_separator_is_dash():
-    assert act("操作時間半減(2ターン)", "通常行動")["text"] == "Move-time change (for 2 turns - reduced by 50%)"
+    from glossary import _compose_text
+    assert _compose_text(["Bind"], ["for 2 turns", "Fire"]) == "Bind (for 2 turns - Fire)"
 
 
 def test_reduce_atk_with_number():
@@ -129,12 +130,12 @@ def test_unspecified_amount_folds_into_stated():
     assert folded == {stated: {"Altema", "AppMedia", "Game8", "GameWith"}}
 
 
-def test_two_stated_amounts_do_not_fold():
+def test_unspecified_settles_into_stated_75():
     vague = (WHEN, ("for 2 turns", "ATK greatly reduced (percentage unspecified)"))
     a = (WHEN, ("for 2 turns", "ATK reduced by 80%"))
     b = (WHEN, ("for 2 turns", "ATK reduced by 75%"))
     variants = {vague: {"AppMedia"}, a: {"Altema"}, b: {"GameWith"}}
-    assert _fold_unspecified_amounts(variants) == variants
+    assert _fold_unspecified_amounts(variants) == {a: {"Altema"}, b: {"AppMedia", "GameWith"}}
 
 
 # published JSON
