@@ -404,6 +404,8 @@ lAwakeningsCheck.addEventListener("change", () => {
 });
 const [leaderLabel, leaderInput] = cardNumberInput("leader-card", "Leader card #", LEADER_CARD_KEY);
 const [helperLabel, helperInput] = cardNumberInput("helper-card", "Helper card #", HELPER_CARD_KEY);
+const leaderName = element("div", "card-name");
+const helperName = element("div", "card-name");
 const effectiveHpNote = document.createElement("div");
 effectiveHpNote.className = "effective-hp";
 const teamHpLabel = document.querySelector('label[for="team-hp"]');
@@ -422,6 +424,7 @@ teamFields.append(
   teamField(teamHpLabel, teamHpInput),
   teamField(leaderLabel, leaderInput),
   teamField(helperLabel, helperInput),
+  element("div", "team-break", ""),
   teamField(loopingLabel, loopingInput),
   teamField(largerLabel, largerInput),
   element("div", "team-break", ""),
@@ -432,6 +435,11 @@ teamFields.append(
   teamField(lAwakeningsCheck, lAwakeningsCheckLabel),
 );
 teamPanel.append(teamFields, effectiveHpNote);
+leaderInput.after(leaderName);
+helperInput.after(helperName);
+for (const node of [leaderName, helperName]) node.parentElement.classList.add("card-field");
+for (const input of [leaderInput, helperInput]) input.addEventListener("input", updateCardNames);
+updateCardNames();
 teamFields.after(survivalWarning);
 teamPanel.append(
   averageDamageField,
@@ -453,6 +461,7 @@ Promise.all([
     damageCheck = shieldMaths.survivalDamage;
     cardShields = data || {};
     cardNames = names || {};
+    updateCardNames();
     teamHpInput.dispatchEvent(new Event("input"));
   })
   .catch(() => {});
@@ -481,6 +490,22 @@ function cardSource(role, input) {
   const entry = cardNames[String(card)];
   const name = typeof entry === "string" ? entry : entry?.name_en || entry?.name || null;
   return { role, card, name, shields: cardShields[String(card)] || [] };
+}
+
+// The card's name under its number box; blank when the box is empty.
+function cardNameText(input) {
+  const value = input.value.trim();
+  if (!value) return "";
+  const entry = cardNames[String(Number(value))];
+  const name = typeof entry === "string" ? entry : entry?.name_en || entry?.name || "";
+  return name || (Object.keys(cardNames).length ? "Unknown card" : "");
+}
+
+function updateCardNames() {
+  for (const [input, node] of [[leaderInput, leaderName], [helperInput, helperName]]) {
+    node.textContent = cardNameText(input);
+    node.hidden = !node.textContent;
+  }
 }
 
 function shieldSource(role, input) {

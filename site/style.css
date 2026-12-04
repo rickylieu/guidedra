@@ -822,3 +822,28 @@ main {
   text-decoration: underline dotted #484f58;
   text-underline-offset: 0.2em;
 }
+
+.team-fields {
+  align-items: flex-start;
+}
+
+.team-field.card-field {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+}
+
+.card-name {
+  grid-column: 2;
+  width: 0;
+  min-width: 100%;
+  white-space: normal;
+  color: #8b949e;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.card-name[hidden] {
+  display: none;
+}
