@@ -17,7 +17,7 @@ def test_other_rewordings():
     assert _compose_text(["Board change", "Clouds"], ["for 1 turn", "2×2"]) == "2×2 clouds (1 turn)"
     assert _compose_text(["Damage void"], ["for 10 turns", "5B or more"]) == "Voids damage of 5B or more (10 turns)"
     assert _compose_text(["Combo absorb"], ["for 1 turn", "3 or fewer combos"]) == "Absorbs damage from 3 or fewer combos (1 turn)"
-    assert _compose_text(["Bombs", "Orbs spawned"], ["Bomb", "8 orbs"]) == "Spawns 8 Bomb orbs"
+    assert _compose_text(["Bombs", "Orbs spawned"], ["Bomb", "8 orbs"]) == "Create 8 bomb orbs"
     assert _compose_text(["Unmatchable"], ["for 2 turns", "Dark, Heart"]) == "Unmatchable: Dark, Heart (2 turns)"
     assert _compose_text(["Preemptive"], ["for 5 turns"]) == "Preemptive (5 turns)"
 

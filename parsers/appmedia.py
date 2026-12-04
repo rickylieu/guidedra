@@ -152,6 +152,7 @@ def parse(html: str) -> dict[str, Any]:
     floors: list[dict[str, Any]] = []
     current_floor: dict[str, Any] | None = None
 
+    shared = None
     for row in table.find_all("tr")[1:]:
         cells = row.find_all(["th", "td"], recursive=False)
         floor_cell: Tag | None = None
@@ -160,8 +161,20 @@ def parse(html: str) -> dict[str, Any]:
             enemy_cell, action_cell = cells[-2], cells[-1]
         elif len(cells) >= 2:
             enemy_cell, action_cell = cells[-2], cells[-1]
+        elif (
+            len(cells) == 1
+            and shared is not None
+            and shared[1] > 0
+            and any(image_card_number(img) is not None for img in _images(cells[0]))
+        ):
+            # Rare spawns listed under a row whose action cell spans them (rowspan).
+            enemy_cell, action_cell = cells[0], shared[0]
+            shared = (shared[0], shared[1] - 1)
         else:
             continue
+        if len(cells) >= 2:
+            span = _row_span(action_cell)
+            shared = (action_cell, span - 1) if span > 1 else None
 
         if floor_cell is not None:
             current_floor = make_floor(cell_text(floor_cell))
@@ -193,3 +206,32 @@ def parse(html: str) -> dict[str, Any]:
 
 def _parse_invade_notes(cell: Tag) -> list[int]:
     return invade_floors(cell_text(cell))
+
+def _row_span(cell):
+    try:
+        return max(1, int(cell.get("rowspan", 1)))
+    except (TypeError, ValueError):
+        return 1
+
+# --- gimmick orb icons (bomb, jammer, poison) become [爆弾]-style text ---
+import re as _re_gimmick
+
+_parse_gimmick_base = parse
+_GIMMICK_IMG = _re_gimmick.compile(r'<img\b[^>]*?\balt="ギミック_(猛毒|毒|爆弾|お邪魔)ドロップ"[^>]*>')
+
+
+def parse(html, *args, **kwargs):
+    if isinstance(html, str):
+        html = _GIMMICK_IMG.sub(lambda m: f"[{m.group(1)}]", html)
+    return _parse_gimmick_base(html, *args, **kwargs)
+
+
+# --- locked bomb icon (Bomb_Lock / ロック爆弾) becomes [ロック爆弾] ---
+_parse_lockbomb_base = parse
+_LOCK_BOMB_IMG = _re_gimmick.compile(r'<img\b[^>]*?\balt="(?:Bomb_Lock|ロック爆弾)"[^>]*>')
+
+
+def parse(html, *args, **kwargs):
+    if isinstance(html, str):
+        html = _LOCK_BOMB_IMG.sub("[ロック爆弾]", html)
+    return _parse_lockbomb_base(html, *args, **kwargs)

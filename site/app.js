@@ -70,7 +70,7 @@ const SUMMARY_GROUPS = [
   },
   {
     title: "Team debuffs",
-    mechanics: ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change", "Your RCV down", "Void assists"],
+    mechanics: ["Damage cap set", "Skill delay", "Void buffs", "Skill bind", "Move-time change", "Full-board change", "Your RCV down", "Void assists", "Max HP halved"],
   },
   {
     title: "Board effects",
@@ -101,6 +101,7 @@ const CLERIC_PLAN = {
   title: "Cleric",
   mechanics: ["Awoken bind", "Unmatchable"],
   lasting: false,
+  details: true,
 };
 
 const SPLIT_CLERIC_PLANS = [
@@ -108,11 +109,13 @@ const SPLIT_CLERIC_PLANS = [
     title: "Cleric (Awoken bind)",
     mechanics: ["Awoken bind"],
     lasting: false,
+    details: true,
   },
   {
     title: "Cleric (Unmatchable)",
     mechanics: ["Unmatchable"],
     lasting: false,
+    details: true,
   },
 ];
 
@@ -169,11 +172,146 @@ const splitClericLabel = element(
 splitClericLabel.htmlFor = "split-cleric";
 const splitClericField = element("p", "skill-plan-input");
 splitClericField.append(splitClericInput, splitClericLabel);
+const MULTI_HIT_KEY = "guidedra-multi-hit";
+const multiHitInput = element("input");
+multiHitInput.type = "checkbox";
+multiHitInput.id = "multi-hit";
+multiHitInput.checked = window.localStorage.getItem(MULTI_HIT_KEY) !== "0";
+const multiHitLabel = element(
+  "label",
+  "",
+  " Multi-enemy hit (your damage hits every enemy at once)",
+);
+multiHitLabel.htmlFor = "multi-hit";
+const multiHitField = element("p", "skill-plan-input");
+multiHitField.append(multiHitInput, multiHitLabel);
+multiHitInput.addEventListener("change", () => {
+  window.localStorage.setItem(MULTI_HIT_KEY, multiHitInput.checked ? "1" : "0");
+  updateSkillPlan();
+});
+
+const SKILLS_KEY = "guidedra-skills";
+const SKILL_MECHANICS = [
+  { mechanic: "Damage absorb", label: "Dmg absorb", lasting: true },
+  { mechanic: "Attribute absorb", label: "Att absorb", lasting: true },
+  { mechanic: "Damage void", label: "Dmg void", lasting: true },
+  { mechanic: "Awoken bind", label: "Awoken bind clear", lasting: false },
+  { mechanic: "Unmatchable", label: "Unmatchable clear", lasting: false },
+];
+for (const key of Object.keys(window.localStorage)) {
+  if (key.startsWith("guidedra-skill-")) window.localStorage.removeItem(key);
+}
+const skillInputsField = element("div", "skill-inputs");
+const skillRows = element("div", "skill-rows");
+const addSkillButton = element("button", "add-skill", "+ Add skill");
+addSkillButton.type = "button";
+skillInputsField.append(
+  element("p", "muted", "Your skills (turns). Tick what each skill does; a skill with no Cooldown is skipped."),
+  skillRows,
+  addSkillButton,
+);
+let savedSkills = loadSkills();
+if (savedSkills.length === 0) savedSkills.push(blankSkill());
+renderSkillRows();
+addSkillButton.addEventListener("click", () => {
+  savedSkills.push(blankSkill());
+  saveSkills();
+  renderSkillRows();
+});
+
+function blankSkill() {
+  return { name: "", mechanics: [], cooldown: "", lasts: "" };
+}
+
+function skillLasting(skill) {
+  return (skill.mechanics || []).some((mechanic) =>
+    SKILL_MECHANICS.some((entry) => entry.lasting && entry.mechanic === mechanic),
+  );
+}
+
+function loadSkills() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(SKILLS_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter((skill) => skill && typeof skill === "object") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSkills() {
+  window.localStorage.setItem(SKILLS_KEY, JSON.stringify(savedSkills));
+}
+
+function renderSkillRows() {
+  skillRows.replaceChildren();
+  savedSkills.forEach((skill, index) => {
+    const row = element("p", "skill-plan-input skill-input-row");
+    const name = element("input", `${teamHpInput.className} skill-name-input`);
+    name.type = "text";
+    name.placeholder = `Skill ${index + 1}`;
+    name.value = skill.name || "";
+    name.autocomplete = "off";
+    name.setAttribute("aria-label", `Skill ${index + 1} name`);
+    name.addEventListener("input", () => {
+      skill.name = name.value;
+      saveSkills();
+      updateSkillPlan();
+    });
+    row.append(name);
+    const lastsWrap = element("span", "skill-lasts");
+    for (const entry of SKILL_MECHANICS) {
+      const box = element("input");
+      box.type = "checkbox";
+      box.id = `skill-${index}-${entry.mechanic.toLowerCase().replace(/\s+/g, "-")}`;
+      box.checked = (skill.mechanics || []).includes(entry.mechanic);
+      box.addEventListener("change", () => {
+        const ticked = new Set(skill.mechanics || []);
+        if (box.checked) ticked.add(entry.mechanic);
+        else ticked.delete(entry.mechanic);
+        skill.mechanics = SKILL_MECHANICS.map((item) => item.mechanic).filter((mechanic) => ticked.has(mechanic));
+        lastsWrap.hidden = !skillLasting(skill);
+        saveSkills();
+        updateSkillPlan();
+      });
+      const label = element("label", "", ` ${entry.label} `);
+      label.htmlFor = box.id;
+      row.append(box, label);
+    }
+    const turnsField = (part, text) => {
+      const input = element("input", `${teamHpInput.className} skill-turns-input`);
+      input.type = "text";
+      input.inputMode = "numeric";
+      input.autocomplete = "off";
+      input.id = `skill-${index}-${part}`;
+      input.value = skill[part] || "";
+      input.addEventListener("input", () => {
+        skill[part] = input.value.trim();
+        saveSkills();
+        updateSkillPlan();
+      });
+      const label = element("label", "", text);
+      label.htmlFor = input.id;
+      return [label, input];
+    };
+    row.append(...turnsField("cooldown", " Cooldown "));
+    lastsWrap.append(...turnsField("lasts", " Lasts "));
+    lastsWrap.hidden = !skillLasting(skill);
+    const remove = element("button", "remove-skill", "✕");
+    remove.type = "button";
+    remove.setAttribute("aria-label", `Remove skill ${index + 1}`);
+    remove.addEventListener("click", () => {
+      savedSkills.splice(index, 1);
+      saveSkills();
+      renderSkillRows();
+      updateSkillPlan();
+    });
+    row.append(lastsWrap, remove);
+    skillRows.append(row);
+  });
+}
+
 skillPlanSection.append(
   element("h3", "", "Skill plan"),
-  averageDamageField,
-  teamDamageField,
-  splitClericField,
   skillPlanNote,
   skillPlanLines,
 );
@@ -295,6 +433,13 @@ teamFields.append(
 );
 teamPanel.append(teamFields, effectiveHpNote);
 teamFields.after(survivalWarning);
+teamPanel.append(
+  averageDamageField,
+  teamDamageField,
+  multiHitField,
+  splitClericField,
+  skillInputsField,
+);
 Promise.all([
   import("./team-shield.mjs"),
   fetch("data/card_shields.json").then((response) => (response.ok ? response.json() : {})),
@@ -376,7 +521,34 @@ function showEffectiveHp(raw, sources, loopingBuff = null, larger = null) {
     extra.push(...explain(larger.hp, larger.sources).filter((line) => !lines.includes(line)));
     if (extra.length) lines.push(`For big hits, with the ${largerWhat.replace(/^Larger/, "larger")} instead:`, ...extra);
   }
-  effectiveHpNote.replaceChildren(...lines.map((line) => element("div", "effective-hp-line", line)));
+  // Only the results show; the working sits in the hover tooltip.
+  const result = (hp, list) => {
+    const range = effectiveHpRange ? effectiveHpRange(hp ?? 1, list.flatMap((source) => source.shields)) : null;
+    if (!range) return null;
+    const shield = range.lowPct ? `${range.lowPct}% shield` : "no shield";
+    if (hp === null) return shield;
+    const value = Number.isFinite(range.low) ? range.low.toLocaleString("en-US") : "no damage taken";
+    return `${value} (${shield})`;
+  };
+  const summary = [];
+  if (lines.length) {
+    const main = result(buffedHp(raw, loopingBuff), sources);
+    if (main) summary.push(`${raw === null ? "Shield" : "Effective HP"}: ${main}`);
+    if (larger) {
+      const big = result(larger.hp, larger.sources);
+      if (big) summary.push(`Big hits, with ${largerWhat.replace(/^Larger/, "larger")}: ${big}`);
+    }
+  }
+  const working = element("div", "effective-hp-working");
+  working.setAttribute("role", "tooltip");
+  working.append(...lines.map((line) => element("div", "effective-hp-step", line)));
+  effectiveHpNote.removeAttribute("title");
+  effectiveHpNote.tabIndex = summary.length ? 0 : -1;
+  effectiveHpNote.classList.toggle("has-working", summary.length > 0);
+  effectiveHpNote.replaceChildren(
+    ...summary.map((line) => element("div", "effective-hp-line", line)),
+    ...(summary.length ? [working] : []),
+  );
 }
 
 function selectedTeamHp() {
@@ -907,6 +1079,13 @@ function floorHp(floor) {
   return total(hps);
 }
 
+function floorLargestHp(floor) {
+  const hps = (floor.enemies || [])
+    .map((enemy) => enemy.hp)
+    .filter((hp) => Number.isFinite(hp) && hp > 0);
+  return hps.length ? Math.max(...hps) : null;
+}
+
 function countedEnemies(floor) {
   const all = floor.enemies || [];
   const withHp = all
@@ -1001,7 +1180,7 @@ function unplacedInvades(data) {
   );
 }
 
-function buildTimeline(floors, averageDamage, team = null) {
+function buildTimeline(floors, averageDamage, team = null, multiHit = false) {
   const timeline = new Map();
   const assumed = [];
   const stalled = [];
@@ -1021,12 +1200,19 @@ function buildTimeline(floors, averageDamage, team = null) {
       if (enemies === null) {
         assumed.push(floor.assumedLabel || floor.label);
       } else {
-        const result = floorTurns(enemies, team, floorAbsorb(floor), MAX_TURNS_PER_FLOOR);
+        const absorb = floorAbsorb(floor);
+        const results = multiHit
+          ? enemies.map((enemy) => floorTurns([enemy], team, absorb, MAX_TURNS_PER_FLOOR))
+          : [floorTurns(enemies, team, absorb, MAX_TURNS_PER_FLOOR)];
+        const result = {
+          turns: Math.max(...results.map((entry) => entry.turns)),
+          capped: results.some((entry) => entry.capped),
+        };
         turns = Math.max(minimum, result.turns);
         if (result.capped) stalled.push(floor.assumedLabel || floor.label);
       }
     } else if (averageDamage !== null) {
-      const hp = floorHp(floor);
+      const hp = multiHit ? floorLargestHp(floor) : floorHp(floor);
       if (hp === null) {
         assumed.push(floor.assumedLabel || floor.label);
       } else {
@@ -1043,7 +1229,26 @@ function buildTimeline(floors, averageDamage, team = null) {
   return { timeline, assumed, stalled };
 }
 
-function skillNeedsForFloor(floor, plan) {
+function affectsTeamColors(colors, hitColors) {
+  const ATTRIBUTES = ["Fire", "Water", "Wood", "Light", "Dark"];
+  const KNOWN = [...ATTRIBUTES, "Heart", "Jammer", "Poison", "Mortal poison", "Bomb"];
+  const named = colors.flatMap((color) => color.split(/,\s*/)).map((color) => color.trim());
+  if (named.some((color) => !KNOWN.includes(color))) return true;
+  return named.some((color) => ATTRIBUTES.includes(color) && hitColors.has(color));
+}
+
+function skillPlanHitColors() {
+  const colors = [];
+  for (const [name, input] of teamDamageInputs) {
+    const typed = input.value.trim();
+    if (typed === "") continue;
+    const value = parseDamage(typed);
+    if (value !== null && value > 0) colors.push(name);
+  }
+  return colors.length ? new Set(colors) : null;
+}
+
+function skillNeedsForFloor(floor, plan, hitColors = null) {
   const needs = [];
   for (const tag of floor.tags || []) {
     if (!plan.mechanics.includes(tag.name)) continue;
@@ -1056,12 +1261,11 @@ function skillNeedsForFloor(floor, plan) {
       const colors = (variant.details || []).filter(
         (detail) => !detail.startsWith("for "),
       );
-      let reason = timing;
-      if (plan.mechanics.length > 1) {
-        reason = [tag.name, timing].filter(Boolean).join(" · ");
-      } else if (plan.colors && colors.length) {
-        reason = [timing, colors.join(", ")].filter(Boolean).join(" - ");
-      }
+      if (hitColors && (plan.colors || plan.details) && colors.length && !affectsTeamColors(colors, hitColors)) continue;
+      let what = plan.mechanics.length > 1 ? tag.name : "";
+      const shown = (plan.colors || plan.details) && colors.length ? colors.join(", ") : "";
+      if (shown) what = what ? `${what} (${shown})` : shown;
+      const reason = [timing, what].filter(Boolean).join(": ");
       needs.push({
         reason,
         preemptive: when === "Preemptive",
@@ -1074,14 +1278,14 @@ function skillNeedsForFloor(floor, plan) {
   return needs;
 }
 
-function buildSkillPlan(floors, plan, timeline) {
+function skillNeedTurns(floors, plan, timeline, hitColors = null) {
   const turns = new Map();
   for (const floor of floors) {
     const span = Number.isInteger(floor.number)
       ? timeline.get(floor.number)
       : null;
     if (!span) continue;
-    const needs = skillNeedsForFloor(floor, plan).filter(
+    const needs = skillNeedsForFloor(floor, plan, hitColors).filter(
       (need) => !(span.turns === 1 && need.skippable),
     );
     if (needs.length === 0) continue;
@@ -1107,6 +1311,11 @@ function buildSkillPlan(floors, plan, timeline) {
     }
   }
 
+  return turns;
+}
+
+function buildSkillPlan(floors, plan, timeline, hitColors = null) {
+  const turns = skillNeedTurns(floors, plan, timeline, hitColors);
   const runs = [];
   for (const turn of [...turns.keys()].sort((first, second) => first - second)) {
     const entry = turns.get(turn);
@@ -1128,6 +1337,152 @@ function buildSkillPlan(floors, plan, timeline) {
   return runs;
 }
 
+function parseTurns(text) {
+  const match = /^\s*(\d+)\s*$/.exec(String(text ?? ""));
+  const value = match ? Number(match[1]) : null;
+  return value && value > 0 ? value : null;
+}
+
+function readSkills() {
+  const known = new Set(SKILL_MECHANICS.map((entry) => entry.mechanic));
+  return savedSkills
+    .map((skill, index) => {
+      const cooldown = parseTurns(skill.cooldown);
+      const mechanics = (skill.mechanics || []).filter((mechanic) => known.has(mechanic));
+      if (cooldown === null || mechanics.length === 0) return null;
+      return {
+        name: String(skill.name || "").trim() || `Skill ${index + 1}`,
+        mechanics,
+        cooldown,
+        lasts: skillLasting(skill) ? parseTurns(skill.lasts) ?? 1 : 1,
+      };
+    })
+    .filter(Boolean);
+}
+
+function mechanicPlan(mechanic) {
+  const plan = [...SKILL_PLANS, ...SPLIT_CLERIC_PLANS].find((entry) =>
+    entry.mechanics.includes(mechanic),
+  );
+  return { ...plan, mechanics: [mechanic] };
+}
+
+function simulateSkills(floors, timeline, hitColors, skills) {
+  const mechanics = [...new Set(skills.flatMap((skill) => skill.mechanics))];
+  const needs = new Map(
+    mechanics.map((mechanic) => [
+      mechanic,
+      skillNeedTurns(floors, mechanicPlan(mechanic), timeline, hitColors),
+    ]),
+  );
+  const turns = [...new Set([...needs.values()].flatMap((map) => [...map.keys()]))].sort(
+    (first, second) => first - second,
+  );
+  const readyAt = skills.map(() => 1);
+  const coveredUntil = new Map();
+  const lastMiss = new Map();
+  const misses = [];
+  for (const turn of turns) {
+    const needed = mechanics.filter((mechanic) => needs.get(mechanic).has(turn));
+    let open = needed.filter((mechanic) => (coveredUntil.get(mechanic) ?? 0) < turn);
+    while (open.length) {
+      let best = -1;
+      let bestHits = 0;
+      skills.forEach((skill, index) => {
+        if (readyAt[index] > turn) return;
+        const hits = skill.mechanics.filter((mechanic) => open.includes(mechanic)).length;
+        if (hits === 0) return;
+        if (
+          best === -1 ||
+          hits > bestHits ||
+          (hits === bestHits && skill.mechanics.length < skills[best].mechanics.length)
+        ) {
+          best = index;
+          bestHits = hits;
+        }
+      });
+      if (best === -1) break;
+      const used = skills[best];
+      readyAt[best] = turn + used.cooldown;
+      for (const mechanic of used.mechanics) {
+        const until = mechanicPlan(mechanic).lasting ? turn + used.lasts - 1 : turn;
+        coveredUntil.set(mechanic, Math.max(coveredUntil.get(mechanic) ?? 0, until));
+      }
+      open = open.filter((mechanic) => !used.mechanics.includes(mechanic));
+    }
+    for (const mechanic of needed) {
+      if (!open.includes(mechanic)) {
+        lastMiss.delete(mechanic);
+        continue;
+      }
+      const continuing = mechanicPlan(mechanic).lasting && lastMiss.get(mechanic) === turn - 1;
+      lastMiss.set(mechanic, turn);
+      if (continuing) continue;
+      const entry = needs.get(mechanic).get(turn);
+      const soonest = skills
+        .map((skill, index) => ({ skill, at: readyAt[index] }))
+        .filter((holder) => holder.skill.mechanics.includes(mechanic))
+        .sort((first, second) => first.at - second.at)[0];
+      misses.push({
+        mechanic,
+        turn,
+        floor: entry.floor,
+        floorTurn: entry.floorTurn,
+        reasons: [...entry.reasons],
+        skill: soonest.skill.name,
+        shortBy: soonest.at - turn,
+      });
+    }
+  }
+  return misses;
+}
+
+function skillShortfalls(scenarios, plan, hitColors, skills) {
+  const checked = plan.mechanics.filter((mechanic) =>
+    skills.some((skill) => skill.mechanics.includes(mechanic)),
+  );
+  if (checked.length === 0) return null;
+  const union = { ...plan, mechanics: [...new Set(skills.flatMap((skill) => skill.mechanics))] };
+  const seen = new Map();
+  for (const scenario of scenarios) {
+    for (const floors of oneOfFloorChoices(scenario.floors, union)) {
+      for (const miss of simulateSkills(floors, scenario.timeline, hitColors, skills)) {
+        if (!checked.includes(miss.mechanic)) continue;
+        const reasons = miss.reasons.length ? ` — ${miss.reasons.join("; ")}` : "";
+        const invader = scenario.invadeFloor == null ? "" : ` (invader on Floor ${scenario.invadeFloor})`;
+        const prefix = plan.mechanics.length > 1 ? `${miss.mechanic}: ` : "";
+        const back = `${miss.skill} back in ${miss.shortBy} ${miss.shortBy === 1 ? "turn" : "turns"}`;
+        const text = `${prefix}${miss.floor.label}, turn ${miss.floorTurn}${reasons}: no skill ready (${back})${invader}`;
+        if (!seen.has(text)) seen.set(text, miss.turn);
+      }
+    }
+  }
+  const lines = [...seen].sort((first, second) => first[1] - second[1]).map(([text]) => text);
+  return { lines, checked };
+}
+
+function withSkillCheck(items, plan, scenarios, hitColors, skills) {
+  if (!items[0]?.text.startsWith("First needed")) return items;
+  const check = skillShortfalls(scenarios, plan, hitColors, skills);
+  if (!check) return items;
+  const kept = check.checked.length === plan.mechanics.length
+    ? items.filter((item) => !/^(Cooldown ≤|Longest effect|Needed once)/.test(item.text))
+    : items.slice();
+  const limit = 8;
+  const count = check.lines.length;
+  const line = count === 0
+    ? { text: "Your skills cover it every time it's needed" }
+    : {
+        text: `Not covered ${count} ${count === 1 ? "time" : "times"}`,
+        sub: [
+          ...check.lines.slice(0, limit).map((text) => ({ text })),
+          ...(count > limit ? [{ text: `…and ${count - limit} more` }] : []),
+        ],
+      };
+  kept.splice(1, 0, line);
+  return kept;
+}
+
 function longestRun(runs) {
   return runs.reduce((best, run) =>
     run.end - run.start > best.end - best.start ? run : best,
@@ -1137,39 +1492,101 @@ function longestRun(runs) {
 function tightestGap(runs) {
   let tightest = null;
   for (let index = 1; index < runs.length; index += 1) {
-    const gap = runs[index].start - runs[index - 1].start;
+    const before = runs[index - 1];
+    const after = runs[index];
+    const gap = after.start - before.start;
     if (tightest === null || gap < tightest.gap) {
       tightest = {
         gap,
-        from: runs[index - 1].startFloor,
-        to: runs[index].startFloor,
+        from: before.startFloor,
+        fromFloorTurn: before.startFloorTurn,
+        fromReasons: before.reasons,
+        to: after.startFloor,
+        toFloorTurn: after.startFloorTurn,
+        reasons: after.reasons,
       };
     }
   }
   return tightest;
 }
 
-function worstCaseSkillPlan(scenarios, plan) {
-  const worst = { first: null, longest: null, tightest: null };
-  for (const scenario of scenarios) {
-    const runs = buildSkillPlan(scenario.floors, plan, scenario.timeline);
-    if (runs.length === 0) continue;
-    const { invadeFloor } = scenario;
-    if (!worst.first || runs[0].start < worst.first.run.start) {
-      worst.first = { run: runs[0], invadeFloor };
-    }
-    if (plan.lasting) {
-      const run = longestRun(runs);
-      if (
-        !worst.longest ||
-        run.end - run.start > worst.longest.run.end - worst.longest.run.start
-      ) {
-        worst.longest = { run, invadeFloor };
+function oneOfOptions(floor, plan) {
+  const enemies = floor.enemies || [];
+  if (!floor.one_of || enemies.length < 2) return null;
+  const relevant = (floor.tags || []).filter((tag) => plan.mechanics.includes(tag.name));
+  if (relevant.length === 0) return null;
+  const owners = (tag, variant) =>
+    enemies.filter((enemy) =>
+      (enemy.actions || []).some(
+        (action) =>
+          (action.tags || []).includes(tag.name) &&
+          (action.when || "Preemptive") === (variant.when || "Preemptive"),
+      ),
+    );
+  const options = new Map();
+  for (const enemy of enemies) {
+    const tags = (floor.tags || [])
+      .map((tag) => {
+        if (!plan.mechanics.includes(tag.name) || !tag.variants?.length) return tag;
+        const variants = tag.variants.filter((variant) => {
+          const owned = owners(tag, variant);
+          return owned.length === 0 || owned.includes(enemy);
+        });
+        return variants.length ? { ...tag, variants } : null;
+      })
+      .filter(Boolean);
+    const key = JSON.stringify(
+      tags
+        .filter((tag) => plan.mechanics.includes(tag.name))
+        .map((tag) => [tag.name, tag.variants || tag.details || []]),
+    );
+    if (!options.has(key)) options.set(key, { ...floor, tags });
+  }
+  return options.size > 1 ? [...options.values()] : null;
+}
+
+function oneOfFloorChoices(floors, plan, limit = 256) {
+  let combos = [floors];
+  floors.forEach((floor, index) => {
+    const options = oneOfOptions(floor, plan);
+    if (!options) return;
+    const next = [];
+    for (const combo of combos) {
+      for (const option of options) {
+        if (next.length >= limit) break;
+        const copy = combo.slice();
+        copy[index] = option;
+        next.push(copy);
       }
     }
-    const gap = tightestGap(runs);
-    if (gap && (!worst.tightest || gap.gap < worst.tightest.gap)) {
-      worst.tightest = { ...gap, invadeFloor };
+    combos = next;
+  });
+  return combos;
+}
+
+function worstCaseSkillPlan(scenarios, plan, hitColors = null) {
+  const worst = { first: null, longest: null, tightest: null };
+  for (const scenario of scenarios) {
+    const { invadeFloor } = scenario;
+    for (const floors of oneOfFloorChoices(scenario.floors, plan)) {
+      const runs = buildSkillPlan(floors, plan, scenario.timeline, hitColors);
+      if (runs.length === 0) continue;
+      if (!worst.first || runs[0].start < worst.first.run.start) {
+        worst.first = { run: runs[0], invadeFloor };
+      }
+      if (plan.lasting) {
+        const run = longestRun(runs);
+        if (
+          !worst.longest ||
+          run.end - run.start > worst.longest.run.end - worst.longest.run.start
+        ) {
+          worst.longest = { run, invadeFloor };
+        }
+      }
+      const gap = tightestGap(runs);
+      if (gap && (!worst.tightest || gap.gap < worst.tightest.gap)) {
+        worst.tightest = { ...gap, invadeFloor };
+      }
     }
   }
   return worst;
@@ -1203,56 +1620,75 @@ function withInvaderNote(items, invadeFloor) {
 }
 
 function formatSkillPlanLine(plan, worst, unplacedLabels) {
+  const invader = (number) =>
+    number === null || number === undefined ? "" : ` (invader on Floor ${number})`;
+  const moment = (floor, turn, reasons = []) =>
+    `${floor.label}, turn ${turn}${reasons.length ? ` — ${reasons.join("; ")}` : ""}`;
+  const turnsText = (count) => `${count} ${count === 1 ? "turn" : "turns"}`;
   if (!worst.first) {
-    return unplacedLabels.length
-      ? `only on ${unplacedLabels.join("; ")}`
-      : "not needed";
+    return [{ text: unplacedLabels.length ? `Only on ${unplacedLabels.join("; ")}` : "Not needed" }];
   }
+  const items = [];
   const { run: first, invadeFloor: firstInvade } = worst.first;
-  const parts = [
-    `first needed ${first.startFloor.label}, turn ${first.startFloorTurn}${
-      withInvaderNote(first.reasons, firstInvade)
-    }`,
-  ];
+  items.push({
+    text: `First needed: ${moment(first.startFloor, first.startFloorTurn, first.reasons)}${invader(firstInvade)}`,
+  });
   if (plan.lasting && worst.longest) {
     const { run, invadeFloor } = worst.longest;
-    const length = run.end - run.start + 1;
-    parts.push(
-      `effect: ${length} ${length === 1 ? "turn" : "turns"}${
-        withInvaderNote([formatFloorSpan(run.startFloor, run.endFloor)], invadeFloor)
-      }`,
-    );
+    items.push({
+      text: `Longest effect: ${turnsText(run.end - run.start + 1)} (${formatFloorSpan(run.startFloor, run.endFloor)})${invader(invadeFloor)}`,
+    });
   }
   if (worst.tightest) {
-    const { gap, from, to, invadeFloor } = worst.tightest;
-    const where = from === to
-      ? `within ${from.label}`
-      : `${from.label} → ${to.label}`;
-    parts.push(`cooldown ≤ ${gap}${withInvaderNote([where], invadeFloor)}`);
+    const t = worst.tightest;
+    items.push({
+      text: `Cooldown ≤ ${turnsText(t.gap)}${invader(t.invadeFloor)}`,
+      sub: [
+        { text: moment(t.from, t.fromFloorTurn, t.fromReasons || []) },
+        { text: moment(t.to, t.toFloorTurn, t.reasons || []) },
+      ],
+    });
   } else {
-    parts.push("needed once");
+    items.push({ text: "Needed once" });
   }
   if (unplacedLabels.length) {
-    parts.push(`also on ${unplacedLabels.join("; ")}`);
+    items.push({ text: `Also on ${unplacedLabels.join("; ")}` });
   }
-  return parts.join(" · ");
+  return items;
+}
+
+function skillPlanList(items) {
+  const list = element("ul", "skill-plan-items");
+  for (const item of items) {
+    const entry = element("li", "", item.text);
+    if (item.sub?.length) entry.append(skillPlanList(item.sub));
+    list.append(entry);
+  }
+  return list;
 }
 
 function updateSkillPlan() {
   skillPlanLines.replaceChildren();
   if (!currentDungeon) return;
   const team = teamDamage();
+  const hitColors = skillPlanHitColors();
+  const skills = readSkills();
   const typed = averageDamageInput.value.trim();
   const averageDamage = team ? teamTotal(team) : parseDamage(typed);
   const scenarios = invadeScenarios(currentDungeon).map((scenario) => ({
     ...scenario,
-    ...buildTimeline(scenario.floors, averageDamage, team),
+    ...buildTimeline(scenario.floors, averageDamage, team, multiHitInput.checked),
   }));
   const assumed = [...new Set(scenarios.flatMap((scenario) => scenario.assumed))];
   const stalled = [...new Set(scenarios.flatMap((scenario) => scenario.stalled))];
   const unplaced = unplacedInvades(currentDungeon);
   const unreadable = unreadableTeamInputs();
   const notes = [];
+  if (hitColors) {
+    notes.push(
+      `Attribute absorb and Unmatchable count only moves that hit ${[...hitColors].join(", ")}.`,
+    );
+  }
   if (unreadable.length) {
     notes.push(
       `Couldn't read the ${unreadable.join(", ")} damage (enter a whole number of billions, like 12), so it is left out.`,
@@ -1271,7 +1707,10 @@ function updateSkillPlan() {
         "A colour in a preemptive Attribute absorb counts as 0 damage while the absorb lasts.",
       );
     } else {
-      notes.push(`Turns on a floor = its enemy HP ÷ ${formatNumber(averageDamage)}, rounded up.`);
+      notes.push(`Turns on a floor = ${multiHitInput.checked ? "its toughest enemy's HP" : "its total enemy HP"} ÷ ${formatNumber(averageDamage)}, rounded up.`);
+    }
+    if (multiHitInput.checked) {
+      notes.push("Your damage hits every enemy at once, so a floor takes as many turns as its toughest enemy needs.");
     }
     notes.push(
       `Floors with resolve or super resolve take at least ${MIN_TURNS_WITH_RESOLVE} turns.`,
@@ -1291,6 +1730,9 @@ function updateSkillPlan() {
   if (unplaced.length) {
     notes.push("Invaders with no known floor are not counted in the turns.");
   }
+  if (Object.keys(skills).length) {
+    notes.push("Each skill with a cooldown is charged when you enter the dungeon and used on the first turn something it covers is needed. Using it covers everything it's ticked for, for its Lasts turns, and it's ready again after its cooldown. When several are ready, the one covering the most open needs is used; on a tie, the one that does the fewest other things.");
+  }
   skillPlanNote.textContent = notes.join(" ");
   if (averageDamage !== null && stalled.length) {
     const warning = element("p", "skill-plan-line skill-plan-stall");
@@ -1301,16 +1743,20 @@ function updateSkillPlan() {
     skillPlanLines.append(warning);
   }
   for (const plan of activeSkillPlans()) {
-    const line = element("p", "skill-plan-line");
-    line.append(
+    const block = element("div", "skill-plan-line");
+    block.append(
       element("strong", "", plan.title),
-      ` — ${formatSkillPlanLine(
-        plan,
-        worstCaseSkillPlan(scenarios, plan),
-        unplacedInvadeLabels(unplaced, plan),
-      )}`,
+      skillPlanList(
+        withSkillCheck(
+          formatSkillPlanLine(plan, worstCaseSkillPlan(scenarios, plan, hitColors), unplacedInvadeLabels(unplaced, plan)),
+          plan,
+          scenarios,
+          hitColors,
+          skills,
+        ),
+      ),
     );
-    skillPlanLines.append(line);
+    skillPlanLines.append(block);
   }
 }
 

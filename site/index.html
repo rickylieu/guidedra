@@ -17,8 +17,6 @@
       <div class="controls">
         <label for="dungeon-select">Dungeon</label>
         <select id="dungeon-select" aria-label="Choose a dungeon"></select>
-        <label for="team-hp">Team HP</label>
-        <input id="team-hp" type="number" min="1" step="1" inputmode="numeric" placeholder="Optional">
       </div>
     </header>
 
@@ -26,6 +24,12 @@
       <p id="load-status" class="status" role="status">Loading dungeon data…</p>
       <section id="error-panel" class="error-panel" role="alert" hidden></section>
       <div id="guide-content" hidden>
+        <section id="team-setup" class="team-setup" aria-labelledby="team-heading">
+          <h2 id="team-heading">Your team</h2>
+          <label for="team-hp">Team HP</label>
+          <input id="team-hp" type="number" min="1" step="1" inputmode="numeric" placeholder="Optional">
+        </section>
+
         <section class="overview" aria-labelledby="dungeon-title">
           <div class="overview-heading">
             <div>

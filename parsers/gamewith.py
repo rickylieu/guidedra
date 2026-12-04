@@ -153,11 +153,11 @@ def parse(html: str) -> dict[str, Any]:
         if current_floor is None:
             raise ValueError("gamewith: encountered an enemy row before the first floor")
 
-        enemy = _enemy(enemy_cell)
         actions, traits = actions_from_cell(action_cell, "gamewith")
-        enemy["actions"] = _split_combined_actions(actions)
-        enemy["traits_jp"] = traits
-        current_floor["enemies"].append(enemy)
+        for enemy in _enemies(enemy_cell):
+            enemy["actions"] = _split_combined_actions(_copy.deepcopy(actions))
+            enemy["traits_jp"] = list(traits)
+            current_floor["enemies"].append(enemy)
         if current_floor["number"] is None:
             current_floor["invade_floors"] = list(
                 dict.fromkeys(current_floor["invade_floors"] + invade_floors(cell_text(action_cell)))
@@ -194,3 +194,26 @@ def _split_combined_actions(actions):
             copy["text_jp"] = piece
             out.append(copy)
     return out
+
+# --- several monsters sharing one enemy cell (rare spawns), split at <hr> ---
+import copy as _copy
+
+
+def _enemies(cell):
+    # GameWith stacks rare spawns in one cell separated by <hr>; split only when
+    # every piece is a full monster (card + HP), so notes after a rule stay put.
+    pieces = re.split(r"<hr\s*/?>", cell.decode_contents())
+    if len(pieces) < 2:
+        return [_enemy(cell)]
+    found = []
+    for piece in pieces:
+        frag = parse_html(f"<table><tr><td>{piece}</td></tr></table>").find("td")
+        if frag is None:
+            return [_enemy(cell)]
+        enemy = _enemy(frag)
+        if enemy["card"] is None or enemy["hp"] is None:
+            return [_enemy(cell)]
+        found.append(enemy)
+    if len({enemy["card"] for enemy in found}) < 2:
+        return [_enemy(cell)]
+    return found

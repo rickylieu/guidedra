@@ -614,9 +614,7 @@ def merge_dungeon(
                                 else {}
                             ),
                         }
-                        for (when_key, variant_details), variant_sources in sorted(
-                            variants.items()
-                        )
+                        for (when_key, variant_details), variant_sources in sorted(variants.items(), key=_variant_sort_key)
                     ],
                     **(
                         {"not_reported_for": not_reported_for}
@@ -816,18 +814,33 @@ def _with_extra_actions(enemy, primary, ordered_candidates):
     pairs = [(action, primary) for action in own]
     taken = {key for action in own if (key := _conditional_key(action))}
     seen = {(action.get("text"), action.get("hit")) for action in own}
+    seen_texts = {action.get("text") for action in own}
+    seen_hits = {action.get("hit") for action in own if action.get("hit") is not None}
     for source, candidate in ordered_candidates:
-        found = set()
+        groups = {}
         for action in candidate.get("actions", []):
             key = _conditional_key(action)
             if key is None or key in taken or not action.get("text"):
                 continue
-            mark = (action.get("text"), action.get("hit"))
-            if mark in seen:
+            groups.setdefault(key, []).append(action)
+        found = set()
+        for key, group in groups.items():
+            marks = [(a.get("text"), a.get("hit")) for a in group]
+            # every move already listed elsewhere: the same moves under a disputed timing
+            # a hit may sit on its own line in one source and on an effect line in another
+            if all(a.get("text") in seen_texts and (a.get("hit") is None or a.get("hit") in seen_hits)
+                   for a in group):
                 continue
-            seen.add(mark)
+            kept = set()
+            for a, mk in zip(group, marks):
+                if mk in kept:
+                    continue
+                kept.add(mk)
+                pairs.append((a, source))
+            seen |= kept
+            seen_texts |= {a.get("text") for a in group}
+            seen_hits |= {a.get("hit") for a in group if a.get("hit") is not None}
             found.add(key)
-            pairs.append((action, source))
         taken |= found
     return pairs
 
@@ -1175,3 +1188,190 @@ def merge_dungeon(*args, **kwargs):
     result = _merge_dungeon_tag_text_base(*args, **kwargs)
     _add_tag_texts(result[0] if isinstance(result, tuple) else result)
     return result
+
+# --- enemy matching: card, then name, then position ---
+_match_enemies_base = _match_enemies
+
+
+def _norm_enemy_name(name):
+    return re.sub(r"[【】\s・の]|\(.*?\)|（.*?）|_アイコン$", "", name or "")
+
+
+def _match_enemies(primary, source):
+    matches, used = {}, set()
+    for index, enemy in enumerate(primary):
+        card = enemy.get("card")
+        if card is None:
+            continue
+        for other, candidate in enumerate(source):
+            if other not in used and candidate.get("card") == card:
+                matches[index] = candidate; used.add(other); break
+    for index, enemy in enumerate(primary):
+        if index in matches:
+            continue
+        name = _norm_enemy_name(enemy.get("name_jp"))
+        if not name:
+            continue
+        for other, candidate in enumerate(source):
+            if other in used:
+                continue
+            if enemy.get("card") is not None and candidate.get("card") is not None:
+                continue
+            if _norm_enemy_name(candidate.get("name_jp")) == name:
+                matches[index] = candidate; used.add(other); break
+    if len(primary) == len(source):
+        for index, enemy in enumerate(primary):
+            if index in matches or index in used:
+                continue
+            candidate = source[index]
+            if enemy.get("card") is not None and candidate.get("card") is not None:
+                continue
+            # Skip only when the name proves this candidate belongs to another enemy.
+            b = _norm_enemy_name(candidate.get("name_jp"))
+            if b and any(j != index and _norm_enemy_name(o.get("name_jp")) == b for j, o in enumerate(primary)):
+                continue
+            matches[index] = candidate; used.add(index)
+    unmatched_primary = [e for i, e in enumerate(primary) if i not in matches]
+    unmatched_source = [e for i, e in enumerate(source) if i not in used]
+    return matches, unmatched_primary, unmatched_source
+
+# --- pair full names (title・name) with short names before falling back to position ---
+_match_enemies_fullname_base = _match_enemies
+
+
+def _short_enemy_name(name):
+    name = re.sub(r"[(（][^)）]*[)）]", "", name or "")
+    name = name.split("・")[-1]
+    return _norm_enemy_name(name) or ""
+
+
+def _match_enemies(primary, other):
+    p_names = [_short_enemy_name(e.get("name_jp")) for e in primary]
+    hits = {}
+    for j, cand in enumerate(other):
+        c = _short_enemy_name(cand.get("name_jp"))
+        if not c:
+            continue
+        found = [i for i, p in enumerate(p_names) if p and (p == c or p.endswith(c) or c.endswith(p))]
+        if len(found) == 1:
+            hits[j] = found[0]
+    # one-to-one only: drop a primary enemy claimed by two source enemies
+    claimed = [i for i in hits.values()]
+    pairs = {j: i for j, i in hits.items() if claimed.count(i) == 1}
+    if not pairs:
+        return _match_enemies_fullname_base(primary, other)
+    rest_p = [i for i in range(len(primary)) if i not in pairs.values()]
+    rest_o = [j for j in range(len(other)) if j not in pairs]
+    m, left_p, left_o = _match_enemies_fullname_base(
+        [primary[i] for i in rest_p], [other[j] for j in rest_o]
+    )
+    matches = {i: other[j] for j, i in pairs.items()}
+    matches.update({rest_p[k]: c for k, c in m.items()})
+    return matches, left_p, left_o
+
+# --- normal moves from another source when the primary lists none ---
+_with_extra_actions_normals_base = _with_extra_actions
+_ROTATION_KINDS = {"normal", "random", "sequence", "turn", "nth_action", "every_n_turns", "every_turn"}
+
+
+_REPEATING_KINDS = {"normal", "random", "sequence"}
+
+
+def _with_one_off_normals(pairs, ordered_candidates):
+    # the primary lists only one-off timings; the first source with normals supplies them
+    texts = {a.get("text") for a, _ in pairs}
+    hits = {a.get("hit") for a, _ in pairs if a.get("hit") is not None}
+    for source, candidate in ordered_candidates:
+        groups = {}
+        for a in candidate.get("actions", []):
+            if a.get("timing_kind") == "normal" and a.get("text"):
+                groups.setdefault(a.get("when"), []).append(a)
+        if not groups:
+            continue
+        for group in groups.values():
+            if all(a.get("text") in texts and (a.get("hit") is None or a.get("hit") in hits) for a in group):
+                continue
+            pairs.extend((a, source) for a in group)
+        break
+    return pairs
+
+
+def _with_extra_actions(enemy, primary, ordered_candidates):
+    pairs = _with_extra_actions_normals_base(enemy, primary, ordered_candidates)
+    if any(a.get("timing_kind") in _ROTATION_KINDS for a, _ in pairs):
+        # one-off timings (first action, Action N, Turn N) still leave the repeating normals unlisted
+        if any(a.get("timing_kind") in _REPEATING_KINDS for a, _ in pairs):
+            return pairs
+        return _with_one_off_normals(pairs, ordered_candidates)
+    seen = {(a.get("when"), a.get("text"), a.get("hit")) for a, _ in pairs}
+    for source, candidate in ordered_candidates:
+        normals = [a for a in candidate.get("actions", [])
+                   if a.get("timing_kind") == "normal" and a.get("text")]
+        if not normals:
+            continue
+        for a in normals:
+            mark = (a.get("when"), a.get("text"), a.get("hit"))
+            if mark not in seen:
+                seen.add(mark)
+                pairs.append((a, source))
+        break
+    return pairs
+
+# --- turn-by-turn moves from another source when the primary lists no rotation ---
+_with_extra_actions_rotation_base = _with_extra_actions
+_ANY_ROTATION = _ROTATION_KINDS | {"first_action"}
+
+
+def _with_extra_actions(enemy, primary, ordered_candidates):
+    pairs = _with_extra_actions_rotation_base(enemy, primary, ordered_candidates)
+    if any(a.get("timing_kind") in _ANY_ROTATION for a, _ in pairs):
+        return pairs
+    have = {a.get("text") for a, _ in pairs if a.get("text")}
+    for source, candidate in ordered_candidates:
+        groups = {}
+        for a in candidate.get("actions", []):
+            if a.get("timing_kind") in _ANY_ROTATION and a.get("text"):
+                groups.setdefault(a.get("when"), []).append(a)
+        if not groups:
+            continue
+        for group in groups.values():
+            # a turn whose every line the primary already lists (e.g. its HP<=50% move) is skipped
+            if all(a.get("text") in have for a in group):
+                continue
+            pairs.extend((a, source) for a in group)
+        break
+    return pairs
+
+# --- moves when no shields remain are conditional ---
+CONDITIONAL_KINDS = set(CONDITIONAL_KINDS) | {"shield_break"}
+
+
+# --- floor tag variants sort safely when a timing has no number (None) ---
+def _variant_sort_key(item):
+    (when_key, variant_details), _ = item
+    parts = when_key if isinstance(when_key, tuple) else (when_key,)
+    return (tuple("" if p is None else str(p) for p in parts),
+            tuple("" if d is None else str(d) for d in (variant_details or ())))
+
+
+# --- a countdown hit another source lists joins the primary's moves ---
+_with_extra_actions_countdown_base = _with_extra_actions
+
+
+def _is_countdown(action):
+    return "Countdown lethal" in (action.get("tags") or [])
+
+
+def _with_extra_actions(enemy, primary, ordered_candidates):
+    pairs = _with_extra_actions_countdown_base(enemy, primary, ordered_candidates)
+    if any(_is_countdown(a) for a, _ in pairs):
+        return pairs
+    for source, candidate in ordered_candidates:
+        found = [a for a in candidate.get("actions", []) if _is_countdown(a)]
+        if not found:
+            continue
+        a = found[0]
+        same = [i for i, (b, _) in enumerate(pairs) if b.get("when") == a.get("when")]
+        at = same[-1] + 1 if same else len(pairs)
+        return pairs[:at] + [(a, source)] + pairs[at:]
+    return pairs

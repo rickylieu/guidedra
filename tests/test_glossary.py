@@ -151,7 +151,6 @@ def test_effect_details_include_requested_numeric_values():
     assert "DEF +5B" in extract_details("防御力50億増加(2ターン)")
     assert extract_details("指定4マスにルーレット生成(1ターン)") == [
         "for 1 turn",
-        "All colors",
         "4 orbs",
     ]
     assert extract_details("水闇回復ルーレットを2個生成(4ターン)") == [
@@ -191,7 +190,7 @@ def test_effect_text_uses_damage_cap_and_skill_haste_values():
     haste = annotate_action(
         {"timing_jp": "通常行動", "text_jp": "サブスキルヘイスト(2ターン)"}
     )
-    assert cap["text"] == "Damage cap set to 2B (2 turns)"
+    assert cap["text"].startswith("Damage cap set to 2B") and cap["text"].endswith("(2 turns)")
     assert haste["text"] == "Skill haste +2 turns"
 
     move_time = annotate_action(

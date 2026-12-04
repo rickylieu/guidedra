@@ -411,13 +411,12 @@ def test_published_warning_details_and_hit_severity():
     assert "DEF +5B" in tag("Floor 1", "Enemy DEF up")["details"][0]
     assert "50%" in tag("Floor 4", "Resolve")["details"]
     assert "40%" in tag("Floor 5", "Super resolve")["details"]
-    assert "All colors" in tag("Floor 2", "Roulette")["details"][0]
+    assert "All colors" not in str(tag("Floor 2", "Roulette")["details"])
     assert any("Water, Dark, Heart" in detail for detail in tag("Floor 12", "Roulette")["details"])
     floor2_roulette = variants_of("Floor 2", "Roulette")
     assert len(floor2_roulette) == 1
     assert floor2_roulette[0]["details"] == [
         "for 1 turn",
-        "All colors",
         "4 orbs",
     ]
     assert set(floor2_roulette[0]["sources"]) == {
@@ -430,7 +429,6 @@ def test_published_warning_details_and_hit_severity():
     assert len(floor9_roulette) == 1
     assert floor9_roulette[0]["details"] == [
         "for 4 turns",
-        "All colors",
         "Bottom row",
         "6 orbs",
     ]
@@ -465,7 +463,6 @@ def test_published_warning_details_and_hit_severity():
     assert len(floor15_roulette) == 1
     assert floor15_roulette[0]["details"] == [
         "for 4 turns",
-        "All colors",
         "2 orbs",
     ]
     assert set(floor15_roulette[0]["sources"]) == {

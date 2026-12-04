@@ -2,7 +2,7 @@
   "slug": "december-2026-ex-rush",
   "name_en": "December 2026 Quest EX Rush",
   "name_jp": "10月クエストEXラッシュ",
-  "built": "2026-12-02",
+  "built": "2026-12-04",
   "sources": [
     {
       "name": "AppMedia",
@@ -198,18 +198,19 @@
             "AppMedia"
           ],
           "details": [
-            "1 shield"
+            "1 shield, shield HP 300B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Generate 1 shield"
+              "text": "Generate 1 shield (300B HP)"
             }
           ]
         },
@@ -266,14 +267,15 @@
           ],
           "details": [
             "for 7 turns",
-            "1 shield",
+            "1 shield, shield HP 300B",
             "for 4 turns"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "sources": [
                 "AppMedia"
@@ -458,13 +460,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Generate 1 shield",
+              "text": "Generate 1 shield (300B HP)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -865,7 +868,7 @@
               "sources": [
                 "AppMedia"
               ],
-              "text": "Thorn orbs (4 turns)"
+              "text": "Thorn orbs skyfall (4 turns)"
             }
           ]
         },
@@ -875,15 +878,19 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "4 orbs"
+          ],
           "variants": [
             {
               "when": "Action 1",
-              "details": [],
+              "details": [
+                "4 orbs"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Weakened orbs"
+              "text": "Create 4 weakened orbs"
             }
           ]
         }
@@ -926,7 +933,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Thorn orbs (4 turns)",
+              "text": "Thorn orbs skyfall (4 turns)",
               "tags": [
                 "Thorn orbs",
                 "Preemptive"
@@ -1010,11 +1017,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Weakened orbs",
+              "text": "Create 4 weakened orbs",
               "tags": [
                 "Weakened orbs"
               ],
-              "details": [],
+              "details": [
+                "4 orbs"
+              ],
               "hit": 5900000,
               "normal_hit": null,
               "enraged_hit": null,
@@ -1839,7 +1848,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "AppMedia",
-              "text": "Super blind, Skyfall increase (10 turns)",
+              "text": "Super blind orbs skyfall (10 turns)",
               "tags": [
                 "Super blind",
                 "Skyfall increase"
@@ -2076,23 +2085,29 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "3 orbs"
+          ],
           "variants": [
             {
               "when": "Action 1",
-              "details": [],
+              "details": [
+                "3 orbs"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Weakened orbs"
+              "text": "Create 3 weakened orbs"
             },
             {
               "when": "Action 2",
-              "details": [],
+              "details": [
+                "3 orbs"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Weakened orbs"
+              "text": "Create 3 weakened orbs"
             }
           ]
         }
@@ -2198,11 +2213,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Weakened orbs",
+              "text": "Create 3 weakened orbs",
               "tags": [
                 "Weakened orbs"
               ],
-              "details": [],
+              "details": [
+                "3 orbs"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -2236,11 +2253,13 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "Weakened orbs",
+              "text": "Create 3 weakened orbs",
               "tags": [
                 "Weakened orbs"
               ],
-              "details": [],
+              "details": [
+                "3 orbs"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -2374,18 +2393,19 @@
             "AppMedia"
           ],
           "details": [
-            "1 shield"
+            "1 shield, shield HP 500B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 500B"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Generate 1 shield"
+              "text": "Generate 1 shield (500B HP)"
             }
           ]
         },
@@ -2452,14 +2472,15 @@
           "details": [
             "for 7 turns",
             "for 5 turns, Fire, Jammer",
-            "1 shield",
+            "1 shield, shield HP 500B",
             "for 1 turn, ×5"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 500B"
               ],
               "sources": [
                 "AppMedia"
@@ -2503,19 +2524,20 @@
             "AppMedia"
           ],
           "details": [
-            "for 1 turn, ATK reduced by 99%"
+            "for 1 turn, ATK reduced by 99%, on 3 team members"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
                 "for 1 turn",
-                "ATK reduced by 99%"
+                "ATK reduced by 99%",
+                "on 3 team members"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "ATK reduced by 99% (1 turn)"
+              "text": "ATK reduced by 99% on 3 team members (1 turn)"
             }
           ]
         },
@@ -2658,13 +2680,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Generate 1 shield",
+              "text": "Generate 1 shield (500B HP)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 500B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -2799,13 +2822,14 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "ATK reduced by 99% (1 turn)",
+              "text": "ATK reduced by 99% on 3 team members (1 turn)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 1 turn",
-                "ATK reduced by 99%"
+                "ATK reduced by 99%",
+                "on 3 team members"
               ],
               "hit": 6600000,
               "normal_hit": null,
@@ -2949,7 +2973,7 @@
               "sources": [
                 "AppMedia"
               ],
-              "text": "Skyfall increase: Mortal poison (4 turns)"
+              "text": "Mortal poison orbs skyfall (4 turns)"
             }
           ]
         },
@@ -3088,7 +3112,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Skyfall increase: Mortal poison (4 turns)",
+              "text": "Mortal poison orbs skyfall (4 turns)",
               "tags": [
                 "Skyfall increase",
                 "Preemptive"
@@ -3349,18 +3373,19 @@
             "AppMedia"
           ],
           "details": [
-            "2 shields"
+            "2 shields, shield HP 250B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "2 shields"
+                "2 shields",
+                "shield HP 250B"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Generate 2 shields"
+              "text": "Generate 2 shields (250B HP each)"
             }
           ]
         },
@@ -3371,21 +3396,16 @@
             "AppMedia"
           ],
           "details": [
-            "2 shields",
-            "for 4 turns, Fire, Light, Heart"
+            "for 999 turns",
+            "2 shields, shield HP 250B",
+            "for 4 turns, Fire, Light, Heart, Corners"
           ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
-              "sources": [
-                "AppMedia"
-              ]
-            },
-            {
-              "when": "Preemptive",
               "details": [
-                "2 shields"
+                "2 shields",
+                "shield HP 250B"
               ],
               "sources": [
                 "AppMedia"
@@ -3395,7 +3415,17 @@
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "Fire, Light, Heart"
+                "Fire, Light, Heart",
+                "Corners"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
               ],
               "sources": [
                 "AppMedia"
@@ -3433,19 +3463,20 @@
             "AppMedia"
           ],
           "details": [
-            "for 4 turns, Fire, Light, Heart"
+            "for 4 turns, Fire, Light, Heart, Corners"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "Fire, Light, Heart"
+                "Fire, Light, Heart",
+                "Corners"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Roulette: Fire, Light, Heart (4 turns)"
+              "text": "Roulette on 4 corners: Fire, Light, Heart (4 turns)"
             }
           ]
         },
@@ -3477,15 +3508,19 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -3506,15 +3541,19 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "4 orbs"
+          ],
           "variants": [
             {
               "when": "Action 3",
-              "details": [],
+              "details": [
+                "4 orbs"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Weakened orbs"
+              "text": "Create 4 weakened orbs"
             }
           ]
         }
@@ -3536,12 +3575,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -3555,13 +3596,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Generate 2 shields",
+              "text": "Generate 2 shields (250B HP each)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "2 shields"
+                "2 shields",
+                "shield HP 250B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3576,14 +3618,15 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Roulette: Fire, Light, Heart (4 turns)",
+              "text": "Roulette on 4 corners: Fire, Light, Heart (4 turns)",
               "tags": [
                 "Roulette",
                 "Preemptive"
               ],
               "details": [
                 "for 4 turns",
-                "Fire, Light, Heart"
+                "Fire, Light, Heart",
+                "Corners"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3703,11 +3746,13 @@
               "timing_kind": "sequence",
               "order": 3,
               "source": "AppMedia",
-              "text": "Weakened orbs",
+              "text": "Create 4 weakened orbs",
               "tags": [
                 "Weakened orbs"
               ],
-              "details": [],
+              "details": [
+                "4 orbs"
+              ],
               "hit": 7191000,
               "normal_hit": null,
               "enraged_hit": null,

@@ -2,7 +2,7 @@
   "slug": "firebird",
   "name_en": "Firebird",
   "name_jp": "鳳凰チャレンジ",
-  "built": "2026-12-02",
+  "built": "2026-12-04",
   "sources": [
     {
       "name": "GameWith",
@@ -30,27 +30,33 @@
       "Time limit: 60 minutes"
     ]
   },
-  "normal_hit_baseline": 17325000,
+  "normal_hit_baseline": 16552500,
   "damage_progression": {
     "range_change_multiple": 1.5,
     "ranges": [
       {
         "start_floor": 1,
+        "end_floor": 1,
+        "median_hit": 25600000,
+        "min_hit": 25600000,
+        "max_hit": 25600000,
+        "label": "Floor 1"
+      },
+      {
+        "start_floor": 2,
         "end_floor": 7,
-        "median_hit": 12360000,
+        "median_hit": 13500000,
         "min_hit": 9000000,
         "max_hit": 17600000,
-        "label": "Floors 1–7"
+        "label": "Floors 2–7"
       },
       {
         "start_floor": 9,
         "end_floor": 15,
-        "median_hit": 19500000,
+        "median_hit": 19350000,
         "min_hit": 14850000,
         "max_hit": 21930060,
-        "label": "Floors 9–15",
-        "increase_multiple": 1.5,
-        "increase_from_hit": 12360000
+        "label": "Floors 9–15"
       }
     ],
     "missing_floors": [
@@ -128,6 +134,9 @@
       "Floor 14",
       "Floor 15"
     ],
+    "Countdown lethal": [
+      "Floor 9"
+    ],
     "Skill delay": [
       "Floor 9"
     ],
@@ -168,22 +177,22 @@
             "GameWith"
           ],
           "details": [
-            "for 3 turns, cap 3B"
+            "for 3 turns, cap 3B, on 3 team members"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
                 "for 3 turns",
-                "cap 3B"
+                "cap 3B",
+                "on 3 team members"
               ],
               "sources": [
-                "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Damage cap set to 3B (3 turns)"
+              "text": "Damage cap set to 3B on 3 team members (3 turns)"
             }
           ]
         },
@@ -330,19 +339,12 @@
           ],
           "details": [
             "Heart, 5 orbs",
-            "for 3 turns, cap 3B",
+            "for 3 turns, cap 3B, on 3 team members",
             "for 2 turns, 2B or more",
             "for 4 turns, DEF +4B",
             "for 1 turn, DEF +7.7B"
           ],
           "variants": [
-            {
-              "when": "Preemptive",
-              "details": [],
-              "sources": [
-                "Game8"
-              ]
-            },
             {
               "when": "Preemptive",
               "details": [
@@ -383,10 +385,10 @@
               "when": "Preemptive",
               "details": [
                 "for 3 turns",
-                "cap 3B"
+                "cap 3B",
+                "on 3 team members"
               ],
               "sources": [
-                "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
@@ -476,14 +478,15 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 3B (3 turns)",
+              "text": "Damage cap set to 3B on 3 team members (3 turns)",
               "tags": [
                 "Damage cap set",
                 "Preemptive"
               ],
               "details": [
                 "for 3 turns",
-                "cap 3B"
+                "cap 3B",
+                "on 3 team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -673,6 +676,165 @@
               "severity_multiple": null
             }
           ]
+        },
+        {
+          "name": "[7 of Spades] Card Soldier",
+          "card": 14121,
+          "hp": 330000000000,
+          "defense": 1000000000,
+          "parts": [],
+          "traits": [],
+          "actions": [
+            {
+              "when": "Preemptive",
+              "already_enraged": false,
+              "timing_kind": "preemptive",
+              "order": null,
+              "source": "GameWith",
+              "text": "Enemy DEF +7.7B (1 turn)",
+              "tags": [
+                "Enemy DEF up",
+                "Preemptive"
+              ],
+              "details": [
+                "for 1 turn",
+                "DEF +7.7B"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "When 2 or fewer remain",
+              "already_enraged": false,
+              "timing_kind": "remaining_le",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Enemy ATK ×2 (99 turns)",
+              "tags": [
+                "Enemy ATK up"
+              ],
+              "details": [
+                "for 99 turns",
+                "×2"
+              ],
+              "hit": 3200000,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            }
+          ]
+        },
+        {
+          "name": "[7 of Clubs] Card Soldier",
+          "card": 14124,
+          "hp": 330000000000,
+          "defense": 1000000000,
+          "parts": [],
+          "traits": [],
+          "actions": [
+            {
+              "when": "Preemptive",
+              "already_enraged": false,
+              "timing_kind": "preemptive",
+              "order": null,
+              "source": "GameWith",
+              "text": "Enemy DEF +7.7B (1 turn)",
+              "tags": [
+                "Enemy DEF up",
+                "Preemptive"
+              ],
+              "details": [
+                "for 1 turn",
+                "DEF +7.7B"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "When 2 or fewer remain",
+              "already_enraged": false,
+              "timing_kind": "remaining_le",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Enemy ATK ×2 (99 turns)",
+              "tags": [
+                "Enemy ATK up"
+              ],
+              "details": [
+                "for 99 turns",
+                "×2"
+              ],
+              "hit": 3200000,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            }
+          ]
+        },
+        {
+          "name": "[7 of Diamonds] Card Soldier",
+          "card": 14123,
+          "hp": 330000000000,
+          "defense": 1000000000,
+          "parts": [],
+          "traits": [],
+          "actions": [
+            {
+              "when": "Preemptive",
+              "already_enraged": false,
+              "timing_kind": "preemptive",
+              "order": null,
+              "source": "GameWith",
+              "text": "Enemy DEF +7.7B (1 turn)",
+              "tags": [
+                "Enemy DEF up",
+                "Preemptive"
+              ],
+              "details": [
+                "for 1 turn",
+                "DEF +7.7B"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "When 2 or fewer remain",
+              "already_enraged": false,
+              "timing_kind": "remaining_le",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Enemy ATK ×2 (99 turns)",
+              "tags": [
+                "Enemy ATK up"
+              ],
+              "details": [
+                "for 99 turns",
+                "×2"
+              ],
+              "hit": 3200000,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            }
+          ]
         }
       ]
     },
@@ -800,6 +962,7 @@
             "GameWith"
           ],
           "details": [
+            "for 999 turns",
             "for 3 turns",
             "Fire, Poison",
             "for 2 turns, 2B or more"
@@ -810,7 +973,6 @@
               "details": [],
               "sources": [
                 "Altema",
-                "AppMedia",
                 "Game8",
                 "GameWith"
               ]
@@ -850,6 +1012,18 @@
                 "Game8",
                 "GameWith"
               ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
             }
           ]
         },
@@ -862,18 +1036,22 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -901,7 +1079,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Thorn orbs (3 turns)"
+              "text": "Thorn orbs skyfall (3 turns)"
             }
           ]
         },
@@ -915,21 +1093,22 @@
             "GameWith"
           ],
           "details": [
-            "for 1 turn",
+            "for 1 turn, 1 random color",
             "for 2 turns, Wood, Heart"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
-                "for 1 turn"
+                "for 1 turn",
+                "1 random color"
               ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Unmatchable (1 turn)"
+              "text": "Unmatchable: 1 random color (1 turn)"
             },
             {
               "when": "Preemptive",
@@ -961,12 +1140,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -980,7 +1161,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Thorn orbs (3 turns)",
+              "text": "Thorn orbs skyfall (3 turns)",
               "tags": [
                 "Thorn orbs",
                 "Preemptive"
@@ -1040,12 +1221,13 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Unmatchable (1 turn)",
+              "text": "Unmatchable: 1 random color (1 turn)",
               "tags": [
                 "Unmatchable"
               ],
               "details": [
-                "for 1 turn"
+                "for 1 turn",
+                "1 random color"
               ],
               "hit": null,
               "normal_hit": null,
@@ -1212,14 +1394,15 @@
             "GameWith"
           ],
           "details": [
-            "for 3 turns, cap 2B"
+            "for 3 turns, cap 2B, on all team members"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "sources": [
                 "Altema",
@@ -1227,7 +1410,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Damage cap set to 2B (3 turns)"
+              "text": "Damage cap set to 2B on all team members (3 turns)"
             }
           ]
         },
@@ -1364,7 +1547,9 @@
           "critical": false,
           "sources": [
             "Altema",
-            "AppMedia"
+            "AppMedia",
+            "Game8",
+            "GameWith"
           ],
           "details": [
             "for 3 turns"
@@ -1377,7 +1562,9 @@
               ],
               "sources": [
                 "Altema",
-                "AppMedia"
+                "AppMedia",
+                "Game8",
+                "GameWith"
               ],
               "text": "No skyfall combos (3 turns)"
             }
@@ -1395,7 +1582,8 @@
           "details": [
             "for 3 turns, 12 or fewer combos",
             "50%",
-            "for 3 turns, cap 2B",
+            "for 999 turns",
+            "for 3 turns, cap 2B, on all team members",
             "Light"
           ],
           "variants": [
@@ -1404,7 +1592,6 @@
               "details": [],
               "sources": [
                 "Altema",
-                "AppMedia",
                 "Game8",
                 "GameWith"
               ]
@@ -1459,7 +1646,20 @@
               "when": "Preemptive",
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
               ],
               "sources": [
                 "Altema",
@@ -1479,18 +1679,22 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -1577,8 +1781,9 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Preemptive (3 turns)",
+              "text": "No skyfall combos (3 turns)",
               "tags": [
+                "No skyfall combos",
                 "Preemptive"
               ],
               "details": [
@@ -1666,12 +1871,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -1685,14 +1892,15 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 2B (3 turns)",
+              "text": "Damage cap set to 2B on all team members (3 turns)",
               "tags": [
                 "Damage cap set",
                 "Preemptive"
               ],
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -1902,6 +2110,7 @@
                 "2×2"
               ],
               "sources": [
+                "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
@@ -1945,20 +2154,20 @@
             "GameWith"
           ],
           "details": [
-            "1 shield"
+            "1 shield, shield HP 300B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "sources": [
-                "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Generate 1 shield"
+              "text": "Generate 1 shield (300B HP)"
             }
           ]
         },
@@ -1971,11 +2180,62 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "1 shield",
+            "for 999 turns",
+            "for 1 turn, 2×2",
+            "1 shield, shield HP 300B",
+            "1 orbs, 1 shield"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "1 orbs",
+                "1 shield"
+              ],
+              "sources": [
+                "Game8"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "1 shield"
+              ],
+              "sources": [
+                "Altema"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "1 shield",
+                "shield HP 300B"
+              ],
+              "sources": [
+                "AppMedia",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 1 turn",
+                "2×2"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
@@ -1994,18 +2254,22 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         }
@@ -2025,13 +2289,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 1 shield",
+              "text": "Generate 1 shield (300B HP)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -2046,12 +2311,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -2788,7 +3055,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Thorn orbs (5 turns)"
+              "text": "Thorn orbs skyfall (5 turns)"
             }
           ]
         }
@@ -2832,7 +3099,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Thorn orbs (5 turns)",
+              "text": "Thorn orbs skyfall (5 turns)",
               "tags": [
                 "Thorn orbs",
                 "Preemptive"
@@ -2966,8 +3233,8 @@
           ],
           "details": [
             "for 1 turn, 3×3",
-            "for 2 turns, 5×4",
-            "for 1 turn, 6×5"
+            "for 1 turn, 6×5",
+            "for 2 turns, 5×4"
           ],
           "variants": [
             {
@@ -3102,7 +3369,7 @@
               "text": "3×3 clouds (1 turn)"
             },
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "details": [
                 "for 1 turn",
                 "3×3"
@@ -3175,18 +3442,19 @@
             "AppMedia"
           ],
           "details": [
-            "for 2 turns"
+            "for 2 turns, 3 combos"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
-                "for 2 turns"
+                "for 2 turns",
+                "3 combos"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Combo reduction (2 turns)"
+              "text": "Reduce combos by 3 (2 turns)"
             }
           ]
         },
@@ -3197,19 +3465,20 @@
             "Altema"
           ],
           "details": [
-            "for 2 turns, cap 2B"
+            "for 2 turns, cap 2B, on all team members"
           ],
           "variants": [
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "details": [
                 "for 2 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "sources": [
                 "Altema"
               ],
-              "text": "Damage cap set to 2B (2 turns)"
+              "text": "Damage cap set to 2B on all team members (2 turns)"
             }
           ]
         },
@@ -3258,32 +3527,20 @@
             "GameWith"
           ],
           "details": [
-            "2 shields",
-            "2 orbs, 2 shields"
+            "2 shields, shield HP 250B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "2 orbs",
-                "2 shields"
+                "2 shields",
+                "shield HP 250B"
               ],
               "sources": [
-                "Game8"
-              ],
-              "text": "Generate 2 shields: 2 orbs"
-            },
-            {
-              "when": "Preemptive",
-              "details": [
-                "2 shields"
-              ],
-              "sources": [
-                "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Generate 2 shields"
+              "text": "Generate 2 shields (250B HP each)"
             }
           ]
         },
@@ -3357,11 +3614,134 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns",
+            "2 shields",
+            "for 1 turn, Leftmost column",
+            "for 1 turn, 3×3",
+            "2 shields, shield HP 250B",
+            "2 orbs, 2 shields",
+            "for 1 turn, 15 or fewer combos",
+            "Light, Dark",
+            "for 1 turn, 6×5",
+            "50%"
+          ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [],
+              "sources": [
+                "Altema",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "2 orbs",
+                "2 shields"
+              ],
+              "sources": [
+                "Game8"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "2 shields"
+              ],
+              "sources": [
+                "Altema"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "2 shields",
+                "shield HP 250B"
+              ],
+              "sources": [
+                "AppMedia",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "50%"
+              ],
+              "sources": [
+                "Game8"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "Light, Dark"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 1 turn",
+                "15 or fewer combos"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 1 turn",
+                "3×3"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 1 turn",
+                "6×5"
+              ],
+              "sources": [
+                "AppMedia",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 1 turn",
+                "Leftmost column"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
@@ -3381,73 +3761,72 @@
             "GameWith"
           ],
           "details": [
-            "for 1 turn, All colors",
-            "for 2 turns, All colors, 1 orbs"
+            "for 1 turn, Leftmost column",
+            "for 1 turn, Rightmost column",
+            "for 2 turns, 1 orbs"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
                 "for 1 turn",
-                "All colors"
+                "Rightmost column"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Roulette: All colors (1 turn)"
+              "text": "Roulette on rightmost column (1 turn)"
             },
             {
               "when": "Action 1",
               "details": [
                 "for 2 turns",
-                "All colors",
                 "1 orbs"
               ],
               "sources": [
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "1 roulette orbs: All colors (2 turns)"
+              "text": "1 roulette orb (2 turns)"
             },
             {
               "when": "Action 2",
               "details": [
                 "for 1 turn",
-                "All colors"
+                "Leftmost column"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Roulette: All colors (1 turn)"
+              "text": "Roulette on leftmost column (1 turn)"
             },
             {
               "when": "Action 3",
               "details": [
                 "for 1 turn",
-                "All colors"
+                "Rightmost column"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Roulette: All colors (1 turn)"
+              "text": "Roulette on rightmost column (1 turn)"
             },
             {
               "when": "On super resolve",
               "details": [
                 "for 2 turns",
-                "All colors",
                 "1 orbs"
               ],
               "sources": [
                 "Game8"
               ],
-              "text": "1 roulette orbs: All colors (2 turns)"
+              "text": "1 roulette orb (2 turns)"
             },
             {
               "when": "Preemptive",
               "details": [
                 "for 1 turn",
-                "All colors"
+                "Leftmost column"
               ],
               "sources": [
                 "Altema",
@@ -3455,18 +3834,18 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Roulette: All colors (1 turn)"
+              "text": "Roulette on leftmost column (1 turn)"
             },
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "details": [
                 "for 1 turn",
-                "All colors"
+                "Leftmost column"
               ],
               "sources": [
                 "Altema"
               ],
-              "text": "Roulette: All colors (1 turn)"
+              "text": "Roulette on leftmost column (1 turn)"
             }
           ]
         },
@@ -3479,18 +3858,22 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -3547,15 +3930,19 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "6 orbs"
+          ],
           "variants": [
             {
               "when": "Action 2",
-              "details": [],
+              "details": [
+                "6 orbs"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Weakened orbs"
+              "text": "Create 6 weakened orbs"
             }
           ]
         }
@@ -3577,12 +3964,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -3737,13 +4126,12 @@
               "timing_kind": "first_action",
               "order": null,
               "source": "GameWith",
-              "text": "1 roulette orbs: All colors (2 turns)",
+              "text": "1 roulette orb (2 turns)",
               "tags": [
                 "Roulette"
               ],
               "details": [
                 "for 2 turns",
-                "All colors",
                 "1 orbs"
               ],
               "hit": null,
@@ -3769,12 +4157,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -3788,13 +4178,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 2 shields",
+              "text": "Generate 2 shields (250B HP each)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "2 shields"
+                "2 shields",
+                "shield HP 250B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3809,14 +4200,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Roulette: All colors (1 turn)",
+              "text": "Roulette on leftmost column (1 turn)",
               "tags": [
                 "Roulette",
                 "Preemptive"
               ],
               "details": [
                 "for 1 turn",
-                "All colors"
+                "Leftmost column"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3946,18 +4337,19 @@
               "severity_multiple": null
             },
             {
-              "when": "On super resolve",
+              "when": "When no shields remain",
               "already_enraged": false,
-              "timing_kind": "on_super_resolve",
+              "timing_kind": "shield_break",
               "order": null,
-              "source": "Game8",
-              "text": "Absorbs damage from 6 or fewer combos (2 turns)",
+              "source": "Altema",
+              "text": "Damage cap set to 2B on all team members (2 turns)",
               "tags": [
-                "Combo absorb"
+                "Damage cap set"
               ],
               "details": [
                 "for 2 turns",
-                "6 or fewer combos"
+                "cap 2B",
+                "on all team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3967,44 +4359,250 @@
               "severity_multiple": null
             },
             {
-              "when": "On super resolve",
+              "when": "When no shields remain",
               "already_enraged": false,
-              "timing_kind": "on_super_resolve",
+              "timing_kind": "shield_break",
               "order": null,
-              "source": "Game8",
-              "text": "5×4 board size change (2 turns)",
-              "tags": [
-                "Board change"
-              ],
-              "details": [
-                "for 2 turns",
-                "5×4"
-              ],
-              "hit": null,
-              "normal_hit": null,
-              "enraged_hit": null,
-              "enraged": false,
-              "severity": null,
-              "severity_multiple": null
-            },
-            {
-              "when": "On super resolve",
-              "already_enraged": false,
-              "timing_kind": "on_super_resolve",
-              "order": null,
-              "source": "Game8",
-              "text": "1 roulette orbs: All colors (2 turns)",
+              "source": "Altema",
+              "text": "Roulette on leftmost column (1 turn)",
               "tags": [
                 "Roulette"
               ],
               "details": [
-                "for 2 turns",
-                "All colors",
-                "1 orbs"
+                "for 1 turn",
+                "Leftmost column"
               ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "When no shields remain",
+              "already_enraged": false,
+              "timing_kind": "shield_break",
+              "order": null,
+              "source": "Altema",
+              "text": "Normal attack",
+              "tags": [],
+              "details": [],
+              "hit": 16000000,
+              "normal_hit": 16000000,
+              "enraged_hit": 17600000,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "When no shields remain",
+              "already_enraged": false,
+              "timing_kind": "shield_break",
+              "order": null,
+              "source": "Altema",
+              "text": "3×3 clouds (1 turn)",
+              "tags": [
+                "Board change",
+                "Clouds"
+              ],
+              "details": [
+                "for 1 turn",
+                "3×3"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "First action",
+              "already_enraged": false,
+              "timing_kind": "first_action",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Reduce combos by 3 (2 turns)",
+              "tags": [
+                "Combo reduction"
+              ],
+              "details": [
+                "for 2 turns",
+                "3 combos"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "First action",
+              "already_enraged": false,
+              "timing_kind": "first_action",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Roulette on rightmost column (1 turn)",
+              "tags": [
+                "Roulette"
+              ],
+              "details": [
+                "for 1 turn",
+                "Rightmost column"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "First action",
+              "already_enraged": false,
+              "timing_kind": "first_action",
+              "order": null,
+              "source": "AppMedia",
+              "text": "3×3 clouds (1 turn)",
+              "tags": [
+                "Board change",
+                "Clouds"
+              ],
+              "details": [
+                "for 1 turn",
+                "3×3"
+              ],
+              "hit": 16000000,
+              "normal_hit": 16000000,
+              "enraged_hit": 17600000,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Turn 2",
+              "already_enraged": false,
+              "timing_kind": "turn",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Create 6 weakened orbs",
+              "tags": [
+                "Weakened orbs"
+              ],
+              "details": [
+                "6 orbs"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Turn 2",
+              "already_enraged": false,
+              "timing_kind": "turn",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Roulette on leftmost column (1 turn)",
+              "tags": [
+                "Roulette"
+              ],
+              "details": [
+                "for 1 turn",
+                "Leftmost column"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Turn 2",
+              "already_enraged": false,
+              "timing_kind": "turn",
+              "order": null,
+              "source": "AppMedia",
+              "text": "3×3 clouds (1 turn)",
+              "tags": [
+                "Board change",
+                "Clouds"
+              ],
+              "details": [
+                "for 1 turn",
+                "3×3"
+              ],
+              "hit": 16000000,
+              "normal_hit": 16000000,
+              "enraged_hit": 17600000,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Turn 3",
+              "already_enraged": false,
+              "timing_kind": "turn",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Create 6 thorn orbs",
+              "tags": [
+                "Thorn orbs"
+              ],
+              "details": [
+                "6 orbs"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Turn 3",
+              "already_enraged": false,
+              "timing_kind": "turn",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Roulette on rightmost column (1 turn)",
+              "tags": [
+                "Roulette"
+              ],
+              "details": [
+                "for 1 turn",
+                "Rightmost column"
+              ],
+              "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Turn 3",
+              "already_enraged": false,
+              "timing_kind": "turn",
+              "order": null,
+              "source": "AppMedia",
+              "text": "3×3 clouds (1 turn)",
+              "tags": [
+                "Board change",
+                "Clouds"
+              ],
+              "details": [
+                "for 1 turn",
+                "3×3"
+              ],
+              "hit": 16000000,
+              "normal_hit": 16000000,
+              "enraged_hit": 17600000,
               "enraged": false,
               "severity": null,
               "severity_multiple": null
@@ -4149,20 +4747,26 @@
       "halves_max_hp": false,
       "tags": [
         {
-          "name": "Big hit / lethal",
-          "critical": false,
+          "name": "Countdown lethal",
+          "critical": true,
           "sources": [
+            "Altema",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "3-turn countdown"
+          ],
           "variants": [
             {
-              "when": "Preemptive",
-              "details": [],
+              "when": "Action 4",
+              "details": [
+                "3-turn countdown"
+              ],
               "sources": [
+                "Altema",
                 "GameWith"
               ],
-              "text": "Big hit / lethal"
+              "text": "Big hit after a 3-turn countdown"
             }
           ]
         },
@@ -4279,7 +4883,7 @@
             "for 7 turns",
             "for 4 turns, Fire, Light",
             "for 4 turns, 5B or more",
-            "for 4 turns, All colors, 4 orbs"
+            "for 4 turns, 4 orbs"
           ],
           "variants": [
             {
@@ -4307,7 +4911,7 @@
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "5B or more"
+                "4 orbs"
               ],
               "sources": [
                 "Altema",
@@ -4320,8 +4924,7 @@
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "All colors",
-                "4 orbs"
+                "5B or more"
               ],
               "sources": [
                 "Altema",
@@ -4380,14 +4983,13 @@
             "GameWith"
           ],
           "details": [
-            "for 4 turns, All colors, 4 orbs"
+            "for 4 turns, 4 orbs"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "All colors",
                 "4 orbs"
               ],
               "sources": [
@@ -4396,7 +4998,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "4 roulette orbs: All colors (4 turns)"
+              "text": "4 roulette orbs (4 turns)"
             }
           ]
         },
@@ -4452,7 +5054,7 @@
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Skyfall increase: Fire, Light (4 turns)"
+              "text": "Fire and Light orbs skyfall (4 turns)"
             }
           ]
         },
@@ -4551,7 +5153,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Skyfall increase: Fire, Light (4 turns)",
+              "text": "Fire and Light orbs skyfall (4 turns)",
               "tags": [
                 "Skyfall increase",
                 "Preemptive"
@@ -4722,14 +5324,13 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "4 roulette orbs: All colors (4 turns)",
+              "text": "4 roulette orbs (4 turns)",
               "tags": [
                 "Roulette",
                 "Preemptive"
               ],
               "details": [
                 "for 4 turns",
-                "All colors",
                 "4 orbs"
               ],
               "hit": null,
@@ -4740,17 +5341,18 @@
               "severity_multiple": null
             },
             {
-              "when": "Preemptive",
+              "when": "Turn 4",
               "already_enraged": false,
-              "timing_kind": "preemptive",
+              "timing_kind": "turn",
               "order": null,
               "source": "GameWith",
-              "text": "Big hit / lethal",
+              "text": "Big hit after a 3-turn countdown",
               "tags": [
-                "Big hit / lethal",
-                "Preemptive"
+                "Countdown lethal"
               ],
-              "details": [],
+              "details": [
+                "3-turn countdown"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -5007,7 +5609,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Thorn orbs (4 turns)"
+              "text": "Thorn orbs skyfall (4 turns)"
             }
           ]
         }
@@ -5111,7 +5713,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Thorn orbs (4 turns)",
+              "text": "Thorn orbs skyfall (4 turns)",
               "tags": [
                 "Thorn orbs"
               ],
@@ -5183,7 +5785,7 @@
           ],
           "variants": [
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "details": [
                 "for 3 turns",
                 "Fire"
@@ -5203,6 +5805,28 @@
           ]
         },
         {
+          "name": "Bombs",
+          "critical": false,
+          "sources": [
+            "AppMedia"
+          ],
+          "details": [
+            "Bomb, 3 orbs"
+          ],
+          "variants": [
+            {
+              "when": "Action 1",
+              "details": [
+                "Bomb",
+                "3 orbs"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            }
+          ]
+        },
+        {
           "name": "Clouds",
           "critical": false,
           "sources": [
@@ -5211,20 +5835,43 @@
             "GameWith"
           ],
           "details": [
-            "for 1 turn"
+            "for 1 turn, Random row",
+            "for 1 turn, 1 row",
+            "for 1 turn, Top row"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
-                "for 1 turn"
+                "for 1 turn",
+                "1 row"
               ],
               "sources": [
-                "Altema",
-                "AppMedia",
+                "AppMedia"
+              ],
+              "text": "Clouds on a row (1 turn)"
+            },
+            {
+              "when": "Below 50% HP",
+              "details": [
+                "for 1 turn",
+                "Random row"
+              ],
+              "sources": [
+                "Altema"
+              ],
+              "text": "Clouds on a random row (1 turn)"
+            },
+            {
+              "when": "Below 50% HP",
+              "details": [
+                "for 1 turn",
+                "Top row"
+              ],
+              "sources": [
                 "GameWith"
               ],
-              "text": "Clouds (1 turn)"
+              "text": "Clouds on top row (1 turn)"
             }
           ]
         },
@@ -5241,7 +5888,7 @@
           ],
           "variants": [
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "details": [
                 "for 3 turns",
                 "10 or fewer combos"
@@ -5264,20 +5911,21 @@
             "GameWith"
           ],
           "details": [
-            "for 3 turns"
+            "for 3 turns, 3 combos"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
-                "for 3 turns"
+                "for 3 turns",
+                "3 combos"
               ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Combo reduction (3 turns)"
+              "text": "Reduce combos by 3 (3 turns)"
             }
           ]
         },
@@ -5318,28 +5966,30 @@
             "GameWith"
           ],
           "details": [
-            "for 4 turns, cap 2B",
-            "for 2 turns, cap 2B"
+            "for 4 turns, cap 2B, on subs",
+            "for 2 turns, cap 2B, on all team members"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
                 "for 2 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Damage cap set to 2B (2 turns)"
+              "text": "Damage cap set to 2B on all team members (2 turns)"
             },
             {
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "cap 2B"
+                "cap 2B",
+                "on subs"
               ],
               "sources": [
                 "Altema",
@@ -5347,7 +5997,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Damage cap set to 2B (4 turns)"
+              "text": "Damage cap set to 2B on subs (4 turns)"
             }
           ]
         },
@@ -5390,20 +6040,43 @@
             "GameWith"
           ],
           "details": [
-            "1 shield"
+            "1 shield, shield HP 350B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 350B"
               ],
               "sources": [
-                "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Generate 1 shield"
+              "text": "Generate 1 shield (350B HP)"
+            }
+          ]
+        },
+        {
+          "name": "Orbs spawned",
+          "critical": false,
+          "sources": [
+            "AppMedia"
+          ],
+          "details": [
+            "Bomb, 3 orbs"
+          ],
+          "variants": [
+            {
+              "when": "Action 1",
+              "details": [
+                "Bomb",
+                "3 orbs"
+              ],
+              "sources": [
+                "AppMedia"
+              ],
+              "text": "Create 3 bomb orbs"
             }
           ]
         },
@@ -5417,8 +6090,10 @@
             "GameWith"
           ],
           "details": [
+            "for 999 turns",
             "1 shield",
-            "for 4 turns, cap 2B",
+            "for 4 turns, cap 2B, on subs",
+            "1 shield, shield HP 350B",
             "1 orbs, 1 shield",
             "for 3 turns, 2B or more",
             "for 3 turns, 12 or fewer combos"
@@ -5429,7 +6104,6 @@
               "details": [],
               "sources": [
                 "Altema",
-                "AppMedia",
                 "Game8",
                 "GameWith"
               ]
@@ -5450,7 +6124,16 @@
                 "1 shield"
               ],
               "sources": [
-                "Altema",
+                "Altema"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "1 shield",
+                "shield HP 350B"
+              ],
+              "sources": [
                 "AppMedia",
                 "GameWith"
               ]
@@ -5485,7 +6168,20 @@
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "cap 2B"
+                "cap 2B",
+                "on subs"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
               ],
               "sources": [
                 "Altema",
@@ -5505,18 +6201,22 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -5548,15 +6248,19 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "2 orbs"
+          ],
           "variants": [
             {
               "when": "Action 2",
-              "details": [],
+              "details": [
+                "2 orbs"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Weakened orbs"
+              "text": "Create 2 weakened orbs"
             }
           ]
         }
@@ -5576,12 +6280,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -5595,13 +6301,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 1 shield",
+              "text": "Generate 1 shield (350B HP)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 350B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5634,14 +6341,15 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 2B (4 turns)",
+              "text": "Damage cap set to 2B on subs (4 turns)",
               "tags": [
                 "Damage cap set",
                 "Preemptive"
               ],
               "details": [
                 "for 4 turns",
-                "cap 2B"
+                "cap 2B",
+                "on subs"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5651,9 +6359,9 @@
               "severity_multiple": null
             },
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "already_enraged": false,
-              "timing_kind": "unknown",
+              "timing_kind": "shield_break",
               "order": null,
               "source": "GameWith",
               "text": "Absorbs damage from Fire (3 turns)",
@@ -5672,9 +6380,9 @@
               "severity_multiple": null
             },
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "already_enraged": false,
-              "timing_kind": "unknown",
+              "timing_kind": "shield_break",
               "order": null,
               "source": "GameWith",
               "text": "Normal attack",
@@ -5688,9 +6396,9 @@
               "severity_multiple": null
             },
             {
-              "when": "Unknown timing",
+              "when": "When no shields remain",
               "already_enraged": false,
-              "timing_kind": "unknown",
+              "timing_kind": "shield_break",
               "order": null,
               "source": "GameWith",
               "text": "Absorbs damage from 10 or fewer combos (3 turns)",
@@ -5702,6 +6410,68 @@
                 "10 or fewer combos"
               ],
               "hit": null,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Normal action 1",
+              "already_enraged": false,
+              "timing_kind": "normal",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Create 3 bomb orbs",
+              "tags": [
+                "Bombs",
+                "Orbs spawned"
+              ],
+              "details": [
+                "Bomb",
+                "3 orbs"
+              ],
+              "hit": 19100000,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Normal action 2",
+              "already_enraged": false,
+              "timing_kind": "normal",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Create 2 weakened orbs",
+              "tags": [
+                "Weakened orbs"
+              ],
+              "details": [
+                "2 orbs"
+              ],
+              "hit": 19100000,
+              "normal_hit": null,
+              "enraged_hit": null,
+              "enraged": false,
+              "severity": null,
+              "severity_multiple": null
+            },
+            {
+              "when": "Normal action 3",
+              "already_enraged": false,
+              "timing_kind": "normal",
+              "order": null,
+              "source": "AppMedia",
+              "text": "Create 2 thorn orbs",
+              "tags": [
+                "Thorn orbs"
+              ],
+              "details": [
+                "2 orbs"
+              ],
+              "hit": 19100000,
               "normal_hit": null,
               "enraged_hit": null,
               "enraged": false,
@@ -5724,12 +6494,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -5805,12 +6577,13 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Combo reduction (3 turns)",
+              "text": "Reduce combos by 3 (3 turns)",
               "tags": [
                 "Combo reduction"
               ],
               "details": [
-                "for 3 turns"
+                "for 3 turns",
+                "3 combos"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5825,13 +6598,14 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 2B (2 turns)",
+              "text": "Damage cap set to 2B on all team members (2 turns)",
               "tags": [
                 "Damage cap set"
               ],
               "details": [
                 "for 2 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5862,12 +6636,13 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "Clouds (1 turn)",
+              "text": "Clouds on top row (1 turn)",
               "tags": [
                 "Clouds"
               ],
               "details": [
-                "for 1 turn"
+                "for 1 turn",
+                "Top row"
               ],
               "hit": null,
               "normal_hit": null,
@@ -5924,14 +6699,15 @@
             "GameWith"
           ],
           "details": [
-            "for 3 turns, cap 2B"
+            "for 3 turns, cap 2B, on all team members"
           ],
           "variants": [
             {
               "when": "On super resolve",
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "sources": [
                 "Altema",
@@ -5939,7 +6715,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Damage cap set to 2B (3 turns)"
+              "text": "Damage cap set to 2B on all team members (3 turns)"
             }
           ]
         },
@@ -5981,21 +6757,12 @@
             "GameWith"
           ],
           "details": [
+            "for 999 turns",
             "for 5 turns",
             "for 3 turns, Fire, Dark",
             "50%"
           ],
           "variants": [
-            {
-              "when": "Preemptive",
-              "details": [],
-              "sources": [
-                "Altema",
-                "AppMedia",
-                "Game8",
-                "GameWith"
-              ]
-            },
             {
               "when": "Preemptive",
               "details": [
@@ -6030,6 +6797,18 @@
               "when": "Preemptive",
               "details": [
                 "for 5 turns"
+              ],
+              "sources": [
+                "Altema",
+                "AppMedia",
+                "Game8",
+                "GameWith"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
               ],
               "sources": [
                 "Altema",
@@ -6077,18 +6856,22 @@
             "Game8",
             "GameWith"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "Altema",
                 "AppMedia",
                 "Game8",
                 "GameWith"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -6163,12 +6946,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -6204,7 +6989,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Super blind, Skyfall increase (5 turns)",
+              "text": "Super blind orbs skyfall (5 turns)",
               "tags": [
                 "Super blind",
                 "Skyfall increase",
@@ -6242,13 +7027,14 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Damage cap set to 2B (3 turns)",
+              "text": "Damage cap set to 2B on all team members (3 turns)",
               "tags": [
                 "Damage cap set"
               ],
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -6929,7 +7715,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "1 roulette orbs: Dark, Heart (3 turns)",
+              "text": "1 roulette orb: Dark, Heart (3 turns)",
               "tags": [
                 "Roulette"
               ],
@@ -7161,7 +7947,7 @@
               "sources": [
                 "GameWith"
               ],
-              "text": "Spawns 8 Bomb orbs"
+              "text": "Create 8 bomb orbs"
             }
           ]
         },
@@ -7237,14 +8023,13 @@
             "GameWith"
           ],
           "details": [
-            "for 4 turns, All colors, 3 orbs"
+            "for 4 turns, 3 orbs"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
                 "for 4 turns",
-                "All colors",
                 "3 orbs"
               ],
               "sources": [
@@ -7252,7 +8037,7 @@
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "3 roulette orbs: All colors (4 turns)"
+              "text": "3 roulette orbs (4 turns)"
             }
           ]
         },
@@ -7280,7 +8065,7 @@
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Skyfall increase: Fire (10 turns)"
+              "text": "Fire orbs skyfall (10 turns)"
             }
           ]
         },
@@ -7371,7 +8156,7 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Skyfall increase: Fire (10 turns)",
+              "text": "Fire orbs skyfall (10 turns)",
               "tags": [
                 "Skyfall increase",
                 "Preemptive"
@@ -7467,7 +8252,7 @@
               "timing_kind": "normal",
               "order": 2,
               "source": "GameWith",
-              "text": "Spawns 8 Bomb orbs",
+              "text": "Create 8 bomb orbs",
               "tags": [
                 "Bombs",
                 "Orbs spawned"
@@ -7576,13 +8361,12 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "GameWith",
-              "text": "3 roulette orbs: All colors (4 turns)",
+              "text": "3 roulette orbs (4 turns)",
               "tags": [
                 "Roulette"
               ],
               "details": [
                 "for 4 turns",
-                "All colors",
                 "3 orbs"
               ],
               "hit": null,
@@ -7684,9 +8468,11 @@
           "name": "Bombs",
           "critical": false,
           "sources": [
+            "AppMedia",
             "GameWith"
           ],
           "details": [
+            "10 orbs",
             "Bomb, 10 orbs"
           ],
           "variants": [
@@ -7698,6 +8484,15 @@
               ],
               "sources": [
                 "GameWith"
+              ]
+            },
+            {
+              "when": "Action 3",
+              "details": [
+                "10 orbs"
+              ],
+              "sources": [
+                "AppMedia"
               ]
             }
           ]
@@ -7741,20 +8536,20 @@
             "GameWith"
           ],
           "details": [
-            "2 shields"
+            "2 shields, shield HP 300B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "2 shields"
+                "2 shields",
+                "shield HP 300B"
               ],
               "sources": [
-                "Altema",
                 "AppMedia",
                 "GameWith"
               ],
-              "text": "Generate 2 shields"
+              "text": "Generate 2 shields (300B HP each)"
             }
           ]
         },
@@ -7787,12 +8582,36 @@
           ]
         },
         {
+          "name": "Locks",
+          "critical": false,
+          "sources": [
+            "AppMedia"
+          ],
+          "details": [
+            "10 orbs"
+          ],
+          "variants": [
+            {
+              "when": "Action 3",
+              "details": [
+                "10 orbs"
+              ],
+              "sources": [
+                "AppMedia"
+              ],
+              "text": "Locks: 10 orbs"
+            }
+          ]
+        },
+        {
           "name": "Orbs spawned",
           "critical": false,
           "sources": [
+            "AppMedia",
             "GameWith"
           ],
           "details": [
+            "10 orbs",
             "Bomb, 10 orbs"
           ],
           "variants": [
@@ -7805,7 +8624,17 @@
               "sources": [
                 "GameWith"
               ],
-              "text": "Spawns 10 Bomb orbs"
+              "text": "Create 10 bomb orbs"
+            },
+            {
+              "when": "Action 3",
+              "details": [
+                "10 orbs"
+              ],
+              "sources": [
+                "AppMedia"
+              ],
+              "text": "Spawns 10 orbs"
             }
           ]
         },
@@ -7823,6 +8652,7 @@
             "2 shields",
             "for 3 turns, 5×4",
             "for 2 turns",
+            "2 shields, shield HP 300B",
             "50%",
             "2 orbs, 2 shields"
           ],
@@ -7852,7 +8682,16 @@
                 "2 shields"
               ],
               "sources": [
-                "Altema",
+                "Altema"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "2 shields",
+                "shield HP 300B"
+              ],
+              "sources": [
                 "AppMedia",
                 "GameWith"
               ]
@@ -7913,30 +8752,32 @@
             "GameWith"
           ],
           "details": [
-            "for 1 turn, ATK reduced by 99%"
+            "for 1 turn, ATK reduced by 99%, on 2 team members"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
                 "for 1 turn",
-                "ATK reduced by 99%"
+                "ATK reduced by 99%",
+                "on 2 team members"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "ATK reduced by 99% (1 turn)"
+              "text": "ATK reduced by 99% on 2 team members (1 turn)"
             },
             {
               "when": "Action 4",
               "details": [
                 "for 1 turn",
-                "ATK reduced by 99%"
+                "ATK reduced by 99%",
+                "on 2 team members"
               ],
               "sources": [
                 "GameWith"
               ],
-              "text": "ATK reduced by 99% (1 turn)"
+              "text": "ATK reduced by 99% on 2 team members (1 turn)"
             }
           ]
         },
@@ -8054,7 +8895,7 @@
                 "Game8",
                 "GameWith"
               ],
-              "text": "Thorn orbs (4 turns)"
+              "text": "Thorn orbs skyfall (4 turns)"
             }
           ]
         },
@@ -8132,13 +8973,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "GameWith",
-              "text": "Generate 2 shields",
+              "text": "Generate 2 shields (300B HP each)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "2 shields"
+                "2 shields",
+                "shield HP 300B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -8214,7 +9056,7 @@
               "timing_kind": "normal",
               "order": 1,
               "source": "GameWith",
-              "text": "Spawns 10 Bomb orbs",
+              "text": "Create 10 bomb orbs",
               "tags": [
                 "Bombs",
                 "Orbs spawned"
@@ -8327,13 +9169,14 @@
               "timing_kind": "normal",
               "order": 4,
               "source": "GameWith",
-              "text": "ATK reduced by 99% (1 turn)",
+              "text": "ATK reduced by 99% on 2 team members (1 turn)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 1 turn",
-                "ATK reduced by 99%"
+                "ATK reduced by 99%",
+                "on 2 team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -8364,7 +9207,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "GameWith",
-              "text": "Thorn orbs (4 turns)",
+              "text": "Thorn orbs skyfall (4 turns)",
               "tags": [
                 "Thorn orbs"
               ],

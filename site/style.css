@@ -725,3 +725,100 @@ main {
   grid-column: 1 / -1;
   height: 0;
 }
+
+.skill-plan-items {
+  margin: 0.25em 0 0.75em;
+  padding-left: 1.25em;
+}
+
+.skill-plan-items .skill-plan-items {
+  margin: 0;
+}
+
+.skill-inputs .skill-turns-input {
+  width: 3.5em;
+}
+
+.skill-input-name {
+  display: inline-block;
+  min-width: 9em;
+}
+
+.skill-inputs .skill-name-input {
+  width: 7em;
+  margin-right: 0.5em;
+}
+
+.skill-input-row label {
+  margin-right: 0.25em;
+}
+
+.remove-skill,
+.add-skill {
+  cursor: pointer;
+}
+
+.team-setup {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #161b22;
+}
+
+.team-setup h2 {
+  margin-bottom: 0.5rem;
+}
+
+.team-setup .team-panel {
+  margin-top: 0;
+}
+
+.team-setup :where(label) {
+  color: #8b949e;
+  font-size: 0.85rem;
+}
+
+.team-setup :where(input:not([type="checkbox"]), select) {
+  min-height: 2.4rem;
+  width: 9rem;
+  border: 1px solid #484f58;
+  border-radius: 6px;
+  background: #0d1117;
+  color: #e6edf3;
+  padding: 0.35rem 0.65rem;
+}
+
+.effective-hp.has-working {
+  position: relative;
+  width: fit-content;
+  outline: none;
+}
+
+.effective-hp-working {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(44rem, 90vw);
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #484f58;
+  border-radius: 6px;
+  background: #0d1117;
+  color: #e6edf3;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.effective-hp.has-working:hover .effective-hp-working,
+.effective-hp.has-working:focus .effective-hp-working {
+  display: block;
+}
+
+.effective-hp.has-working .effective-hp-line {
+  text-decoration: underline dotted #484f58;
+  text-underline-offset: 0.2em;
+}

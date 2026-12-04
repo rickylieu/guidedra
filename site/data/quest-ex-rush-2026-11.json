@@ -2,7 +2,7 @@
   "slug": "quest-ex-rush-2026-11",
   "name_en": "November Quest EX Rush",
   "name_jp": "9月クエストEXラッシュ",
-  "built": "2026-12-02",
+  "built": "2026-12-04",
   "sources": [
     {
       "name": "AppMedia",
@@ -185,18 +185,19 @@
             "AppMedia"
           ],
           "details": [
-            "1 shield"
+            "1 shield, shield HP 300B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Generate 1 shield"
+              "text": "Generate 1 shield (300B HP)"
             }
           ]
         },
@@ -230,14 +231,15 @@
           ],
           "details": [
             "for 7 turns",
-            "1 shield",
+            "1 shield, shield HP 300B",
             "Light"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "sources": [
                 "AppMedia"
@@ -270,19 +272,20 @@
             "AppMedia"
           ],
           "details": [
-            "for 1 turn, ATK reduced by 75%"
+            "for 1 turn, ATK reduced by 75%, on 4 team members"
           ],
           "variants": [
             {
               "when": "Action 1",
               "details": [
                 "for 1 turn",
-                "ATK reduced by 75%"
+                "ATK reduced by 75%",
+                "on 4 team members"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "ATK reduced by 75% (1 turn)"
+              "text": "ATK reduced by 75% on 4 team members (1 turn)"
             }
           ]
         },
@@ -400,13 +403,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Generate 1 shield",
+              "text": "Generate 1 shield (300B HP)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "1 shield"
+                "1 shield",
+                "shield HP 300B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -499,13 +503,14 @@
               "timing_kind": "normal",
               "order": null,
               "source": "AppMedia",
-              "text": "ATK reduced by 75% (1 turn)",
+              "text": "ATK reduced by 75% on 4 team members (1 turn)",
               "tags": [
                 "Reduce ATK"
               ],
               "details": [
                 "for 1 turn",
-                "ATK reduced by 75%"
+                "ATK reduced by 75%",
+                "on 4 team members"
               ],
               "hit": 6500000,
               "normal_hit": null,
@@ -969,18 +974,19 @@
             "AppMedia"
           ],
           "details": [
-            "for 4 turns"
+            "for 4 turns, 2 combos"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "for 4 turns"
+                "for 4 turns",
+                "2 combos"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Combo reduction (4 turns)"
+              "text": "Reduce combos by 2 (4 turns)"
             }
           ]
         },
@@ -991,19 +997,20 @@
             "AppMedia"
           ],
           "details": [
-            "for 3 turns, cap 2B"
+            "for 3 turns, cap 2B, on all team members"
           ],
           "variants": [
             {
               "when": "Below 50% HP",
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Damage cap set to 2B (3 turns)"
+              "text": "Damage cap set to 2B on all team members (3 turns)"
             }
           ]
         },
@@ -1058,7 +1065,7 @@
             "AppMedia"
           ],
           "details": [
-            "for 4 turns",
+            "for 4 turns, 2 combos",
             "for 7 turns",
             "for 2 turns, 13 or fewer combos",
             "for 2 turns, 7×6"
@@ -1087,7 +1094,8 @@
             {
               "when": "Preemptive",
               "details": [
-                "for 4 turns"
+                "for 4 turns",
+                "2 combos"
               ],
               "sources": [
                 "AppMedia"
@@ -1166,13 +1174,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Combo reduction (4 turns)",
+              "text": "Reduce combos by 2 (4 turns)",
               "tags": [
                 "Combo reduction",
                 "Preemptive"
               ],
               "details": [
-                "for 4 turns"
+                "for 4 turns",
+                "2 combos"
               ],
               "hit": 2250000,
               "normal_hit": null,
@@ -1346,13 +1355,14 @@
               "timing_kind": "hp_below",
               "order": null,
               "source": "AppMedia",
-              "text": "Damage cap set to 2B (3 turns)",
+              "text": "Damage cap set to 2B on all team members (3 turns)",
               "tags": [
                 "Damage cap set"
               ],
               "details": [
                 "for 3 turns",
-                "cap 2B"
+                "cap 2B",
+                "on all team members"
               ],
               "hit": null,
               "normal_hit": null,
@@ -1965,7 +1975,7 @@
           "details": [
             "for 10 turns",
             "for 5 turns, 5B or more",
-            "for 5 turns, All colors, 2 orbs",
+            "for 5 turns, 2 orbs",
             "for 4 turns"
           ],
           "variants": [
@@ -1991,7 +2001,7 @@
               "when": "Preemptive",
               "details": [
                 "for 5 turns",
-                "5B or more"
+                "2 orbs"
               ],
               "sources": [
                 "AppMedia"
@@ -2001,8 +2011,7 @@
               "when": "Preemptive",
               "details": [
                 "for 5 turns",
-                "All colors",
-                "2 orbs"
+                "5B or more"
               ],
               "sources": [
                 "AppMedia"
@@ -2017,20 +2026,19 @@
             "AppMedia"
           ],
           "details": [
-            "for 5 turns, All colors, 2 orbs"
+            "for 5 turns, 2 orbs"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
                 "for 5 turns",
-                "All colors",
                 "2 orbs"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "2 roulette orbs: All colors (5 turns)"
+              "text": "2 roulette orbs (5 turns)"
             }
           ]
         },
@@ -2150,14 +2158,13 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "2 roulette orbs: All colors (5 turns)",
+              "text": "2 roulette orbs (5 turns)",
               "tags": [
                 "Roulette",
                 "Preemptive"
               ],
               "details": [
                 "for 5 turns",
-                "All colors",
                 "2 orbs"
               ],
               "hit": null,
@@ -2758,7 +2765,7 @@
               "timing_kind": "on_super_resolve",
               "order": null,
               "source": "AppMedia",
-              "text": "Super blind, Skyfall increase (4 turns)",
+              "text": "Super blind orbs skyfall (4 turns)",
               "tags": [
                 "Super blind",
                 "Skyfall increase"
@@ -2877,18 +2884,19 @@
             "AppMedia"
           ],
           "details": [
-            "3 shields"
+            "3 shields, shield HP 200B"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
-                "3 shields"
+                "3 shields",
+                "shield HP 200B"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Generate 3 shields"
+              "text": "Generate 3 shields (200B HP each)"
             }
           ]
         },
@@ -2963,21 +2971,16 @@
             "AppMedia"
           ],
           "details": [
-            "3 shields",
-            "for 4 turns, All colors, 3 orbs"
+            "for 999 turns",
+            "3 shields, shield HP 200B",
+            "for 4 turns, 3 orbs"
           ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
-              "sources": [
-                "AppMedia"
-              ]
-            },
-            {
-              "when": "Preemptive",
               "details": [
-                "3 shields"
+                "3 shields",
+                "shield HP 200B"
               ],
               "sources": [
                 "AppMedia"
@@ -2987,8 +2990,16 @@
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "All colors",
                 "3 orbs"
+              ],
+              "sources": [
+                "AppMedia"
+              ]
+            },
+            {
+              "when": "Preemptive",
+              "details": [
+                "for 999 turns"
               ],
               "sources": [
                 "AppMedia"
@@ -3026,20 +3037,19 @@
             "AppMedia"
           ],
           "details": [
-            "for 4 turns, All colors, 3 orbs"
+            "for 4 turns, 3 orbs"
           ],
           "variants": [
             {
               "when": "Preemptive",
               "details": [
                 "for 4 turns",
-                "All colors",
                 "3 orbs"
               ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "3 roulette orbs: All colors (4 turns)"
+              "text": "3 roulette orbs (4 turns)"
             }
           ]
         },
@@ -3049,15 +3059,19 @@
           "sources": [
             "AppMedia"
           ],
-          "details": [],
+          "details": [
+            "for 999 turns"
+          ],
           "variants": [
             {
               "when": "Preemptive",
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "sources": [
                 "AppMedia"
               ],
-              "text": "Status shield"
+              "text": "Status shield (999 turns)"
             }
           ]
         },
@@ -3157,12 +3171,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Status shield",
+              "text": "Status shield (999 turns)",
               "tags": [
                 "Status immunity",
                 "Preemptive"
               ],
-              "details": [],
+              "details": [
+                "for 999 turns"
+              ],
               "hit": null,
               "normal_hit": null,
               "enraged_hit": null,
@@ -3176,13 +3192,14 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "Generate 3 shields",
+              "text": "Generate 3 shields (200B HP each)",
               "tags": [
                 "Enemy shield",
                 "Preemptive"
               ],
               "details": [
-                "3 shields"
+                "3 shields",
+                "shield HP 200B"
               ],
               "hit": null,
               "normal_hit": null,
@@ -3197,14 +3214,13 @@
               "timing_kind": "preemptive",
               "order": null,
               "source": "AppMedia",
-              "text": "3 roulette orbs: All colors (4 turns)",
+              "text": "3 roulette orbs (4 turns)",
               "tags": [
                 "Roulette",
                 "Preemptive"
               ],
               "details": [
                 "for 4 turns",
-                "All colors",
                 "3 orbs"
               ],
               "hit": 6300000,

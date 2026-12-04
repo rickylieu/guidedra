@@ -168,7 +168,7 @@ _TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
     ("Enemy attribute change", re.compile(r"自属性変更|敵の属性が.{1,16}に変化|属性変化")),
-    ("No skyfall combos", re.compile(r"落ちコンなし")),
+    ("No skyfall combos", re.compile(r"落ちコン(?:なし|無し|しなくなる)")),
     ("Combo reduction", re.compile(r"コンボ減算|コンボ減少")),
     ("Weakened orbs", re.compile(r"弱化|弱体化")),
     (
@@ -179,7 +179,7 @@ _TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("Bombs", re.compile(r"爆弾")),
     ("Skill charge", re.compile(r"スキルチャージ")),
     ("Skill haste", re.compile(r"スキルヘイスト")),
-    ("Enemy turn timer change", re.compile(r"行動ターンが.{1,12}変化")),
+    ("Enemy turn timer change", re.compile(r"行動ターン(?:が)?.{0,12}変化")),
     ("Charging", re.compile(r"溜め")),
     ("Destroy orbs", re.compile(r"を破壊")),
     ("Gravity", re.compile(r"HP\d+[%％]の?割合ダメージ")),
@@ -227,7 +227,7 @@ def extract_tags(text_jp: str) -> list[str]:
     if re.search(r"(?:\[(?:火|水|木|光|闇|回復|猛毒|毒)\])+(?:ドロップ)?目覚め", text):
         tags.append("Skyfall increase")
     if re.search(
-        r"(?:\[(?:火|水|木|光|闇|回復|お邪魔|爆弾|猛毒|毒)\]|"
+        r"(?:\[(?:火|水|木|光|闇|回復|お邪魔|ロック爆弾|爆弾|猛毒|毒)\]|"
         r"(?:火|水|木|光|闇|回復|お邪魔|爆弾|猛毒|毒)(?:ドロップ)?)を?\d+個(?:ずつ)?生成",
         text,
     ):
@@ -1228,3 +1228,360 @@ def _compose_text(tags, details):
     line = re.sub(r"^RCV halved\b", "Reduce RCV by 50%", line)
     line = re.sub(r"^RCV ×(0?\.\d+)\b", lambda m: f"Reduce RCV by {_rcv_percent(m.group(1))}%", line)
     return line
+
+# --- damage cap: who it applies to ---
+_CAP_TARGETS = ("on subs", "on all team members")
+_CAP_COUNT_RE = re.compile(r"(ランダム)?(?:味方)?(\d+)体(?:の)?(?:ダメージ)?上限")
+
+
+def _cap_target(text):
+    text = normalize_text(text or "")
+    if not re.search(r"上限値|ダメージ上限", text):
+        return None
+    if "サブ" in text:
+        return "on subs"
+    if re.search(r"全員|味方全体", text):
+        return "on all team members"
+    m = _CAP_COUNT_RE.search(text)
+    if m:
+        n = int(m.group(2))
+        noun = "team member" if n == 1 else "team members"
+        return f"on {n} random {noun}" if m.group(1) else f"on {n} {noun}"
+    return None
+
+
+def _is_cap_target(detail):
+    return detail in _CAP_TARGETS or bool(
+        re.fullmatch(r"on \d+ (?:random )?team members?", detail or "")
+    )
+
+
+_extract_details_captarget_base = extract_details
+
+
+def extract_details(text, *args, **kwargs):
+    details = _extract_details_captarget_base(text, *args, **kwargs)
+    target = _cap_target(text)
+    if target and target not in details:
+        details = list(details) + [target]
+    return details
+
+
+_compose_text_captarget_base = _compose_text
+
+
+def _compose_text(tags, details):
+    target = next((d for d in details if _is_cap_target(d)), None)
+    rest = [d for d in details if not _is_cap_target(d)]
+    line = _compose_text_captarget_base(tags, rest)
+    if target:
+        line = re.sub(r"(Damage cap set to [^\s,(]+)", rf"\1 {target}", line, count=1)
+    return line
+
+# --- shield-break timing ---
+_parse_timing_shield_base = parse_timing
+
+
+def parse_timing(timing_jp, order=None):
+    text = normalize_text(timing_jp or "")
+    if re.search(r"シールド(?:全)?破壊時", text):
+        return {"kind": "shield_break", "label": "When no shields remain"}
+    return _parse_timing_shield_base(timing_jp, order)
+
+# --- created-orb moves read "Create N <type> orbs" ---
+_extract_details_orbs_base = extract_details
+_WEAKEN_COUNT = re.compile(r"ドロップを?(\d+)個を?弱(?:体)?化|弱体化ドロップを?(\d+)個")
+
+
+def extract_details(*args, **kwargs):
+    details = _extract_details_orbs_base(*args, **kwargs)
+    if not isinstance(details, list):
+        return details
+    text = next((v for v in list(args) + list(kwargs.values()) if isinstance(v, str)), "")
+    m = _WEAKEN_COUNT.search(normalize_text(text))
+    if m and not any(re.fullmatch(r"\d+ orbs", str(d)) for d in details):
+        details = details + [f"{m.group(1) or m.group(2)} orbs"]
+    return details
+
+
+_compose_text_orbs_base = _compose_text
+
+
+def _compose_text(tags, details):
+    text = _compose_text_orbs_base(tags, details)
+    if not isinstance(text, str):
+        return text
+    text = re.sub(r"\bWeaken (\d+) orbs\b", r"Create \1 weakened orbs", text)
+    text = re.sub(r"\bBombs, Spawns (\d+) orbs\b", r"Create \1 bomb orbs", text)
+    text = re.sub(r"\bSpawns (\d+) Bomb orbs\b", r"Create \1 bomb orbs", text)
+    return text
+
+# --- amounts and places: combo reduction, clouds, roulette, ATK targets ---
+_extract_details_place_base = extract_details
+_COMBO_DOWN = re.compile(r"(\d+)\s*コンボ(?:減算|減少)")
+_ATK_TARGET = re.compile(r"(ランダム)?(?<!\d)(\d+)体(?:を|の)?攻撃力")
+_SIZE_ANY = re.compile(r"(\d+)\s*[×xX✕✖]\s*(\d+)")
+_PLACES = (
+    (r"最上段", "Top row"), (r"最下段", "Bottom row"),
+    (r"左端?縦1列", "Leftmost column"), (r"右端?縦1列", "Rightmost column"),
+    (r"ランダム(?:な)?横1列", "Random row"), (r"ランダム(?:な)?縦1列", "Random column"),
+    (r"左上", "Top-left"), (r"右上", "Top-right"), (r"左下", "Bottom-left"), (r"右下", "Bottom-right"),
+    (r"四隅", "Corners"), (r"横1列", "1 row"), (r"縦1列", "1 column"),
+)
+_PLACE_PHRASE = {
+    "Top row": "top row", "Bottom row": "bottom row",
+    "Leftmost column": "leftmost column", "Rightmost column": "rightmost column",
+    "Random row": "a random row", "Random column": "a random column",
+    "Top-left": "top-left square", "Top-right": "top-right square",
+    "Bottom-left": "bottom-left square", "Bottom-right": "bottom-right square",
+    "Corners": "4 corners", "1 row": "a row", "1 column": "a column",
+}
+_ATK_TARGET_DETAIL = re.compile(r"on (?:\d+ (?:random )?team members?|both leaders)")
+
+
+def extract_details(*args, **kwargs):
+    details = _extract_details_place_base(*args, **kwargs)
+    if not isinstance(details, list):
+        return details
+    raw = next((v for v in list(args) + list(kwargs.values()) if isinstance(v, str)), "")
+    raw = re.sub(r"^\s*[\u2460-\u2473\u24eb-\u24f4\u3251-\u325f]\s*", "", raw)
+    text = normalize_text(raw)
+    details = [d for d in details if d != "All colors"]
+    m = _COMBO_DOWN.search(text)
+    if m and f"{m.group(1)} combos" not in details:
+        details.append(f"{m.group(1)} combos")
+    for seg in re.split(r"[+＋/／\s]", text):
+        if not re.search(r"雲|ルーレット", seg):
+            continue
+        if "雲" in seg and not any(re.fullmatch(r"\d+×\d+", str(d)) for d in details):
+            size = _SIZE_ANY.search(seg)
+            if size:
+                details.append(f"{size.group(1)}×{size.group(2)}")
+        place = next((name for pat, name in _PLACES if re.search(pat, seg)), None)
+        if place and place not in details:
+            details.append(place)
+        break
+    if "攻撃力" in text and re.search(r"激減|減少|低下", text):
+        t = _ATK_TARGET.search(text)
+        target = None
+        if t:
+            n = int(t.group(2))
+            noun = "team member" if n == 1 else "team members"
+            target = f"on {n} random {noun}" if t.group(1) else f"on {n} {noun}"
+        elif "リダフレ" in text or "リーダーとフレンド" in text:
+            target = "on both leaders"
+        if target and target not in details:
+            details.append(target)
+    return details
+
+
+_compose_text_place_base = _compose_text
+_CLOUD_HEAD = re.compile(r"\b(\d+×\d+ clouds|Clouds)\b")
+_ROULETTE_HEAD = re.compile(r"\b(\d+ roulette orbs?|Roulette)\b")
+_ATK_HEAD = re.compile(r"(ATK (?:reduced by [\d.]+%|greatly reduced \(percentage unspecified\)))")
+
+
+def _compose_text(tags, details):
+    tags = list(tags)
+    details = [d for d in details if d != "All colors"]
+    if "Combo reduction" in tags:
+        n = next((d for d in details if re.fullmatch(r"\d+ combos", str(d))), None)
+        if n:
+            details.remove(n)
+            tags[tags.index("Combo reduction")] = f"Reduce combos by {n.split()[0]}"
+    place = next((d for d in details if d in _PLACE_PHRASE), None)
+    head = None
+    if place and ("Clouds" in tags or "Roulette" in tags):
+        details.remove(place)
+        head = _CLOUD_HEAD if "Clouds" in tags else _ROULETTE_HEAD
+    target = None
+    if "Reduce ATK" in tags and "Damage cap set" not in tags:
+        target = next((d for d in details if _ATK_TARGET_DETAIL.fullmatch(str(d))), None)
+        if target:
+            details.remove(target)
+    line = _compose_text_place_base(tags, details)
+    if not isinstance(line, str):
+        return line
+    if head:
+        line = head.sub(lambda m: f"{m.group(1)} on {_PLACE_PHRASE[place]}", line, count=1)
+    if target:
+        line = _ATK_HEAD.sub(lambda m: f"{m.group(1)} {target}", line, count=1)
+    return re.sub(r"\b1 roulette orbs\b", "1 roulette orb", line)
+
+# --- random-colour unmatchable, thorn skyfall ---
+_extract_details_unmatch_base = extract_details
+_RANDOM_UNMATCH = re.compile(r"ランダム(\d+)色(?:が|を)?消せ")
+_RANDOM_COLOR_DETAIL = re.compile(r"\d+ random colors?")
+_TURNS_DETAIL = re.compile(r"for \d+ turns?")
+
+
+def extract_details(*args, **kwargs):
+    details = _extract_details_unmatch_base(*args, **kwargs)
+    if not isinstance(details, list):
+        return details
+    raw = next((v for v in list(args) + list(kwargs.values()) if isinstance(v, str)), "")
+    m = _RANDOM_UNMATCH.search(normalize_text(raw))
+    if m:
+        n = int(m.group(1))
+        d = f"{n} random color" + ("" if n == 1 else "s")
+        if d not in details:
+            details.append(d)
+    return details
+
+
+_compose_text_unmatch_base = _compose_text
+
+
+def _compose_text(tags, details):
+    details = list(details)
+    rc = None
+    if "Unmatchable" in tags:
+        rc = next((d for d in details if _RANDOM_COLOR_DETAIL.fullmatch(str(d))), None)
+        if rc:
+            details.remove(rc)
+    line = _compose_text_unmatch_base(tags, details)
+    if not isinstance(line, str):
+        return line
+    if rc:
+        line = re.sub(r"\bUnmatchable\b(?!:)", f"Unmatchable: {rc}", line, count=1)
+    if "Thorn orbs" in tags and any(_TURNS_DETAIL.fullmatch(str(d)) for d in details):
+        line = re.sub(r"\bThorn orbs\b(?! skyfall)", "Thorn orbs skyfall", line, count=1)
+    return line
+
+
+# --- locked bombs: "Create N locked bomb orbs" ---
+_compose_text_lockbomb_base = _compose_text
+
+
+def _compose_text(tags, details):
+    locked = "Locks" in tags and "Bombs" in tags and "Orbs spawned" in tags
+    if locked:
+        tags = type(tags)(t for t in tags if t != "Locks")
+    text = _compose_text_lockbomb_base(tags, details)
+    if locked and isinstance(text, str):
+        text = re.sub(r"\bCreate (\d+) bomb orbs\b", r"Create \1 locked bomb orbs", text)
+    return text
+
+
+# --- 999-turn status shield, "X orbs skyfall" wording, shield HP ---
+_extract_details_shieldhp_base = extract_details
+_STATUS_999 = re.compile(r"999ターン\W{0,2}状態異常無効|状態異常無効\W{0,2}999ターン")
+_SHIELD_HP = re.compile(r"シールド[^ダ]{0,12}?[（(](?:HP)?\s*([\d,.]+(?:兆|億|万))[）)]")
+_SHIELD_HP_DETAIL = re.compile(r"shield HP (\S+)")
+
+
+def extract_details(*args, **kwargs):
+    details = _extract_details_shieldhp_base(*args, **kwargs)
+    if not isinstance(details, list):
+        return details
+    raw = normalize_text(next((v for v in list(args) + list(kwargs.values()) if isinstance(v, str)), ""))
+    # 999 turns is dropped for permanent buffs, but a status shield states it
+    if _STATUS_999.search(raw) and "for 999 turns" not in details:
+        details.append("for 999 turns")
+    m = _SHIELD_HP.search(raw)
+    if m:
+        amount = parse_japanese_number(m.group(1).replace(",", ""))
+        if amount:
+            details.append(f"shield HP {format_number(amount)}")
+    return details
+
+
+_compose_text_shieldhp_base = _compose_text
+_SKYFALL_COLORS = re.compile(r"\bSkyfall increase: ([A-Z][a-z]+(?: [a-z]+)?(?:, [A-Z][a-z]+(?: [a-z]+)?)*)")
+
+
+def _compose_text(tags, details):
+    details = list(details)
+    hp = next((d for d in details if _SHIELD_HP_DETAIL.fullmatch(str(d))), None)
+    if hp:
+        details.remove(hp)
+    line = _compose_text_shieldhp_base(tags, details)
+    if not isinstance(line, str):
+        return line
+    line = re.sub(r"\bSuper blind, Skyfall increase\b", "Super blind orbs skyfall", line)
+    line = _SKYFALL_COLORS.sub(lambda m: " and ".join(m.group(1).split(", ")) + " orbs skyfall", line)
+    if hp:
+        value = _SHIELD_HP_DETAIL.fullmatch(hp).group(1)
+        line = re.sub(r"\bGenerate (\d+) shields?\b",
+                      lambda m: m.group(0) + (f" ({value} HP)" if m.group(1) == "1" else f" ({value} HP each)"),
+                      line, count=1)
+    return line
+
+
+# --- turn timer amounts and countdown hits ---
+_TIMER_RE = re.compile(r"行動ターン.{0,4}?(\d+)\s*[→➡]\s*(\d+)")
+_COUNTDOWN_HIT_RE = re.compile(r"(\d+)(?:[,、]\d+)*の?カウントダウン|(\d+)からのカウントダウン|(\d+)カウント後")
+_TIMER_DETAIL_RE = re.compile(r"^turn timer (\d+)→(\d+)$")
+_COUNTDOWN_DETAIL_RE = re.compile(r"^(\d+)-turn countdown$")
+
+_extract_details_timer_base = extract_details
+
+
+def extract_details(*args, **kwargs):
+    details = list(_extract_details_timer_base(*args, **kwargs) or [])
+    raw = args[0] if args else kwargs.get("text_jp", kwargs.get("text", ""))
+    m = _TIMER_RE.search(normalize_text(str(raw or "")))
+    if m:
+        d = f"turn timer {m.group(1)}→{m.group(2)}"
+        if d not in details:
+            details.append(d)
+    return details
+
+
+def _countdown_count(text):
+    m = _COUNTDOWN_HIT_RE.search(normalize_text(str(text or "")))
+    if not m:
+        return None
+    return int(next(x for x in m.groups() if x))
+
+
+_compose_text_timer_base = _compose_text
+
+
+def _compose_text(tags, details):
+    tags = list(tags or [])
+    details = list(details or [])
+    if "Countdown lethal" in tags:
+        for d in details:
+            m = _COUNTDOWN_DETAIL_RE.match(str(d))
+            if m:
+                kind = "Lethal" if "lethal" in details else "Big"
+                return f"{kind} hit after a {m.group(1)}-turn countdown"
+    timer = None
+    rest = []
+    for d in details:
+        m = _TIMER_DETAIL_RE.match(str(d))
+        if m:
+            timer = m
+        else:
+            rest.append(d)
+    text = _compose_text_timer_base(tags, rest)
+    if timer and "Enemy turn timer change" in tags:
+        phrase = f"Enemy turn timer changes from {timer.group(1)} to {timer.group(2)}"
+        if "Enemy turn timer change" in (text or ""):
+            text = text.replace("Enemy turn timer change", phrase, 1)
+        else:
+            text = f"{text}, {phrase}" if text else phrase
+    return text
+
+
+_annotate_action_countdown_base = annotate_action
+
+
+def annotate_action(action, *args, **kwargs):
+    result = _annotate_action_countdown_base(action, *args, **kwargs)
+    count = _countdown_count(action.get("text_jp"))
+    if count is None:
+        return result
+    text = normalize_text(str(action.get("text_jp") or ""))
+    details = [f"{count}-turn countdown"] + (["lethal"] if "即死" in text else [])
+    result = dict(result)
+    result["tags"] = ["Countdown lethal"]
+    result["details"] = details
+    result["text"] = _compose_text(result["tags"], details)
+    if "critical" in result:
+        result["critical"] = True
+    if result.get("timing_kind") == "preemptive" and not normalize_text(str(action.get("timing_jp") or "")):
+        result["timing_kind"] = "turn"
+        result["when"] = f"Turn {count + 1}"
+    return result
